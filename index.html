@@ -303,6 +303,32 @@
       display: flex;
     }
 
+    .toast-banner {
+      position: absolute;
+      left: 50%;
+      top: 32px;
+      transform: translateX(-50%);
+      max-width: 92%;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.88);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: var(--fs-base);
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      gap: 5px;
+      z-index: 15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast-banner.visible {
+      display: inline-flex;
+    }
+
     .mq-box {
       position: relative;
       overflow: hidden;
@@ -668,7 +694,6 @@
     .cloud-ok { color: #22c55e; }
     .cloud-off { color: #ef4444; opacity: 0.85; }
 
-    /* Now Playing: slightly larger top buttons + cover shifted down slightly */
     #view-nowplaying {
       justify-content: space-between;
       gap: 6px;
@@ -1107,12 +1132,17 @@
           <div class="status-bar">
             <div class="status-left">
               <span id="statusTitle">iPod</span>
-              <span id="clockLabel">20:45</span>
+              <span id="clockLabel">21:10</span>
             </div>
             <div class="status-right">
               <span id="playStateBadge">||</span>
               <span class="battery-icon"><span class="battery-fill"></span></span>
             </div>
+          </div>
+
+          <div class="toast-banner" id="toastBanner">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <span id="toastText">Сохранено</span>
           </div>
 
           <div class="screen-body" id="screenBody">
@@ -1133,6 +1163,7 @@
                 <button type="button" class="bulk-btn" id="selectAllBtn">Выделить все</button>
                 <button type="button" class="bulk-btn" id="shareSelectedBtn">Поделиться</button>
                 <button type="button" class="bulk-btn danger" id="deleteSelectedBtn">Удалить все</button>
+                <button type="button" class="bulk-btn" id="cancelSelectionBtn">Отменить</button>
               </div>
               <div class="track-scroll" id="trackScroll"></div>
             </div>
@@ -1204,14 +1235,14 @@
               <div class="menu-list" id="animationsMenuList"></div>
             </div>
 
-            <!-- Обновлённая инструкция пользования -->
+            <!-- Инструкция пользования -->
             <div class="view-pane" id="view-guide">
               <div class="inscreen-card">
                 <div class="inscreen-box"><strong>Папки и файлы:</strong> загружайте папки или файлы MP3/MP4 и удаляйте отдельные папки в разделе «Загруженные папки».</div>
                 <div class="inscreen-box"><strong>Колесо и перемотка:</strong> ведите по кругу для прокрутки и громкости. Короткий тап меняет трек, удержание — перематывает без перескока.</div>
-                <div class="inscreen-box"><strong>Навигация назад:</strong> нажимайте «MENU» или проводите по экрану iPod слева направо, чтобы вернуться назад (в том числе из эквалайзера).</div>
-                <div class="inscreen-box"><strong>Обложки и теги:</strong> загружайте обложку или удаляйте её красной кнопкой «Удалить обложку» в редакторе — воспроизведение трека не прерывается.</div>
-                <div class="inscreen-box"><strong>Выделение, облако и ПО:</strong> удерживайте трек для галочек, отправки и удаления из приложения. Зелёное облако — офлайн, перечёркнутое — нет кэша. ПО обновляется автоматически при открытии.</div>
+                <div class="inscreen-box"><strong>Навигация назад:</strong> нажимайте «MENU» или проводите по экрану iPod слева направо, чтобы вернуться назад.</div>
+                <div class="inscreen-box"><strong>Обложки и теги:</strong> загружайте обложку или удаляйте её красной кнопкой «Удалить обложку» — воспроизведение трека продолжается без перезахода.</div>
+                <div class="inscreen-box"><strong>Выделение и облако:</strong> удерживайте трек для галочек, используйте «Выделить все», «Поделиться», «Удалить все» или «Отменить». Зелёное облако — офлайн, перечёркнутое — нет кэша.</div>
               </div>
             </div>
 
@@ -1380,7 +1411,11 @@
         audioHint: 'Колесо — громкость',
         swActive: 'Service Worker: активен',
         swFallback: 'Локальный режим (sw.js)',
-        clearLibrary: 'Очистить всю медиатеку'
+        clearLibrary: 'Очистить всю медиатеку',
+        coverAdded: 'Обложка успешно добавлена',
+        coverRemoved: 'Обложка успешно удалена',
+        trackSaved: 'Изменения о треке сохранены',
+        buttonsSaved: 'Изменения кнопок сохранены'
       },
       en: {
         ipod: 'iPod',
@@ -1422,7 +1457,11 @@
         audioHint: 'Wheel — volume',
         swActive: 'Service Worker: active',
         swFallback: 'Local mode (sw.js)',
-        clearLibrary: 'Clear Entire Library'
+        clearLibrary: 'Clear Entire Library',
+        coverAdded: 'Cover added',
+        coverRemoved: 'Cover removed',
+        trackSaved: 'Track changes saved',
+        buttonsSaved: 'Button changes saved'
       }
     };
 
@@ -1473,7 +1512,7 @@
       { id: 'zoom', label: 'Масштаб (Zoom)' }
     ];
 
-    const STORAGE_KEY = 'ipod_lg_prefs_v8';
+    const STORAGE_KEY = 'ipod_lg_prefs_v9';
     const DB_NAME = 'iPodLiquidGlassOfflineDB';
     const DB_STORE = 'tracks';
 
@@ -1568,6 +1607,19 @@
 
     const t = () => I18N[state.lang] || I18N.ru;
 
+    const toastBanner = document.getElementById('toastBanner');
+    const toastText = document.getElementById('toastText');
+    let toastTimer = null;
+
+    function showCheckToast(msg) {
+      toastText.textContent = msg;
+      toastBanner.classList.add('visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastBanner.classList.remove('visible');
+      }, 1700);
+    }
+
     function applyMarquee(boxEl, innerEl) {
       if (!boxEl || !innerEl) return;
       innerEl.classList.remove('marquee-active');
@@ -1642,6 +1694,14 @@
     function getActiveMedia() {
       const tr = currentTrack();
       return tr && tr.kind === 'video' ? videoEl : audioEl;
+    }
+
+    function ensurePlaybackResumesIfNeeded(tr) {
+      if (!tr || tr.id !== state.currentId || !state.isPlaying) return;
+      const media = tr.kind === 'video' ? videoEl : audioEl;
+      if (media && media.src && media.paused) {
+        media.play().catch(() => {});
+      }
     }
 
     function formatSec(sec) {
@@ -1965,10 +2025,14 @@
         return;
       }
 
-      // If the same track is already loaded in media element, keep current playback state/time intact
       if (activeTrackId === tr.id && (audioEl.src || videoEl.src)) {
         state.currentId = tr.id;
         refreshNowPlayingVisuals(tr, true);
+        if (autoplay || state.isPlaying) {
+          const media = tr.kind === 'video' ? videoEl : audioEl;
+          await media.play().catch(() => {});
+          state.isPlaying = !media.paused;
+        }
         updatePlayBadge();
         return;
       }
@@ -2375,6 +2439,13 @@
       });
     }
 
+    document.getElementById('cancelSelectionBtn').onclick = () => {
+      state.selectedIds.clear();
+      state.selectionMode = false;
+      renderTracksView();
+      refreshVisibleMarquees();
+    };
+
     document.getElementById('selectAllBtn').onclick = () => {
       const rows = filteredTracks();
       const allSelected = rows.length > 0 && rows.every(r => state.selectedIds.has(r.id));
@@ -2425,12 +2496,14 @@
 
     let editingTrackId = null;
     let pendingCoverDataUrl = '';
+    let coverPickedInSession = false;
 
     function openTrackEditor(trackId) {
       const tr = state.tracks.find(x => x.id === trackId);
       if (!tr) return;
       editingTrackId = tr.id;
       pendingCoverDataUrl = tr.cover || '';
+      coverPickedInSession = false;
       document.getElementById('editTitleInput').value = tr.title || '';
       document.getElementById('editArtistInput').value = tr.artist || '';
       document.getElementById('editAlbumInput').value = tr.album || '';
@@ -2444,18 +2517,36 @@
       const f = e.target.files?.[0];
       if (!f) return;
       pendingCoverDataUrl = await compressCoverBlob(f);
+      coverPickedInSession = true;
       e.target.value = '';
+      const tr = state.tracks.find(x => x.id === editingTrackId);
+      if (tr) {
+        tr.cover = pendingCoverDataUrl;
+        await dbPutTrack(tr);
+        if (state.currentId === tr.id) {
+          refreshNowPlayingVisuals(tr, true);
+          ensurePlaybackResumesIfNeeded(tr);
+        }
+        renderTracksView();
+        renderCoverFlow();
+        showCheckToast(t().coverAdded);
+      }
     };
 
     document.getElementById('inDeleteCoverBtn').onclick = async () => {
       pendingCoverDataUrl = '';
+      coverPickedInSession = false;
       const tr = state.tracks.find(x => x.id === editingTrackId);
       if (tr) {
         tr.cover = '';
         await dbPutTrack(tr);
-        if (state.currentId === tr.id) refreshNowPlayingVisuals(tr, true);
+        if (state.currentId === tr.id) {
+          refreshNowPlayingVisuals(tr, true);
+          ensurePlaybackResumesIfNeeded(tr);
+        }
         renderTracksView();
         renderCoverFlow();
+        showCheckToast(t().coverRemoved);
       }
     };
 
@@ -2469,16 +2560,22 @@
       tr.comment = document.getElementById('editCommentInput').value.trim();
       tr.cover = pendingCoverDataUrl;
       await dbPutTrack(tr);
+      const msg = coverPickedInSession ? t().coverAdded : t().trackSaved;
+      coverPickedInSession = false;
       const back = state.returnView || 'tracks';
       setView(back);
       if (state.currentId === tr.id) {
         refreshNowPlayingVisuals(tr, true);
+        ensurePlaybackResumesIfNeeded(tr);
       }
+      showCheckToast(msg);
     };
 
     document.getElementById('inCancelEditorBtn').onclick = () => {
       editingTrackId = null;
+      coverPickedInSession = false;
       setView(state.returnView || 'tracks');
+      ensurePlaybackResumesIfNeeded(currentTrack());
     };
 
     function openTrackInfo(trackId) {
@@ -2552,7 +2649,9 @@
             state.npButtons[idx] = tmp;
             state.btnCfgIndex = idx - 1;
             persistPrefs();
-            renderAll();
+            renderButtonsCfgView();
+            renderNpExtraControls();
+            showCheckToast(t().buttonsSaved);
           }
         };
         row.querySelector('[data-act="dn"]').onclick = (e) => {
@@ -2563,14 +2662,18 @@
             state.npButtons[idx] = tmp;
             state.btnCfgIndex = idx + 1;
             persistPrefs();
-            renderAll();
+            renderButtonsCfgView();
+            renderNpExtraControls();
+            showCheckToast(t().buttonsSaved);
           }
         };
         row.querySelector('[data-act="vis"]').onclick = (e) => {
           e.stopPropagation();
           b.visible = !b.visible;
           persistPrefs();
-          renderAll();
+          renderButtonsCfgView();
+          renderNpExtraControls();
+          showCheckToast(t().buttonsSaved);
         };
         list.appendChild(row);
       });
@@ -2869,7 +2972,6 @@
       refreshVisibleMarquees();
     }
 
-    // Left-edge swipe-right back gesture on iPod display
     const displayEl = document.getElementById('ipodDisplay');
     let edgeStartX = null;
     let edgeStartY = null;
@@ -2900,7 +3002,6 @@
     displayEl.addEventListener('pointerup', resetEdgeSwipe);
     displayEl.addEventListener('pointercancel', resetEdgeSwipe);
 
-    // Circular wheel drag
     const wheelEl = document.getElementById('clickWheel');
     let lastAngle = null;
     let angleAccum = 0;
@@ -2937,7 +3038,6 @@
     wheelEl.addEventListener('pointerup', endWheelDrag);
     wheelEl.addEventListener('pointercancel', endWheelDrag);
 
-    // Menu & Select
     document.getElementById('btnMenu').onclick = () => {
       playWheelClick();
       goBackView();
@@ -2956,7 +3056,7 @@
         if (item) activateSetting(item.id);
       } else if (state.view === 'buttons-cfg') {
         const b = state.npButtons[state.btnCfgIndex];
-        if (b) { b.visible = !b.visible; persistPrefs(); renderAll(); }
+        if (b) { b.visible = !b.visible; persistPrefs(); renderAll(); showCheckToast(t().buttonsSaved); }
       } else if (state.view === 'language') {
         const code = Object.keys(LANG_NAMES)[state.langIndex];
         if (code) { state.lang = code; persistPrefs(); renderAll(); }
@@ -3076,6 +3176,10 @@
 
     audioEl.addEventListener('timeupdate', syncTimeDisplay);
     videoEl.addEventListener('timeupdate', syncTimeDisplay);
+    audioEl.addEventListener('play', () => { state.isPlaying = true; updatePlayBadge(); renderTracksView(); });
+    audioEl.addEventListener('pause', () => { state.isPlaying = false; updatePlayBadge(); renderTracksView(); });
+    videoEl.addEventListener('play', () => { state.isPlaying = true; updatePlayBadge(); renderTracksView(); });
+    videoEl.addEventListener('pause', () => { state.isPlaying = false; updatePlayBadge(); renderTracksView(); });
     audioEl.addEventListener('ended', () => stepTrack(1, true));
     videoEl.addEventListener('ended', () => stepTrack(1, true));
 
