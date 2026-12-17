@@ -54,7 +54,6 @@
         inset -2px 0 4px rgba(0, 0, 0, 0.14);
     }
 
-    /* Shell finishes per theme */
     .ipod-shell.theme-liquid,
     .ipod-shell.theme-classic {
       background:
@@ -77,7 +76,7 @@
           rgba(0, 0, 0, 0.04) 1px,
           rgba(0, 0, 0, 0.04) 2px
         ),
-        linear-gradient(155deg, #525962 0%, #3d434b 40%, #32373e 72%, #464c54 100%);
+        linear-gradient(155deg, #4f565f 0%, #3a4048 40%, #2f343b 72%, #434951 100%);
       box-shadow:
         0 32px 70px -15px rgba(0, 0, 0, 0.55),
         0 12px 24px -8px rgba(0, 0, 0, 0.35),
@@ -88,7 +87,7 @@
     }
 
     /* =====================================================================
-       SCREEN BEZEL & DISPLAY
+       SCREEN BEZEL & DISPLAY (guaranteed visible even without JS)
        ===================================================================== */
     .ipod-screen-bezel {
       width: 100%;
@@ -118,7 +117,12 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      background: #141720;
+      background: linear-gradient(145deg, #c7d8ff 0%, #e0e7ff 48%, #dbeafe 100%);
+    }
+
+    .theme-frosted .ipod-screen {
+      background: linear-gradient(155deg, #272b30 0%, #171a1e 100%);
+      color: #f8fafc;
     }
 
     .theme-classic .ipod-screen {
@@ -127,13 +131,13 @@
       color: #111827;
     }
 
-    /* Dynamic blurred background */
     .screen-bg {
       position: absolute;
       inset: -24px;
+      background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 55%, #38bdf8 100%);
       background-size: cover;
       background-position: center;
-      filter: blur(24px) saturate(145%);
+      filter: blur(22px) saturate(145%);
       transform: scale(1.12);
       transition: background 0.5s ease, opacity 0.35s ease;
       z-index: 0;
@@ -151,11 +155,11 @@
     }
 
     .theme-liquid .screen-bg-overlay {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.44), rgba(226, 236, 250, 0.28));
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.52), rgba(224, 234, 252, 0.36));
     }
 
     .theme-frosted .screen-bg-overlay {
-      background: linear-gradient(160deg, rgba(58, 63, 56, 0.72), rgba(28, 31, 29, 0.84));
+      background: linear-gradient(160deg, rgba(36, 40, 46, 0.76), rgba(20, 23, 27, 0.88));
     }
 
     .theme-classic .screen-bg-overlay {
@@ -222,8 +226,8 @@
     }
 
     .theme-liquid .glass-panel {
-      background: rgba(255, 255, 255, 0.62);
-      border: 1px solid rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.82);
       backdrop-filter: blur(20px) saturate(160%);
       -webkit-backdrop-filter: blur(20px) saturate(160%);
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
@@ -231,7 +235,7 @@
     }
 
     .theme-frosted .glass-panel {
-      background: rgba(34, 38, 35, 0.64);
+      background: rgba(34, 38, 44, 0.72);
       border: 1px solid rgba(255, 255, 255, 0.16);
       backdrop-filter: blur(20px) saturate(140%);
       -webkit-backdrop-filter: blur(20px) saturate(140%);
@@ -253,9 +257,9 @@
 
     /* Active menu / list item */
     .theme-liquid .menu-item-active {
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.96);
       color: #0f172a;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.1);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
     }
 
     .theme-frosted .menu-item-active {
@@ -274,7 +278,6 @@
       color: rgba(255, 255, 255, 0.85) !important;
     }
 
-    /* Hide scrollbar inside iPod screen */
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
@@ -314,7 +317,6 @@
 
     .click-wheel:active { cursor: grabbing; }
 
-    /* Authentic light-gray wheel for iPod Classic */
     .theme-classic .click-wheel {
       background: radial-gradient(circle at 35% 30%, #f5f5f5 0%, #e5e7eb 65%, #d4d4d8 100%);
       box-shadow:
@@ -347,7 +349,6 @@
     .wheel-btn.left { left: 4%; top: 50%; transform: translateY(-50%); }
     .wheel-btn.right { right: 4%; top: 50%; transform: translateY(-50%); }
 
-    /* Center metallic Select button — strictly 1:1 & centered */
     .wheel-center {
       position: relative;
       width: 36%;
@@ -429,7 +430,6 @@
       border: 1px solid #1d4ed8;
     }
 
-    /* Progress bar visual track wrapper for Classic blue fill */
     .classic-progress-track {
       position: relative;
       width: 100%;
@@ -446,18 +446,15 @@
       pointer-events: none;
     }
 
-    /* Subtle reflection under album art in Classic mode */
     .classic-reflection {
       -webkit-box-reflect: below 1px linear-gradient(to bottom, transparent 65%, rgba(255,255,255,0.42) 100%);
     }
 
-    /* Dropzone highlight */
     .drop-active .ipod-shell {
       outline: 3px dashed #3b82f6;
       outline-offset: 8px;
     }
 
-    /* Animated equalizer bars */
     @keyframes eqBounce {
       0%, 100% { height: 22%; }
       50% { height: 95%; }
@@ -557,14 +554,41 @@
         <div id="screenBg" class="screen-bg"></div>
         <div class="screen-bg-overlay"></div>
 
-        <!-- Status Bar -->
+        <!-- Status Bar (immediately populated for instant render) -->
         <header id="statusBar" class="status-bar">
-          <!-- Injected by JS per theme -->
+          <div class="flex items-center gap-1.5">
+            <span class="font-bold">iPod</span>
+            <span class="opacity-65 font-medium">--:--</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="opacity-80">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+            </span>
+            <div class="flex items-center gap-0.5">
+              <div class="w-4 h-2.5 border border-current rounded-[3px] p-[1px] flex items-center opacity-85"><div class="h-full w-4/5 bg-current rounded-[1px]"></div></div>
+              <div class="w-[2px] h-1 bg-current rounded-r opacity-75"></div>
+            </div>
+          </div>
         </header>
 
-        <!-- Dynamic View Container -->
-        <section id="screenContent" class="relative z-10 flex-1 min-h-0 flex flex-col overflow-hidden">
-          <!-- Views rendered here by JS -->
+        <!-- Dynamic View Container (immediately populated with Main Menu fallback) -->
+        <section id="screenContent" class="relative z-10 flex-1 min-h-0 flex flex-col overflow-hidden px-2 pb-2">
+          <div class="flex-1 min-h-0 grid grid-cols-12 gap-2">
+            <div class="col-span-7 glass-panel p-1.5 flex flex-col justify-start gap-0.5 overflow-y-auto no-scrollbar">
+              <div class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-[11.5px] font-medium opacity-85"><span>Недавние</span></div>
+              <div class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-[11.5px] font-semibold menu-item-active"><span>Сейчас играет</span><span>›</span></div>
+              <div class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-[11.5px] font-medium opacity-85"><span>Все треки / Плейлисты</span></div>
+              <div class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-[11.5px] font-medium opacity-85"><span>Загруженные папки</span></div>
+              <div class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-[11.5px] font-medium opacity-85"><span>Настройки</span></div>
+            </div>
+            <div class="col-span-5 flex flex-col items-center justify-center p-1.5 text-center">
+              <div class="w-24 h-24 rounded-2xl border border-white/35 shadow-md mb-2 flex items-center justify-center" style="background:linear-gradient(135deg, #2563eb 0%, #38bdf8 52%, #dbeafe 100%)">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+              </div>
+              <div class="text-[11px] font-semibold leading-tight px-1">Age of Fluctuation</div>
+              <div class="text-[10px] text-muted truncate w-full px-1">Parannoul</div>
+            </div>
+          </div>
         </section>
 
         <!-- Translucent Volume Overlay -->
@@ -583,7 +607,6 @@
     <!-- Click Wheel Area -->
     <div class="wheel-area">
       <div id="clickWheel" class="click-wheel" role="region" aria-label="Колесо управления">
-        <!-- Top Button: Menu / Back -->
         <button id="btnMenu" class="wheel-btn top" title="Меню / Назад" aria-label="Меню / Назад">
           <span id="menuBtnLabel">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -592,7 +615,6 @@
           </span>
         </button>
 
-        <!-- Left Button: Previous -->
         <button id="btnPrev" class="wheel-btn left" title="Предыдущий трек" aria-label="Предыдущий трек">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
             <rect x="4" y="5" width="2.4" height="14" rx="1"></rect>
@@ -600,7 +622,6 @@
           </svg>
         </button>
 
-        <!-- Right Button: Next -->
         <button id="btnNext" class="wheel-btn right" title="Следующий трек" aria-label="Следующий трек">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
             <rect x="17.6" y="5" width="2.4" height="14" rx="1"></rect>
@@ -608,7 +629,6 @@
           </svg>
         </button>
 
-        <!-- Bottom Button: Play / Pause -->
         <button id="btnPlayPause" class="wheel-btn bottom" title="Воспроизведение / Пауза" aria-label="Воспроизведение / Пауза">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
             <path d="M5 5.8v12.4c0 .7.8 1.1 1.4.7l8.6-6.2c.5-.3.5-1 0-1.4L6.4 5.1C5.8 4.7 5 5.1 5 5.8z"></path>
@@ -617,7 +637,6 @@
           </svg>
         </button>
 
-        <!-- Center Select Button (strictly centered 1:1, 36% width) -->
         <button id="btnCenter" class="wheel-center" title="Выбрать / ОК" aria-label="Выбрать"></button>
       </div>
     </div>
@@ -636,123 +655,183 @@
         <line x1="12" y1="5" x2="12" y2="19"></line>
         <line x1="5" y1="12" x2="19" y2="12"></line>
       </svg>
-      Выбрать файлы
+      + Выбрать файлы
     </button>
   </div>
   <p class="text-[10.5px] text-slate-500 text-center max-w-[340px] leading-snug">
-    Треки сохраняются в браузере (IndexedDB) • Drag &amp; Drop MP3/MP4 • Клик по видео переключает contain/cover
+    Папки сохраняются в памяти браузера • Перетащите MP3/MP4 на плеер • Нажмите на видео для contain/cover
   </p>
 
   <script>
     // =========================================================================
-    // INDEXEDDB PERSISTENT STORAGE ('iPodLiquidGlassDB')
+    // SAFE STORAGE WRAPPERS (Never block or hang in Safari / PWA / Sandbox)
     // =========================================================================
+    function safeStorageGet(key, fallback = null) {
+      try {
+        if (!window.localStorage) return fallback;
+        const val = window.localStorage.getItem(key);
+        return val !== null ? val : fallback;
+      } catch (_) {
+        return fallback;
+      }
+    }
+
+    function safeStorageSet(key, val) {
+      try {
+        if (!window.localStorage) return;
+        window.localStorage.setItem(key, String(val));
+      } catch (_) {}
+    }
+
     const DB_NAME = 'iPodLiquidGlassDB';
     const DB_VERSION = 1;
     const STORE_NAME = 'tracks';
 
     function openMediaDB() {
       return new Promise((resolve, reject) => {
-        if (!window.indexedDB) {
-          reject(new Error('IndexedDB не поддерживается'));
-          return;
-        }
-        const req = indexedDB.open(DB_NAME, DB_VERSION);
-        req.onupgradeneeded = (e) => {
-          const db = e.target.result;
-          if (!db.objectStoreNames.contains(STORE_NAME)) {
-            db.createObjectStore(STORE_NAME, { keyPath: 'id' });
+        try {
+          if (!window.indexedDB) {
+            reject(new Error('IndexedDB unavailable'));
+            return;
           }
-        };
-        req.onsuccess = (e) => resolve(e.target.result);
-        req.onerror = (e) => reject(e.target.error);
+          let settled = false;
+          const timeout = setTimeout(() => {
+            if (!settled) {
+              settled = true;
+              reject(new Error('IndexedDB timeout'));
+            }
+          }, 1800);
+
+          const req = indexedDB.open(DB_NAME, DB_VERSION);
+          req.onupgradeneeded = (e) => {
+            try {
+              const db = e.target.result;
+              if (!db.objectStoreNames.contains(STORE_NAME)) {
+                db.createObjectStore(STORE_NAME, { keyPath: 'id' });
+              }
+            } catch (_) {}
+          };
+          req.onsuccess = (e) => {
+            if (settled) return;
+            settled = true;
+            clearTimeout(timeout);
+            resolve(e.target.result);
+          };
+          req.onerror = (e) => {
+            if (settled) return;
+            settled = true;
+            clearTimeout(timeout);
+            reject(e.target?.error || new Error('IndexedDB open error'));
+          };
+          req.onblocked = () => {
+            if (settled) return;
+            settled = true;
+            clearTimeout(timeout);
+            reject(new Error('IndexedDB blocked'));
+          };
+        } catch (err) {
+          reject(err);
+        }
       });
     }
 
     async function saveTracksToDB(trackRecords) {
-      const db = await openMediaDB();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_NAME, 'readwrite');
-        const store = tx.objectStore(STORE_NAME);
-        for (const rec of trackRecords) {
-          store.put(rec);
-        }
-        tx.oncomplete = () => resolve();
-        tx.onerror = (e) => reject(e.target.error);
-      });
+      try {
+        const db = await openMediaDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          const store = tx.objectStore(STORE_NAME);
+          for (const rec of trackRecords) {
+            store.put(rec);
+          }
+          tx.oncomplete = () => resolve();
+          tx.onerror = (e) => reject(e.target?.error || new Error('Save tx error'));
+        });
+      } catch (_) {}
     }
 
     async function loadTracksFromDB() {
-      const db = await openMediaDB();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_NAME, 'readonly');
-        const store = tx.objectStore(STORE_NAME);
-        const req = store.getAll();
-        req.onsuccess = () => resolve(req.result || []);
-        req.onerror = (e) => reject(e.target.error);
-      });
+      try {
+        const db = await openMediaDB();
+        return await new Promise((resolve) => {
+          let done = false;
+          const timer = setTimeout(() => {
+            if (!done) {
+              done = true;
+              resolve([]);
+            }
+          }, 1800);
+          const tx = db.transaction(STORE_NAME, 'readonly');
+          const store = tx.objectStore(STORE_NAME);
+          const req = store.getAll();
+          req.onsuccess = () => {
+            if (!done) {
+              done = true;
+              clearTimeout(timer);
+              resolve(Array.isArray(req.result) ? req.result : []);
+            }
+          };
+          req.onerror = () => {
+            if (!done) {
+              done = true;
+              clearTimeout(timer);
+              resolve([]);
+            }
+          };
+        });
+      } catch (_) {
+        return [];
+      }
     }
 
     async function clearTracksDB() {
-      const db = await openMediaDB();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_NAME, 'readwrite');
-        const store = tx.objectStore(STORE_NAME);
-        store.clear();
-        tx.oncomplete = () => resolve();
-        tx.onerror = (e) => reject(e.target.error);
-      });
+      try {
+        const db = await openMediaDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          tx.objectStore(STORE_NAME).clear();
+          tx.oncomplete = () => resolve();
+          tx.onerror = (e) => reject(e.target?.error || new Error('Clear error'));
+        });
+      } catch (_) {}
     }
 
     async function deleteFolderFromDB(folderName) {
-      const db = await openMediaDB();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_NAME, 'readwrite');
-        const store = tx.objectStore(STORE_NAME);
-        const req = store.getAll();
-        req.onsuccess = () => {
-          const all = req.result || [];
-          for (const rec of all) {
-            const recFolder = rec.folder || rec.album || 'Отдельные файлы';
-            if (recFolder === folderName) {
-              store.delete(rec.id);
+      try {
+        const db = await openMediaDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          const store = tx.objectStore(STORE_NAME);
+          const req = store.getAll();
+          req.onsuccess = () => {
+            const all = req.result || [];
+            for (const rec of all) {
+              const recFolder = rec.folder || rec.album || 'Отдельные файлы';
+              if (recFolder === folderName) {
+                store.delete(rec.id);
+              }
             }
-          }
-        };
-        tx.oncomplete = () => resolve();
-        tx.onerror = (e) => reject(e.target.error);
-      });
+          };
+          tx.oncomplete = () => resolve();
+          tx.onerror = (e) => reject(e.target?.error || new Error('Delete folder error'));
+        });
+      } catch (_) {}
     }
 
     // =========================================================================
-    // PERSISTENT PREFERENCES (localStorage)
+    // DEMO TRACKS & CONSTANTS (No emojis anywhere)
     // =========================================================================
+    const THEMES = [
+      { id: 'liquid', name: 'Liquid Glass' },
+      { id: 'frosted', name: 'Матовое стекло' },
+      { id: 'classic', name: 'iPod Classic' }
+    ];
+
     function normalizeThemeId(raw) {
       if (raw === 'frosted-dark' || raw === 'frosted') return 'frosted';
       if (raw === 'ipod-classic' || raw === 'classic') return 'classic';
       return 'liquid';
     }
-
-    function savePrefs() {
-      try {
-        localStorage.setItem('ipodTheme', state.theme);
-        localStorage.setItem('ipodVolume', String(state.volume));
-        localStorage.setItem('ipodClickSound', state.clickSound ? '1' : '0');
-        localStorage.setItem('ipodShuffle', state.shuffle ? '1' : '0');
-        localStorage.setItem('ipodLastTrackId', currentTrack()?.id || '');
-        localStorage.setItem('ipodLastTime', String(Math.floor(state.currentTime || 0)));
-        localStorage.setItem('ipodActiveFolder', state.activeFolder || '');
-      } catch (_) {}
-    }
-
-    // =========================================================================
-    // DEMO TRACKS & CONSTANTS
-    // =========================================================================
-    const THEMES = [
-      { id: 'liquid', name: 'Liquid Glass' },
-      { id: 'frosted', name: 'Frosted Dark' },
-      { id: 'classic', name: 'iPod Classic' }
-    ];
 
     const DEMO_TRACKS = [
       {
@@ -760,6 +839,7 @@
         title: 'Age of Fluctuation',
         artist: 'Parannoul',
         album: 'Liquid Glass Demo',
+        folder: 'Демо-папка',
         type: 'audio',
         format: 'MP3',
         isDemo: true,
@@ -773,6 +853,7 @@
         title: 'Positions',
         artist: 'Ariana Grande',
         album: 'Positions (Demo)',
+        folder: 'Демо-папка',
         type: 'audio',
         format: 'MP3',
         isDemo: true,
@@ -786,6 +867,7 @@
         title: 'If I Had Eyes',
         artist: 'Jack Johnson',
         album: 'Sleep Through the Static',
+        folder: 'Демо-папка',
         type: 'audio',
         format: 'MP3',
         isDemo: true,
@@ -799,37 +881,50 @@
     const MENU_ITEMS = [
       { id: 'recents', label: 'Недавние', icon: 'clock' },
       { id: 'nowPlaying', label: 'Сейчас играет', icon: 'play' },
-      { id: 'library', label: 'Все треки', icon: 'music' },
+      { id: 'library', label: 'Все треки / Плейлисты', icon: 'music' },
       { id: 'folders', label: 'Загруженные папки', icon: 'folder' },
-      { id: 'loadFolder', label: 'Загрузить папку', icon: 'folderPlus' },
       { id: 'settings', label: 'Настройки', icon: 'settings' }
     ];
 
     const state = {
-      screen: 'menu', // 'menu' | 'recents' | 'nowPlaying' | 'library' | 'folders' | 'settings'
+      screen: 'menu',
       menuIndex: 1,
       libraryIndex: 0,
       foldersIndex: 0,
       recentsIndex: 0,
       settingsIndex: 0,
-      libraryFilter: 'all', // 'all' | 'MP3' | 'MP4'
-      activeFolder: localStorage.getItem('ipodActiveFolder') || null, // null = all tracks
+      libraryFilter: 'all',
+      activeFolder: safeStorageGet('ipodActiveFolder', null),
       tracks: [...DEMO_TRACKS],
       recents: [...DEMO_TRACKS.slice(0, 2)],
       currentTrackIndex: 0,
       isPlaying: false,
-      currentTime: parseFloat(localStorage.getItem('ipodLastTime') || '0') || 0,
+      currentTime: (() => {
+        const t = parseFloat(safeStorageGet('ipodLastTime', '0'));
+        return isFinite(t) && t >= 0 ? t : 0;
+      })(),
       duration: DEMO_TRACKS[0].duration,
       volume: (() => {
-        const v = parseFloat(localStorage.getItem('ipodVolume'));
+        const v = parseFloat(safeStorageGet('ipodVolume', '0.78'));
         return isFinite(v) ? Math.max(0, Math.min(1, v)) : 0.78;
       })(),
-      shuffle: localStorage.getItem('ipodShuffle') === '1',
-      theme: normalizeThemeId(localStorage.getItem('ipodTheme')),
-      clickSound: localStorage.getItem('ipodClickSound') !== '0',
-      videoFit: 'contain', // 'contain' | 'cover'
-      seekDirection: 0 // -1 rewind, 1 fast-forward, 0 idle
+      shuffle: safeStorageGet('ipodShuffle', '0') === '1',
+      theme: normalizeThemeId(safeStorageGet('ipodTheme', 'liquid')),
+      clickSound: safeStorageGet('ipodClickSound', '1') !== '0',
+      videoFit: 'contain',
+      seekDirection: 0
     };
+
+    function savePrefs() {
+      const track = state.tracks[state.currentTrackIndex] || state.tracks[0];
+      safeStorageSet('ipodTheme', state.theme);
+      safeStorageSet('ipodVolume', state.volume);
+      safeStorageSet('ipodClickSound', state.clickSound ? '1' : '0');
+      safeStorageSet('ipodShuffle', state.shuffle ? '1' : '0');
+      safeStorageSet('ipodLastTrackId', track ? track.id : '');
+      safeStorageSet('ipodLastTime', Math.floor(state.currentTime || 0));
+      safeStorageSet('ipodActiveFolder', state.activeFolder || '');
+    }
 
     // DOM References
     const ipodShell = document.getElementById('ipodShell');
@@ -851,7 +946,20 @@
     let audioCtx = null;
     let demoOscNodes = null;
     let volumeHideTimer = null;
-      }
+
+    // =========================================================================
+    // SAFE WEB AUDIO SYNTH & CLICK SOUND
+    // =========================================================================
+    function ensureAudioCtx() {
+      try {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+      } catch (_) {}
     }
 
     function playClickTick() {
@@ -918,14 +1026,17 @@
     }
 
     // =========================================================================
-    // HELPERS
+    // HELPERS & VECTOR ICONS (Zero emojis)
     // =========================================================================
     let toastTimer = null;
     function showToast(msg, duration = 2200) {
-      toastEl.textContent = msg;
-      toastEl.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toastEl.classList.remove('show'), duration);
+      try {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), duration);
+      } catch (_) {}
     }
 
     function formatTime(sec) {
@@ -947,7 +1058,6 @@
         pause: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>`,
         music: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>`,
         folder: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>`,
-        folderPlus: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/></svg>`,
         trash: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>`,
         settings: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`,
         video: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>`,
@@ -984,6 +1094,7 @@
     }
 
     function updateStatusBar() {
+      if (!statusBar) return;
       const clock = getClockStr();
       const titleMap = {
         menu: 'iPod',
@@ -997,8 +1108,8 @@
 
       if (state.theme === 'classic') {
         statusBar.innerHTML = `
-          <span class="font-bold text-[11px]">${label}</span>
-          <div class="flex items-center gap-2">
+          <span class="font-bold text-[11px] truncate max-w-[170px]">${label}</span>
+          <div class="flex items-center gap-2 shrink-0">
             <span class="text-[#1d4ed8]">${state.isPlaying ? getIcon('play', 10) : getIcon('pause', 10)}</span>
             <div class="classic-battery"><div class="classic-battery-fill"></div></div>
           </div>
@@ -1031,20 +1142,23 @@
 
     function updateShellAndTheme() {
       const themeClass = `theme-${state.theme}`;
-      ipodShell.className = `ipod-shell ${themeClass}`;
-      ipodScreen.className = `ipod-screen ${themeClass}`;
+      if (ipodShell) ipodShell.className = `ipod-shell ${themeClass}`;
+      if (ipodScreen) ipodScreen.className = `ipod-screen ${themeClass}`;
       const track = currentTrack();
-      screenBg.style.background = track?.gradient || 'linear-gradient(135deg, #60a5fa, #a78bfa)';
+      if (screenBg) {
+        screenBg.style.background = track?.gradient || 'linear-gradient(135deg, #60a5fa, #a78bfa)';
+      }
 
-      // Top wheel button label: MENU for classic, < for others
-      if (state.theme === 'classic') {
-        menuBtnLabel.innerHTML = `<span class="text-[11px] font-bold tracking-wider">MENU</span>`;
-      } else {
-        menuBtnLabel.innerHTML = `
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="15 18 9 12 15 6"></polyline>
-          </svg>
-        `;
+      if (menuBtnLabel) {
+        if (state.theme === 'classic') {
+          menuBtnLabel.innerHTML = `<span class="text-[11px] font-bold tracking-wider">MENU</span>`;
+        } else {
+          menuBtnLabel.innerHTML = `
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          `;
+        }
       }
 
       updateStatusBar();
@@ -1070,10 +1184,9 @@
     async function handleFilesLoaded(fileList) {
       if (!fileList || !fileList.length) return;
       const validFiles = Array.from(fileList).filter(f => {
-        const ext = f.name.toLowerCase();
+        const ext = (f.name || '').toLowerCase();
         return (
-          f.type.startsWith('audio/') ||
-          f.type.startsWith('video/') ||
+          (f.type && (f.type.startsWith('audio/') || f.type.startsWith('video/'))) ||
           /\.(mp3|m4a|wav|ogg|flac|mp4|webm|mov)$/i.test(ext)
         );
       });
@@ -1085,8 +1198,9 @@
 
       const dbRecords = [];
       const newTracks = validFiles.map((file, idx) => {
-        const url = URL.createObjectURL(file);
-        const isVideo = file.type.startsWith('video/') || /\.(mp4|webm|mov)$/i.test(file.name);
+        let url = '';
+        try { url = URL.createObjectURL(file); } catch (_) {}
+        const isVideo = (file.type && file.type.startsWith('video/')) || /\.(mp4|webm|mov)$/i.test(file.name);
         const cleanName = file.name.replace(/\.[^/.]+$/, '');
         const parts = cleanName.split(' - ');
         const artist = parts.length > 1 ? parts[0].trim() : (isVideo ? 'Локальное видео' : 'Локальный аудиофайл');
@@ -1126,7 +1240,6 @@
         };
       });
 
-      // Deduplicate by id when merging with existing local tracks
       const existingLocal = state.tracks.filter(t => !t.isDemo && !newTracks.some(nt => nt.id === t.id));
       state.tracks = [...newTracks, ...existingLocal, ...DEMO_TRACKS];
       state.activeFolder = null;
@@ -1138,24 +1251,21 @@
       navigateTo('nowPlaying');
       savePrefs();
 
-      showToast(`Сохраняем в IndexedDB (${newTracks.length})...`, 2600);
-      try {
-        await saveTracksToDB(dbRecords);
-        showToast(`Сохранено треков: ${newTracks.length}`);
-      } catch (err) {
-        console.warn('IndexedDB save error:', err);
-        showToast(`Загружено: ${newTracks.length} (без сохранения в БД)`);
-      }
+      showToast(`Сохраняем в памяти (${newTracks.length})...`, 2200);
+      await saveTracksToDB(dbRecords);
+      showToast(`Загружено треков: ${newTracks.length}`);
     }
 
     async function restoreSavedLibrary() {
-      try {
-        const records = await loadTracksFromDB();
-        if (!records.length) return;
+      const records = await loadTracksFromDB();
+      if (!records.length) return;
 
-        const restored = records
-          .filter(r => r && r.file)
-          .map((r, idx) => ({
+      const restored = records
+        .filter(r => r && r.file)
+        .map((r, idx) => {
+          let url = '';
+          try { url = URL.createObjectURL(r.file); } catch (_) {}
+          return {
             id: r.id,
             title: r.name || 'Без названия',
             artist: r.artist || 'Локальный файл',
@@ -1164,28 +1274,28 @@
             type: r.type || 'audio',
             format: r.format || (r.type === 'video' ? 'MP4' : 'MP3'),
             isDemo: false,
-            url: URL.createObjectURL(r.file),
+            url,
             duration: 0,
             gradient: r.gradient || createGradientForIndex(idx)
-          }));
+          };
+        });
 
-        if (restored.length) {
-          state.tracks = [...restored, ...DEMO_TRACKS];
-          state.recents = [...restored.slice(0, 3)];
+      if (restored.length) {
+        state.tracks = [...restored, ...DEMO_TRACKS];
+        state.recents = [...restored.slice(0, 3)];
 
-          // Restore active folder if it still exists
-          if (state.activeFolder && !getSavedFolders().some(f => f.name === state.activeFolder)) {
-            state.activeFolder = null;
-          }
+        if (state.activeFolder && !getSavedFolders().some(f => f.name === state.activeFolder)) {
+          state.activeFolder = null;
+        }
 
-          // Restore last played track & playback position
-          const lastId = localStorage.getItem('ipodLastTrackId');
-          const lastTime = parseFloat(localStorage.getItem('ipodLastTime') || '0') || 0;
-          const foundIdx = lastId ? state.tracks.findIndex(t => t.id === lastId) : 0;
-          state.currentTrackIndex = foundIdx >= 0 ? foundIdx : 0;
+        const lastId = safeStorageGet('ipodLastTrackId', '');
+        const lastTime = parseFloat(safeStorageGet('ipodLastTime', '0')) || 0;
+        const foundIdx = lastId ? state.tracks.findIndex(t => t.id === lastId) : 0;
+        state.currentTrackIndex = foundIdx >= 0 ? foundIdx : 0;
 
-          const track = currentTrack();
-          if (track && !track.isDemo && track.type === 'audio') {
+        const track = currentTrack();
+        if (track && !track.isDemo && track.type === 'audio' && track.url) {
+          try {
             audioEngine.src = track.url;
             audioEngine.volume = state.volume;
             const restoreTime = () => {
@@ -1196,41 +1306,24 @@
               }
             };
             audioEngine.addEventListener('loadedmetadata', restoreTime, { once: true });
-          }
-
-          updateShellAndTheme();
-          renderScreen();
-          showToast(`Восстановлено из памяти: ${restored.length}`, 2600);
+          } catch (_) {}
         }
-      } catch (err) {
-        console.warn('IndexedDB restore error:', err);
+
+        updateShellAndTheme();
+        renderScreen();
+        showToast(`Восстановлено треков: ${restored.length}`, 2400);
       }
     }
 
-    folderInput.addEventListener('change', (e) => { handleFilesLoaded(e.target.files); e.target.value = ''; });
-    filesInput.addEventListener('change', (e) => { handleFilesLoaded(e.target.files); e.target.value = ''; });
-    document.getElementById('quickLoadFolder').addEventListener('click', () => folderInput.click());
-    document.getElementById('quickLoadFiles').addEventListener('click', () => filesInput.click());
-
-    ['dragenter', 'dragover'].forEach(evt => {
-      window.addEventListener(evt, (e) => { e.preventDefault(); document.body.classList.add('drop-active'); });
-    });
-    ['dragleave', 'drop'].forEach(evt => {
-      window.addEventListener(evt, (e) => {
-        e.preventDefault();
-        if (evt === 'drop' && e.dataTransfer?.files?.length) handleFilesLoaded(e.dataTransfer.files);
-        document.body.classList.remove('drop-active');
-      });
-    });
-
     // =========================================================================
-    // PLAYBACK ENGINE
+    // PLAYBACK ENGINE (Audio, Demo Synth, Inline MP4 Video, Volume, Seek)
     // =========================================================================
     function addToRecents(track) {
       state.recents = [track, ...state.recents.filter(t => t.id !== track.id)].slice(0, 12);
     }
 
     function playTrackByIndex(index, autoPlay = true) {
+      if (!state.tracks.length) return;
       if (index < 0) index = state.tracks.length - 1;
       if (index >= state.tracks.length) index = 0;
       state.currentTrackIndex = index;
@@ -1238,8 +1331,8 @@
       addToRecents(track);
       state.currentTime = 0;
       stopDemoSynth();
-      audioEngine.pause();
-      if (videoEl) videoEl.pause();
+      try { audioEngine.pause(); } catch (_) {}
+      if (videoEl) { try { videoEl.pause(); } catch (_) {} }
 
       if (track.isDemo) {
         state.duration = track.duration || 40;
@@ -1249,14 +1342,18 @@
         state.duration = 0;
         state.isPlaying = autoPlay;
       } else {
-        audioEngine.src = track.url;
-        audioEngine.volume = state.volume;
-        state.isPlaying = autoPlay;
-        if (autoPlay) {
-          audioEngine.play().catch(() => {
-            state.isPlaying = false;
-            updateStatusBar();
-          });
+        try {
+          audioEngine.src = track.url || '';
+          audioEngine.volume = state.volume;
+          state.isPlaying = autoPlay;
+          if (autoPlay && track.url) {
+            audioEngine.play().catch(() => {
+              state.isPlaying = false;
+              updateStatusBar();
+            });
+          }
+        } catch (_) {
+          state.isPlaying = false;
         }
       }
 
@@ -1275,11 +1372,15 @@
         if (state.isPlaying) startDemoSynth(track);
         else stopDemoSynth();
       } else if (track.type === 'video' && videoEl) {
-        if (state.isPlaying) videoEl.play().catch(() => {});
-        else videoEl.pause();
+        try {
+          if (state.isPlaying) videoEl.play().catch(() => {});
+          else videoEl.pause();
+        } catch (_) {}
       } else {
-        if (state.isPlaying) audioEngine.play().catch(() => {});
-        else audioEngine.pause();
+        try {
+          if (state.isPlaying) audioEngine.play().catch(() => {});
+          else audioEngine.pause();
+        } catch (_) {}
       }
 
       updateStatusBar();
@@ -1289,10 +1390,58 @@
     function nextTrack() {
       playClickTick();
       if (state.shuffle && state.tracks.length > 1) {
+        let nextIdx = state.currentTrackIndex;
+        while (nextIdx === state.currentTrackIndex) {
+          nextIdx = Math.floor(Math.random() * state.tracks.length);
+        }
+        playTrackByIndex(nextIdx, true);
+      } else {
+        playTrackByIndex(state.currentTrackIndex + 1, true);
+      }
+    }
+
+    function prevTrack() {
+      playClickTick();
+      if (state.currentTime > 3.5) {
+        seekTo(0);
+      } else {
+        playTrackByIndex(state.currentTrackIndex - 1, true);
+      }
+    }
+
+    function handleTrackEnded() {
+      if (state.shuffle && state.tracks.length > 1) {
+        nextTrack();
+      } else if (state.currentTrackIndex < state.tracks.length - 1) {
+        playTrackByIndex(state.currentTrackIndex + 1, true);
+      } else {
+        state.isPlaying = false;
+        state.currentTime = 0;
+        stopDemoSynth();
+        updateStatusBar();
+        updateProgressUI();
+      }
+    }
+
+    function seekTo(seconds) {
+      const track = currentTrack();
+      if (!track) return;
+      const maxDur = state.duration > 0 ? state.duration : (track.isDemo ? (track.duration || 40) : Infinity);
+      const clamped = Math.max(0, Math.min(maxDur, seconds));
+      state.currentTime = clamped;
+
+      if (!track.isDemo && track.type === 'audio' && isFinite(audioEngine.duration)) {
+        try { audioEngine.currentTime = clamped; } catch (_) {}
+      } else if (!track.isDemo && track.type === 'video' && videoEl && isFinite(videoEl.duration)) {
+        try { videoEl.currentTime = clamped; } catch (_) {}
+      }
+      updateProgressUI();
+    }
+
     function setVolume(val, showOverlay = true) {
       state.volume = Math.max(0, Math.min(1, val));
-      audioEngine.volume = state.volume;
-      if (videoEl) videoEl.volume = state.volume;
+      try { audioEngine.volume = state.volume; } catch (_) {}
+      if (videoEl) { try { videoEl.volume = state.volume; } catch (_) {} }
       savePrefs();
 
       if (showOverlay && volumeOverlay && volumeBarFill && volumePct) {
@@ -1307,18 +1456,19 @@
       }
     }
 
-    let lastSavedSecond = 0;
     audioEngine.addEventListener('loadedmetadata', () => {
       state.duration = audioEngine.duration || 0;
       updateProgressUI();
     });
+    let lastSavedSec = 0;
     audioEngine.addEventListener('timeupdate', () => {
-      if (!currentTrack().isDemo && currentTrack().type === 'audio') {
+      const track = currentTrack();
+      if (track && !track.isDemo && track.type === 'audio') {
         state.currentTime = audioEngine.currentTime || 0;
         const sec = Math.floor(state.currentTime);
-        if (Math.abs(sec - lastSavedSecond) >= 3) {
-          lastSavedSecond = sec;
-          try { localStorage.setItem('ipodLastTime', String(sec)); } catch (_) {}
+        if (Math.abs(sec - lastSavedSec) >= 3) {
+          lastSavedSec = sec;
+          safeStorageSet('ipodLastTime', sec);
         }
         updateProgressUI();
       }
@@ -1348,13 +1498,9 @@
     }
 
     // =========================================================================
-    // NAVIGATION HIERARCHY
-    // Pressing '<' on 'nowPlaying' -> 'library'
-    // Pressing '<' on 'library' -> 'folders' (if inside a folder) else 'menu'
-    // Pressing '<' on 'folders' / 'recents' / 'settings' -> 'menu'
+    // NAVIGATION & SCREEN RENDERING (Flex layout, zero overlap)
     // =========================================================================
     function navigateTo(screen) {
-      if (state.screen === screen) return;
       state.screen = screen;
       renderScreen();
     }
@@ -1378,8 +1524,8 @@
     function renderMediaBox(track, extraClass = '') {
       if (track.type === 'video') {
         return `
-          <div id="videoBox" title="Клик: contain / cover" class="w-[112px] h-[112px] shrink-0 rounded-xl overflow-hidden bg-black shadow-lg border ${state.theme === 'frosted' ? 'border-white/50' : 'border-white/35'} relative cursor-pointer ${extraClass}">
-            <video id="npVideo" src="${track.url}" class="w-full h-full ${state.videoFit === 'cover' ? 'object-cover' : 'object-contain'}" playsinline webkit-playsinline></video>
+          <div id="videoBox" title="Нажмите для переключения contain / cover" class="w-[112px] h-[112px] shrink-0 rounded-xl overflow-hidden bg-black shadow-lg border ${state.theme === 'frosted' ? 'border-white/50' : 'border-white/35'} relative cursor-pointer ${extraClass}">
+            <video id="npVideo" src="${track.url || ''}" class="w-full h-full ${state.videoFit === 'cover' ? 'object-cover' : 'object-contain'}" playsinline webkit-playsinline></video>
             <span class="absolute bottom-1 right-1 px-1 py-0.5 text-[8px] font-bold rounded bg-black/60 text-white uppercase">${state.videoFit}</span>
           </div>
         `;
@@ -1393,23 +1539,25 @@
 
     function bindVideoEvents() {
       const track = currentTrack();
-      if (track.type !== 'video') return;
+      if (!track || track.type !== 'video') return;
       videoEl = document.getElementById('npVideo');
       const box = document.getElementById('videoBox');
       if (!videoEl) return;
 
-      videoEl.volume = state.volume;
-      videoEl.currentTime = state.currentTime || 0;
-      videoEl.addEventListener('loadedmetadata', () => {
-        state.duration = videoEl.duration || 0;
-        updateProgressUI();
-      });
-      videoEl.addEventListener('timeupdate', () => {
-        state.currentTime = videoEl.currentTime || 0;
-        updateProgressUI();
-      });
-      videoEl.addEventListener('ended', handleTrackEnded);
-      if (state.isPlaying) videoEl.play().catch(() => {});
+      try {
+        videoEl.volume = state.volume;
+        videoEl.currentTime = state.currentTime || 0;
+        videoEl.addEventListener('loadedmetadata', () => {
+          state.duration = videoEl.duration || 0;
+          updateProgressUI();
+        });
+        videoEl.addEventListener('timeupdate', () => {
+          state.currentTime = videoEl.currentTime || 0;
+          updateProgressUI();
+        });
+        videoEl.addEventListener('ended', handleTrackEnded);
+        if (state.isPlaying) videoEl.play().catch(() => {});
+      } catch (_) {}
 
       if (box) {
         box.addEventListener('click', (e) => {
@@ -1422,231 +1570,230 @@
     }
 
     function renderScreen() {
-      updateShellAndTheme();
-      const track = currentTrack();
-      if (state.screen !== 'nowPlaying') videoEl = null;
+      try {
+        updateShellAndTheme();
+        const track = currentTrack();
+        if (state.screen !== 'nowPlaying') videoEl = null;
 
-      const padClass = state.theme === 'classic' ? 'p-0' : 'px-2 pb-2';
+        const padClass = state.theme === 'classic' ? 'p-0' : 'px-2 pb-2';
 
-      // -------------------- MAIN MENU --------------------
-      if (state.screen === 'menu') {
-        const rows = MENU_ITEMS.map((item, idx) => {
-          const active = idx === state.menuIndex;
-          return `
-            <button data-menu-idx="${idx}" class="w-full flex items-center justify-between gap-2 px-2.5 py-1.5 ${state.theme === 'classic' ? 'text-[12px] font-bold' : 'rounded-lg text-[11.5px] font-medium'} text-left transition ${active ? 'menu-item-active font-semibold' : 'opacity-85 hover:opacity-100'}">
-              <div class="flex items-center gap-2 min-w-0">
-                ${state.theme === 'classic' ? '' : `<span class="opacity-80 shrink-0">${getIcon(item.icon, 13)}</span>`}
-                <span class="truncate">${item.label}</span>
-              </div>
-              ${active ? `<span class="text-[11px] opacity-90">›</span>` : ''}
-            </button>
-          `;
-        }).join('');
-
-        screenContent.innerHTML = `
-          <div class="flex-1 min-h-0 grid grid-cols-12 ${state.theme === 'classic' ? 'gap-0' : 'gap-2'} ${padClass}">
-            <div class="col-span-7 glass-panel ${state.theme === 'classic' ? 'border-r border-slate-300 py-1' : 'p-1.5'} flex flex-col justify-start gap-0.5 overflow-y-auto no-scrollbar">
-              ${rows}
-            </div>
-            <div class="col-span-5 flex flex-col items-center justify-center p-1.5 text-center ${state.theme === 'classic' ? 'bg-slate-100' : ''}">
-              <div class="w-24 h-24 ${state.theme === 'classic' ? 'rounded-[2px] border border-slate-300' : 'rounded-2xl border border-white/35'} overflow-hidden shadow-md mb-2 flex items-center justify-center" style="background:${track.gradient}">
-                ${track.coverSvg ? track.coverSvg : getIcon(track.type === 'video' ? 'video' : 'music', 32)}
-              </div>
-              <div class="text-[11px] font-semibold leading-tight line-clamp-2 px-1">${track.title}</div>
-              <div class="text-[10px] text-muted truncate w-full px-1">${track.artist}</div>
-              ${state.isPlaying ? `
-                <div class="mt-1.5 h-3 flex items-end gap-0.5 opacity-80">
-                  <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+        // -------------------- MAIN MENU --------------------
+        if (state.screen === 'menu') {
+          const rows = MENU_ITEMS.map((item, idx) => {
+            const active = idx === state.menuIndex;
+            return `
+              <button data-menu-idx="${idx}" class="w-full flex items-center justify-between gap-2 px-2.5 py-1.5 ${state.theme === 'classic' ? 'text-[11.5px] font-bold' : 'rounded-lg text-[11px] font-medium'} text-left transition ${active ? 'menu-item-active font-semibold' : 'opacity-85 hover:opacity-100'}">
+                <div class="flex items-center gap-2 min-w-0">
+                  ${state.theme === 'classic' ? '' : `<span class="opacity-80 shrink-0">${getIcon(item.icon, 13)}</span>`}
+                  <span class="truncate">${item.label}</span>
                 </div>
-              ` : ''}
-            </div>
-          </div>
-        `;
-
-        screenContent.querySelectorAll('[data-menu-idx]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            state.menuIndex = Number(btn.dataset.menuIdx);
-            activateSelectedItem();
-          });
-        });
-      }
-
-      // -------------------- NOW PLAYING --------------------
-      else if (state.screen === 'nowPlaying') {
-        const pct = state.duration > 0 ? (state.currentTime / state.duration) * 100 : 0;
-
-        if (state.theme === 'frosted') {
-          screenContent.innerHTML = `
-            <div class="flex-1 min-h-0 flex flex-col justify-between px-3 pb-2.5 pt-2">
-              <div class="flex items-center gap-3">
-                ${renderMediaBox(track)}
-                <div class="flex-1 min-w-0 flex flex-col justify-center">
-                  <div class="text-[14px] font-bold text-white leading-snug line-clamp-2">${track.title}</div>
-                  <div class="text-[12px] text-white/75 truncate mt-0.5">${track.artist}</div>
-                  <div class="text-[11px] text-white/55 truncate">${track.album || track.format}</div>
-                </div>
-              </div>
-              <div class="space-y-1.5">
-                <input id="npProgress" type="range" min="0" max="100" step="0.2" value="${pct}" class="glass-slider" />
-                <div class="flex items-center justify-between text-[10px] text-white/65 font-medium">
-                  <span id="npElapsed">${formatTime(state.currentTime)}</span>
-                  <span id="npRemaining">-${formatTime(Math.max(0, state.duration - state.currentTime))}</span>
-                </div>
-              </div>
-              <div class="flex items-center justify-between text-white/85 pt-0.5">
-                <button id="npVolBtn" class="w-8 h-8 rounded-full border border-white/40 flex items-center justify-center hover:bg-white/10 transition" title="Громкость">
-                  ${getIcon('volume', 14)}
-                </button>
-                <div class="flex items-center gap-1.5 text-[11px] font-medium">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
-                  <span>AirPods</span>
-                </div>
-                <button id="npListBtn" class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-white/10 transition" title="Плейлист">
-                  ${getIcon('list', 15)}
-                </button>
-              </div>
-            </div>
-          `;
-        } else if (state.theme === 'classic') {
-          screenContent.innerHTML = `
-            <div class="flex-1 min-h-0 flex flex-col justify-between bg-white px-3 py-2.5">
-              <div class="flex items-center gap-3">
-                <div class="classic-reflection">
-                  ${renderMediaBox(track)}
-                </div>
-                <div class="flex-1 min-w-0 flex flex-col justify-center text-left">
-                  <div class="text-[13px] font-bold text-slate-900 leading-tight line-clamp-2">${track.title}</div>
-                  <div class="text-[11px] font-medium text-slate-600 truncate mt-0.5">${track.artist}</div>
-                  <div class="text-[10px] text-slate-500 truncate">${track.album || ''}</div>
-                  <div class="flex items-center gap-0.5 text-slate-500 mt-1">${getIcon('star', 10)}${getIcon('star', 10)}${getIcon('star', 10)}${getIcon('star', 10)}${getIcon('star', 10)}</div>
-                  <div class="text-[10px] font-bold text-slate-700 mt-0.5">${state.currentTrackIndex + 1} из ${state.tracks.length}</div>
-                </div>
-              </div>
-              <div class="flex items-center gap-2 pt-2">
-                <span id="npElapsed" class="text-[10px] font-bold text-slate-800 w-7 text-right">${formatTime(state.currentTime)}</span>
-                <div id="classicTrackBar" class="classic-progress-track flex-1">
-                  <div id="npClassicFill" class="classic-progress-fill" style="width:${pct}%"></div>
-                </div>
-                <span id="npRemaining" class="text-[10px] font-bold text-slate-800 w-8">-${formatTime(Math.max(0, state.duration - state.currentTime))}</span>
-              </div>
-            </div>
-          `;
-        } else {
-          // Liquid Glass
-          screenContent.innerHTML = `
-            <div class="flex-1 min-h-0 flex flex-col justify-between px-2.5 pb-2 pt-1.5 gap-1.5">
-              <div class="flex items-center gap-2.5">
-                ${renderMediaBox(track)}
-                <div class="flex-1 min-w-0 flex flex-col justify-center">
-                  <div class="flex items-center gap-1.5 mb-1">
-                    <span class="px-1.5 py-0.5 text-[9px] font-bold rounded bg-white/50 border border-white/60">${track.format}</span>
-                    <span id="npSeekBadge" class="hidden px-1.5 py-0.5 text-[9px] font-bold rounded bg-slate-900/75 text-white"></span>
-                  </div>
-                  <div class="text-[13.5px] font-bold leading-snug line-clamp-2">${track.title}</div>
-                  <div class="text-[11px] text-muted truncate mt-0.5">${track.artist}</div>
-                  <div class="text-[10px] text-muted truncate opacity-75">${track.album || ''}</div>
-                </div>
-              </div>
-              <div class="space-y-1">
-                <div class="flex items-center justify-between text-[10px] text-muted font-medium">
-                  <span id="npElapsed">${formatTime(state.currentTime)}</span>
-                  <span id="npRemaining">-${formatTime(Math.max(0, state.duration - state.currentTime))}</span>
-                </div>
-                <input id="npProgress" type="range" min="0" max="100" step="0.2" value="${pct}" class="glass-slider" />
-              </div>
-              <div class="glass-panel px-2.5 py-1.5 flex items-center justify-between text-[10px]">
-                <div class="flex items-center gap-1.5 truncate opacity-85">
-                  ${getIcon('volume', 12)}
-                  <span>Liquid Audio</span>
-                </div>
-                <button id="npListBtn" class="hover:scale-110 transition" title="Список треков">${getIcon('list', 13)}</button>
-              </div>
-            </div>
-          `;
-        }
-
-        bindVideoEvents();
-
-        const slider = document.getElementById('npProgress');
-        if (slider) {
-          slider.addEventListener('input', (e) => {
-            seekTo((Number(e.target.value) / 100) * (state.duration || 0));
-          });
-        }
-        const classicBar = document.getElementById('classicTrackBar');
-        if (classicBar) {
-          classicBar.addEventListener('click', (e) => {
-            const rect = classicBar.getBoundingClientRect();
-            const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-            seekTo(ratio * (state.duration || 0));
-          });
-        }
-        const listBtn = document.getElementById('npListBtn');
-        if (listBtn) listBtn.addEventListener('click', () => { playClickTick(); navigateTo('library'); });
-        const volBtn = document.getElementById('npVolBtn');
-        if (volBtn) volBtn.addEventListener('click', () => {
-          playClickTick();
-          const nextVol = state.volume >= 0.9 ? 0.4 : Math.min(1, state.volume + 0.25);
-          setVolume(nextVol, true);
-        });
-      }
-
-      // -------------------- SAVED FOLDERS --------------------
-      else if (state.screen === 'folders') {
-        const folders = getSavedFolders();
-        const rows = folders.length ? folders.map((f, i) => {
-          const selected = i === state.foldersIndex;
-          return `
-            <div data-folder-row="${i}" class="w-full flex items-center justify-between gap-1.5 px-2 py-1.5 ${state.theme === 'classic' ? 'border-b border-slate-100' : 'rounded-lg'} transition ${selected ? 'menu-item-active' : 'hover:bg-white/10'}">
-              <button data-open-folder="${f.name}" class="flex-1 min-w-0 flex items-center gap-2 text-left">
-                <span class="opacity-80 shrink-0">${getIcon('folder', 13)}</span>
-                <div class="min-w-0">
-                  <div class="text-[11px] font-semibold truncate">${f.name}</div>
-                  <div class="text-[9.5px] text-muted">${f.count} трек.</div>
-                </div>
+                ${active ? `<span class="text-[11px] opacity-90 shrink-0">›</span>` : ''}
               </button>
-              <button data-del-folder="${f.name}" title="Удалить папку" class="shrink-0 p-1.5 rounded-md text-rose-500 hover:bg-rose-500/15 transition">
-                ${getIcon('trash', 12)}
-              </button>
-            </div>
-          `;
-        }).join('') : `
-          <div class="text-[11px] text-muted text-center py-8 px-3 leading-snug">
-            Нет сохранённых папок.<br/>Загрузите папку MP3/MP4.
-          </div>
-        `;
+            `;
+          }).join('');
 
-        screenContent.innerHTML = `
-          <div class="flex-1 min-h-0 flex flex-col ${padClass}">
-            <div class="flex-1 min-h-0 glass-panel flex flex-col overflow-hidden">
-              <div class="shrink-0 flex items-center justify-between px-2.5 py-1.5 border-b ${state.theme === 'classic' ? 'border-slate-200 bg-slate-50' : 'border-white/20'}">
-                <span class="text-[11px] font-semibold">Загруженные папки</span>
-                <span class="text-[9.5px] text-muted">${folders.length} шт.</span>
-              </div>
-              <div id="scrollList" class="flex-1 min-h-0 overflow-y-auto no-scrollbar p-1 flex flex-col gap-0.5">
+          screenContent.innerHTML = `
+            <div class="flex-1 min-h-0 grid grid-cols-12 ${state.theme === 'classic' ? 'gap-0' : 'gap-2'} ${padClass}">
+              <div class="col-span-7 glass-panel ${state.theme === 'classic' ? 'border-r border-slate-300 py-1' : 'p-1.5'} flex flex-col justify-start gap-0.5 overflow-y-auto no-scrollbar">
                 ${rows}
               </div>
+              <div class="col-span-5 flex flex-col items-center justify-center p-1.5 text-center ${state.theme === 'classic' ? 'bg-slate-100' : ''}">
+                <div class="w-24 h-24 ${state.theme === 'classic' ? 'rounded-[2px] border border-slate-300' : 'rounded-2xl border border-white/35'} overflow-hidden shadow-md mb-2 flex items-center justify-center" style="background:${track.gradient}">
+                  ${track.coverSvg ? track.coverSvg : getIcon(track.type === 'video' ? 'video' : 'music', 32)}
+                </div>
+                <div class="text-[11px] font-semibold leading-tight line-clamp-2 px-1">${track.title}</div>
+                <div class="text-[10px] text-muted truncate w-full px-1">${track.artist}</div>
+                ${state.isPlaying ? `
+                  <div class="mt-1.5 h-3 flex items-end gap-0.5 opacity-80">
+                    <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+                  </div>
+                ` : ''}
+              </div>
             </div>
-          </div>
-        `;
+          `;
 
-        screenContent.querySelectorAll('[data-open-folder]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            playClickTick();
-            state.activeFolder = btn.dataset.openFolder;
-            state.libraryFilter = 'all';
-            state.libraryIndex = 0;
-            savePrefs();
-            navigateTo('library');
+          screenContent.querySelectorAll('[data-menu-idx]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              state.menuIndex = Number(btn.dataset.menuIdx);
+              activateSelectedItem();
+            });
           });
-        });
+        }
 
-        screenContent.querySelectorAll('[data-del-folder]').forEach(btn => {
-          btn.addEventListener('click', async (e) => {
-            e.stopPropagation();
-            const folderName = btn.dataset.delFolder;
+        // -------------------- NOW PLAYING --------------------
+        else if (state.screen === 'nowPlaying') {
+          const pct = state.duration > 0 ? (state.currentTime / state.duration) * 100 : 0;
+
+          if (state.theme === 'frosted') {
+            screenContent.innerHTML = `
+              <div class="flex-1 min-h-0 flex flex-col justify-between px-3 pb-2.5 pt-2">
+                <div class="flex items-center gap-3">
+                  ${renderMediaBox(track)}
+                  <div class="flex-1 min-w-0 flex flex-col justify-center">
+                    <div class="text-[14px] font-bold text-white leading-snug line-clamp-2">${track.title}</div>
+                    <div class="text-[12px] text-white/75 truncate mt-0.5">${track.artist}</div>
+                    <div class="text-[11px] text-white/55 truncate">${track.album || track.format}</div>
+                  </div>
+                </div>
+                <div class="space-y-1.5">
+                  <input id="npProgress" type="range" min="0" max="100" step="0.2" value="${pct}" class="glass-slider" />
+                  <div class="flex items-center justify-between text-[10px] text-white/65 font-medium">
+                    <span id="npElapsed">${formatTime(state.currentTime)}</span>
+                    <span id="npRemaining">-${formatTime(Math.max(0, state.duration - state.currentTime))}</span>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between text-white/85 pt-0.5">
+                  <button id="npVolBtn" class="w-8 h-8 rounded-full border border-white/40 flex items-center justify-center hover:bg-white/10 transition" title="Громкость">
+                    ${getIcon('volume', 14)}
+                  </button>
+                  <div class="flex items-center gap-1.5 text-[11px] font-medium">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+                    <span>AirPods</span>
+                  </div>
+                  <button id="npListBtn" class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-white/10 transition" title="Плейлист">
+                    ${getIcon('list', 15)}
+                  </button>
+                </div>
+              </div>
+            `;
+          } else if (state.theme === 'classic') {
+            screenContent.innerHTML = `
+              <div class="flex-1 min-h-0 flex flex-col justify-between bg-white px-3 py-2.5">
+                <div class="flex items-center gap-3">
+                  <div class="classic-reflection">
+                    ${renderMediaBox(track)}
+                  </div>
+                  <div class="flex-1 min-w-0 flex flex-col justify-center text-left">
+                    <div class="text-[13px] font-bold text-slate-900 leading-tight line-clamp-2">${track.title}</div>
+                    <div class="text-[11px] font-medium text-slate-600 truncate mt-0.5">${track.artist}</div>
+                    <div class="text-[10px] text-slate-500 truncate">${track.album || ''}</div>
+                    <div class="flex items-center gap-0.5 text-slate-500 mt-1">${getIcon('star', 10)}${getIcon('star', 10)}${getIcon('star', 10)}${getIcon('star', 10)}${getIcon('star', 10)}</div>
+                    <div class="text-[10px] font-bold text-slate-700 mt-0.5">${state.currentTrackIndex + 1} из ${state.tracks.length}</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 pt-2">
+                  <span id="npElapsed" class="text-[10px] font-bold text-slate-800 w-7 text-right">${formatTime(state.currentTime)}</span>
+                  <div id="classicTrackBar" class="classic-progress-track flex-1">
+                    <div id="npClassicFill" class="classic-progress-fill" style="width:${pct}%"></div>
+                  </div>
+                  <span id="npRemaining" class="text-[10px] font-bold text-slate-800 w-8">-${formatTime(Math.max(0, state.duration - state.currentTime))}</span>
+                </div>
+              </div>
+            `;
+          } else {
+            screenContent.innerHTML = `
+              <div class="flex-1 min-h-0 flex flex-col justify-between px-2.5 pb-2 pt-1.5 gap-1.5">
+                <div class="flex items-center gap-2.5">
+                  ${renderMediaBox(track)}
+                  <div class="flex-1 min-w-0 flex flex-col justify-center">
+                    <div class="flex items-center gap-1.5 mb-1">
+                      <span class="px-1.5 py-0.5 text-[9px] font-bold rounded bg-white/50 border border-white/60">${track.format}</span>
+                      <span id="npSeekBadge" class="hidden px-1.5 py-0.5 text-[9px] font-bold rounded bg-slate-900/75 text-white"></span>
+                    </div>
+                    <div class="text-[13.5px] font-bold leading-snug line-clamp-2">${track.title}</div>
+                    <div class="text-[11px] text-muted truncate mt-0.5">${track.artist}</div>
+                    <div class="text-[10px] text-muted truncate opacity-75">${track.album || ''}</div>
+                  </div>
+                </div>
+                <div class="space-y-1">
+                  <div class="flex items-center justify-between text-[10px] text-muted font-medium">
+                    <span id="npElapsed">${formatTime(state.currentTime)}</span>
+                    <span id="npRemaining">-${formatTime(Math.max(0, state.duration - state.currentTime))}</span>
+                  </div>
+                  <input id="npProgress" type="range" min="0" max="100" step="0.2" value="${pct}" class="glass-slider" />
+                </div>
+                <div class="glass-panel px-2.5 py-1.5 flex items-center justify-between text-[10px]">
+                  <div class="flex items-center gap-1.5 truncate opacity-85">
+                    ${getIcon('volume', 12)}
+                    <span>Liquid Audio</span>
+                  </div>
+                  <button id="npListBtn" class="hover:scale-110 transition" title="Список треков">${getIcon('list', 13)}</button>
+                </div>
+              </div>
+            `;
+          }
+
+          bindVideoEvents();
+
+          const slider = document.getElementById('npProgress');
+          if (slider) {
+            slider.addEventListener('input', (e) => {
+              seekTo((Number(e.target.value) / 100) * (state.duration || 0));
+            });
+          }
+          const classicBar = document.getElementById('classicTrackBar');
+          if (classicBar) {
+            classicBar.addEventListener('click', (e) => {
+              const rect = classicBar.getBoundingClientRect();
+              const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+              seekTo(ratio * (state.duration || 0));
+            });
+          }
+          const listBtn = document.getElementById('npListBtn');
+          if (listBtn) listBtn.addEventListener('click', () => { playClickTick(); navigateTo('library'); });
+          const volBtn = document.getElementById('npVolBtn');
+          if (volBtn) volBtn.addEventListener('click', () => {
             playClickTick();
-            try {
+            const nextVol = state.volume >= 0.9 ? 0.4 : Math.min(1, state.volume + 0.25);
+            setVolume(nextVol, true);
+          });
+        }
+
+        // -------------------- SAVED FOLDERS --------------------
+        else if (state.screen === 'folders') {
+          const folders = getSavedFolders();
+          const rows = folders.length ? folders.map((f, i) => {
+            const selected = i === state.foldersIndex;
+            return `
+              <div data-folder-row="${i}" class="w-full flex items-center justify-between gap-1.5 px-2 py-1.5 ${state.theme === 'classic' ? 'border-b border-slate-100' : 'rounded-lg'} transition ${selected ? 'menu-item-active' : 'hover:bg-white/10'}">
+                <button data-open-folder="${f.name}" class="flex-1 min-w-0 flex items-center gap-2 text-left">
+                  <span class="opacity-80 shrink-0">${getIcon('folder', 13)}</span>
+                  <div class="min-w-0">
+                    <div class="text-[11px] font-semibold truncate">${f.name}</div>
+                    <div class="text-[9.5px] text-muted">${f.count} трек.</div>
+                  </div>
+                </button>
+                <button data-del-folder="${f.name}" title="Удалить папку" class="shrink-0 p-1.5 rounded-md text-rose-500 hover:bg-rose-500/15 transition">
+                  ${getIcon('trash', 12)}
+                </button>
+              </div>
+            `;
+          }).join('') : `
+            <div class="text-[11px] text-muted text-center py-8 px-3 leading-snug">
+              Нет сохранённых папок.<br/>Нажмите «Загрузить папку».
+            </div>
+          `;
+
+          screenContent.innerHTML = `
+            <div class="flex-1 min-h-0 flex flex-col ${padClass}">
+              <div class="flex-1 min-h-0 glass-panel flex flex-col overflow-hidden">
+                <div class="shrink-0 flex items-center justify-between px-2.5 py-1.5 border-b ${state.theme === 'classic' ? 'border-slate-200 bg-slate-50' : 'border-white/20'}">
+                  <span class="text-[11px] font-semibold">Загруженные папки</span>
+                  <span class="text-[9.5px] text-muted">${folders.length} шт.</span>
+                </div>
+                <div id="scrollList" class="flex-1 min-h-0 overflow-y-auto no-scrollbar p-1 flex flex-col gap-0.5">
+                  ${rows}
+                </div>
+              </div>
+            </div>
+          `;
+
+          screenContent.querySelectorAll('[data-open-folder]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              playClickTick();
+              state.activeFolder = btn.dataset.openFolder;
+              state.libraryFilter = 'all';
+              state.libraryIndex = 0;
+              savePrefs();
+              navigateTo('library');
+            });
+          });
+
+          screenContent.querySelectorAll('[data-del-folder]').forEach(btn => {
+            btn.addEventListener('click', async (e) => {
+              e.stopPropagation();
+              const folderName = btn.dataset.delFolder;
+              playClickTick();
               await deleteFolderFromDB(folderName);
               state.tracks.forEach(t => {
                 if (!t.isDemo && (t.folder || t.album || 'Отдельные файлы') === folderName && t.url) {
@@ -1660,122 +1807,132 @@
               savePrefs();
               renderScreen();
               showToast(`Папка удалена: ${folderName}`);
-            } catch (_) {
-              showToast('Ошибка удаления папки');
-            }
-          });
-        });
-      }
-
-      // -------------------- LIBRARY / RECENTS --------------------
-      else if (state.screen === 'library' || state.screen === 'recents') {
-        const isRecents = state.screen === 'recents';
-        const list = isRecents ? state.recents : filteredLibraryTracks();
-        const activeIdx = isRecents ? state.recentsIndex : state.libraryIndex;
-
-        const filterHtml = isRecents
-          ? `<div class="shrink-0 text-[11px] font-semibold px-2 py-1 border-b border-black/10">Недавние</div>`
-          : `
-            <div class="shrink-0 flex items-center gap-1 px-1.5 py-1.5 border-b ${state.theme === 'classic' ? 'border-slate-200 bg-slate-50' : 'border-white/20'}">
-              ${['all', 'MP3', 'MP4'].map(f => `
-                <button data-filter="${f}" class="px-2.5 py-1 rounded-full text-[10px] font-semibold transition ${state.libraryFilter === f ? 'menu-item-active' : 'opacity-65 hover:opacity-100'}">
-                  ${f === 'all' ? `Все (${filteredLibraryTracks().length})` : f}
-                </button>
-              `).join('')}
-            </div>
-          `;
-
-        const rows = list.length ? list.map((t, i) => {
-          const selected = i === activeIdx;
-          const isCurr = currentTrack()?.id === t.id;
-          return `
-            <button data-track-id="${t.id}" data-row-idx="${i}" class="w-full flex items-center justify-between gap-2 px-2 py-1.5 ${state.theme === 'classic' ? 'border-b border-slate-100' : 'rounded-lg'} text-left transition ${selected ? 'menu-item-active' : 'hover:bg-white/10'}">
-              <div class="flex items-center gap-2 min-w-0">
-                <span class="opacity-75 shrink-0">${getIcon(t.type === 'video' ? 'video' : 'music', 12)}</span>
-                <div class="min-w-0">
-                  <div class="text-[11px] font-semibold truncate">${t.title}</div>
-                  <div class="text-[9.5px] text-muted truncate">${t.artist}</div>
-                </div>
-              </div>
-              <span class="text-[9px] font-bold opacity-75 shrink-0 flex items-center">${isCurr && state.isPlaying ? getIcon('play', 10) : t.format}</span>
-            </button>
-          `;
-        }).join('') : `<div class="text-[11px] text-muted text-center py-6">Нет файлов</div>`;
-
-        screenContent.innerHTML = `
-          <div class="flex-1 min-h-0 flex flex-col ${padClass}">
-            <div class="flex-1 min-h-0 glass-panel flex flex-col overflow-hidden">
-              ${filterHtml}
-              <div id="scrollList" class="flex-1 min-h-0 overflow-y-auto no-scrollbar p-1 flex flex-col gap-0.5">
-                ${rows}
-              </div>
-            </div>
-          </div>
-        `;
-
-        if (!isRecents) {
-          screenContent.querySelectorAll('[data-filter]').forEach(btn => {
-            btn.addEventListener('click', () => {
-              playClickTick();
-              state.libraryFilter = btn.dataset.filter;
-              state.libraryIndex = 0;
-              renderScreen();
             });
           });
         }
 
-        screenContent.querySelectorAll('[data-track-id]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const idx = state.tracks.findIndex(t => t.id === btn.dataset.trackId);
-            if (idx >= 0) {
-              playTrackByIndex(idx, true);
-              navigateTo('nowPlaying');
-            }
-          });
-        });
+        // -------------------- LIBRARY / RECENTS --------------------
+        else if (state.screen === 'library' || state.screen === 'recents') {
+          const isRecents = state.screen === 'recents';
+          const list = isRecents ? state.recents : filteredLibraryTracks();
+          const activeIdx = isRecents ? state.recentsIndex : state.libraryIndex;
 
-        const scrollEl = document.getElementById('scrollList');
-        const activeEl = scrollEl?.querySelector(`[data-row-idx="${activeIdx}"]`);
-        if (activeEl) activeEl.scrollIntoView({ block: 'nearest' });
-      }
+          const filterHtml = isRecents
+            ? `<div class="shrink-0 text-[11px] font-semibold px-2 py-1 border-b border-black/10">Недавние</div>`
+            : `
+              <div class="shrink-0 flex items-center gap-1 px-1.5 py-1.5 border-b ${state.theme === 'classic' ? 'border-slate-200 bg-slate-50' : 'border-white/20'}">
+                ${['all', 'MP3', 'MP4'].map(f => `
+                  <button data-filter="${f}" class="px-2.5 py-1 rounded-full text-[10px] font-semibold transition ${state.libraryFilter === f ? 'menu-item-active' : 'opacity-65 hover:opacity-100'}">
+                    ${f === 'all' ? `Все (${filteredLibraryTracks().length})` : f}
+                  </button>
+                `).join('')}
+              </div>
+            `;
 
-      // -------------------- SETTINGS --------------------
-      else if (state.screen === 'settings') {
-        const currentThemeName = THEMES.find(t => t.id === state.theme)?.name || 'Liquid Glass';
-        const savedCount = state.tracks.filter(t => !t.isDemo).length;
-        const items = [
-          { id: 'theme', label: 'Тема', value: currentThemeName },
-          { id: 'sound', label: 'Звук клика', value: state.clickSound ? 'Вкл' : 'Выкл' },
-          { id: 'shuffle', label: 'Перемешивание', value: state.shuffle ? 'Вкл' : 'Выкл' },
-          { id: 'folder', label: 'Загрузить папку', value: 'Открыть' },
-          { id: 'clearDB', label: 'Очистить медиатеку', value: `${savedCount} шт.` }
-        ];
+          const rows = list.length ? list.map((t, i) => {
+            const selected = i === activeIdx;
+            const isCurr = currentTrack()?.id === t.id;
+            return `
+              <button data-track-id="${t.id}" data-row-idx="${i}" class="w-full flex items-center justify-between gap-2 px-2 py-1.5 ${state.theme === 'classic' ? 'border-b border-slate-100' : 'rounded-lg'} text-left transition ${selected ? 'menu-item-active' : 'hover:bg-white/10'}">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="opacity-75 shrink-0">${getIcon(t.type === 'video' ? 'video' : 'music', 12)}</span>
+                  <div class="min-w-0">
+                    <div class="text-[11px] font-semibold truncate">${t.title}</div>
+                    <div class="text-[9.5px] text-muted truncate">${t.artist}</div>
+                  </div>
+                </div>
+                <span class="text-[9px] font-bold opacity-75 shrink-0 flex items-center">${isCurr && state.isPlaying ? getIcon('play', 10) : t.format}</span>
+              </button>
+            `;
+          }).join('') : `<div class="text-[11px] text-muted text-center py-6">Нет файлов</div>`;
 
-        screenContent.innerHTML = `
-          <div class="flex-1 min-h-0 flex flex-col ${padClass}">
-            <div class="flex-1 min-h-0 glass-panel p-1.5 flex flex-col gap-0.5 overflow-y-auto no-scrollbar">
-              <div class="text-[11px] font-semibold px-2 py-1 opacity-75">Настройки</div>
-              ${items.map((it, i) => `
-                <button data-set-idx="${i}" class="w-full flex items-center justify-between px-2.5 py-2 ${state.theme === 'classic' ? 'text-[11.5px] font-semibold' : 'rounded-lg text-[11px]'} transition ${i === state.settingsIndex ? 'menu-item-active font-semibold' : 'opacity-85 hover:opacity-100'} ${it.id === 'clearDB' ? 'text-rose-600' : ''}">
-                  <span>${it.label}</span>
-                  <span class="text-muted text-[10px] font-medium">${it.value}</span>
-                </button>
-              `).join('')}
+          screenContent.innerHTML = `
+            <div class="flex-1 min-h-0 flex flex-col ${padClass}">
+              <div class="flex-1 min-h-0 glass-panel flex flex-col overflow-hidden">
+                ${filterHtml}
+                <div id="scrollList" class="flex-1 min-h-0 overflow-y-auto no-scrollbar p-1 flex flex-col gap-0.5">
+                  ${rows}
+                </div>
+              </div>
             </div>
+          `;
+
+          if (!isRecents) {
+            screenContent.querySelectorAll('[data-filter]').forEach(btn => {
+              btn.addEventListener('click', () => {
+                playClickTick();
+                state.libraryFilter = btn.dataset.filter;
+                state.libraryIndex = 0;
+                renderScreen();
+              });
+            });
+          }
+
+          screenContent.querySelectorAll('[data-track-id]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const idx = state.tracks.findIndex(t => t.id === btn.dataset.trackId);
+              if (idx >= 0) {
+                playTrackByIndex(idx, true);
+                navigateTo('nowPlaying');
+              }
+            });
+          });
+
+          const scrollEl = document.getElementById('scrollList');
+          const activeEl = scrollEl?.querySelector(`[data-row-idx="${activeIdx}"]`);
+          if (activeEl) activeEl.scrollIntoView({ block: 'nearest' });
+        }
+
+        // -------------------- SETTINGS --------------------
+        else if (state.screen === 'settings') {
+          const currentThemeName = THEMES.find(t => t.id === state.theme)?.name || 'Liquid Glass';
+          const savedCount = state.tracks.filter(t => !t.isDemo).length;
+          const items = [
+            { id: 'theme', label: 'Тема', value: currentThemeName },
+            { id: 'sound', label: 'Звук клика', value: state.clickSound ? 'Вкл' : 'Выкл' },
+            { id: 'shuffle', label: 'Перемешивание', value: state.shuffle ? 'Вкл' : 'Выкл' },
+            { id: 'folder', label: 'Загрузить папку', value: 'Открыть' },
+            { id: 'clearDB', label: 'Очистить медиатеку', value: `${savedCount} шт.` }
+          ];
+
+          screenContent.innerHTML = `
+            <div class="flex-1 min-h-0 flex flex-col ${padClass}">
+              <div class="flex-1 min-h-0 glass-panel p-1.5 flex flex-col gap-0.5 overflow-y-auto no-scrollbar">
+                <div class="text-[11px] font-semibold px-2 py-1 opacity-75">Настройки</div>
+                ${items.map((it, i) => `
+                  <button data-set-idx="${i}" class="w-full flex items-center justify-between px-2.5 py-2 ${state.theme === 'classic' ? 'text-[11.5px] font-semibold' : 'rounded-lg text-[11px]'} transition ${i === state.settingsIndex ? 'menu-item-active font-semibold' : 'opacity-85 hover:opacity-100'} ${it.id === 'clearDB' ? 'text-rose-600' : ''}">
+                    <span>${it.label}</span>
+                    <span class="text-muted text-[10px] font-medium">${it.value}</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          `;
+
+          screenContent.querySelectorAll('[data-set-idx]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              state.settingsIndex = Number(btn.dataset.setIdx);
+              activateSelectedItem();
+            });
+          });
+        }
+      } catch (err) {
+        console.warn('Render fallback:', err);
+        screenContent.innerHTML = `
+          <div class="flex-1 flex flex-col items-center justify-center p-3 text-center gap-2">
+            <div class="text-[11px] font-semibold">iPod Главное меню</div>
+            <button id="fallbackMenuBtn" class="px-3 py-1.5 rounded-full bg-white/80 text-slate-900 text-[10px] font-semibold">Открыть список</button>
           </div>
         `;
-
-        screenContent.querySelectorAll('[data-set-idx]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            state.settingsIndex = Number(btn.dataset.setIdx);
-            activateSelectedItem();
-          });
+        document.getElementById('fallbackMenuBtn')?.addEventListener('click', () => {
+          state.screen = 'library';
+          renderScreen();
         });
       }
     }
 
     // =========================================================================
-    // CLICK WHEEL ACTIONS & GESTURES
+    // CLICK WHEEL ACTIONS, ROTATION & HOLD-TO-SEEK
     // =========================================================================
     function scrollSelection(delta) {
       playClickTick();
@@ -1811,11 +1968,8 @@
       playClickTick();
       if (state.screen === 'menu') {
         const item = MENU_ITEMS[state.menuIndex];
-        if (item.id === 'loadFolder') folderInput.click();
-        else {
-          if (item.id === 'library') state.activeFolder = null;
-          navigateTo(item.id);
-        }
+        if (item.id === 'library') state.activeFolder = null;
+        navigateTo(item.id);
       } else if (state.screen === 'folders') {
         const folders = getSavedFolders();
         const chosen = folders[state.foldersIndex];
@@ -1858,33 +2012,26 @@
         } else if (state.settingsIndex === 3) {
           folderInput.click();
         } else if (state.settingsIndex === 4) {
-          try {
-            await clearTracksDB();
-            state.tracks.filter(t => !t.isDemo && t.url).forEach(t => {
-              try { URL.revokeObjectURL(t.url); } catch (_) {}
-            });
-            stopDemoSynth();
-            audioEngine.pause();
-            state.isPlaying = false;
-            state.tracks = [...DEMO_TRACKS];
-            state.recents = [...DEMO_TRACKS.slice(0, 2)];
-            state.activeFolder = null;
-            state.currentTrackIndex = 0;
-            state.libraryIndex = 0;
-            state.foldersIndex = 0;
-            savePrefs();
-            showToast('Медиатека очищена');
-          } catch (err) {
-            showToast('Ошибка очистки IndexedDB');
-          }
+          await clearTracksDB();
+          state.tracks.filter(t => !t.isDemo && t.url).forEach(t => {
+            try { URL.revokeObjectURL(t.url); } catch (_) {}
+          });
+          stopDemoSynth();
+          try { audioEngine.pause(); } catch (_) {}
+          state.isPlaying = false;
+          state.tracks = [...DEMO_TRACKS];
+          state.recents = [...DEMO_TRACKS.slice(0, 2)];
+          state.activeFolder = null;
+          state.currentTrackIndex = 0;
+          state.libraryIndex = 0;
+          state.foldersIndex = 0;
+          savePrefs();
+          showToast('Медиатека очищена');
         }
         renderScreen();
       }
     }
 
-    // =========================================================================
-    // PREV / NEXT BUTTONS: Single tap = skip track, Hold (~350ms) = seek
-    // =========================================================================
     function attachHoldSeekButton(btnEl, direction) {
       let holdTimeout = null;
       let seekInterval = null;
@@ -1901,8 +2048,7 @@
           state.seekDirection = direction;
           updateProgressUI();
           seekInterval = setInterval(() => {
-            const step = 2.5 * direction;
-            seekTo((state.currentTime || 0) + step);
+            seekTo((state.currentTime || 0) + 2.5 * direction);
           }, 120);
         }, 350);
       };
@@ -1942,8 +2088,103 @@
       btnEl.addEventListener('pointerleave', cancelHold);
     }
 
-    document.getElementById('btnMenu').addEventListener('click', (e) => { e.stopPropagation(); goBack(); });
-    document.getElementById('btnCenter').addEventListener('click', (e) => { e.stopPropagation(); activateSelectedItem(); });
-    document.getElementById('btnPlayPause').addEventListener('click', (e) => { e.stopPropagation(); togglePlayPause(); });
-    attachHoldSeekButton(document.getElementById('btnPrev'), -1);
-    attachHoldSeekButton(document.getElementById('btnNext'), 1);
+    function bindControls() {
+      document.getElementById('btnMenu').addEventListener('click', (e) => { e.stopPropagation(); goBack(); });
+      document.getElementById('btnCenter').addEventListener('click', (e) => { e.stopPropagation(); activateSelectedItem(); });
+      document.getElementById('btnPlayPause').addEventListener('click', (e) => { e.stopPropagation(); togglePlayPause(); });
+      attachHoldSeekButton(document.getElementById('btnPrev'), -1);
+      attachHoldSeekButton(document.getElementById('btnNext'), 1);
+
+      const wheel = document.getElementById('clickWheel');
+      let isDraggingWheel = false;
+      let lastAngle = null;
+      let angleAcc = 0;
+      const STEP_DEG = 20;
+
+      function pointerAngle(clientX, clientY) {
+        const rect = wheel.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        return (Math.atan2(clientY - cy, clientX - cx) * 180) / Math.PI;
+      }
+
+      wheel.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button')) return;
+        isDraggingWheel = true;
+        lastAngle = pointerAngle(e.clientX, e.clientY);
+        angleAcc = 0;
+        try { wheel.setPointerCapture(e.pointerId); } catch (_) {}
+      });
+
+      wheel.addEventListener('pointermove', (e) => {
+        if (!isDraggingWheel || lastAngle === null) return;
+        const ang = pointerAngle(e.clientX, e.clientY);
+        let diff = ang - lastAngle;
+        if (diff > 180) diff -= 360;
+        if (diff < -180) diff += 360;
+        lastAngle = ang;
+        angleAcc += diff;
+
+        while (Math.abs(angleAcc) >= STEP_DEG) {
+          const dir = angleAcc > 0 ? 1 : -1;
+          angleAcc -= dir * STEP_DEG;
+          scrollSelection(dir);
+        }
+      });
+
+      const endWheelDrag = () => {
+        isDraggingWheel = false;
+        lastAngle = null;
+        angleAcc = 0;
+      };
+      wheel.addEventListener('pointerup', endWheelDrag);
+      wheel.addEventListener('pointercancel', endWheelDrag);
+
+      wheel.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        scrollSelection(e.deltaY > 0 ? 1 : -1);
+      }, { passive: false });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown') { e.preventDefault(); scrollSelection(1); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); scrollSelection(-1); }
+        else if (e.key === 'Enter') { e.preventDefault(); activateSelectedItem(); }
+        else if (e.key === 'Escape' || e.key === 'Backspace') { e.preventDefault(); goBack(); }
+        else if (e.key === ' ') { e.preventDefault(); togglePlayPause(); }
+      });
+
+      folderInput.addEventListener('change', (e) => { handleFilesLoaded(e.target.files); e.target.value = ''; });
+      filesInput.addEventListener('change', (e) => { handleFilesLoaded(e.target.files); e.target.value = ''; });
+      document.getElementById('quickLoadFolder').addEventListener('click', () => folderInput.click());
+      document.getElementById('quickLoadFiles').addEventListener('click', () => filesInput.click());
+
+      ['dragenter', 'dragover'].forEach(evt => {
+        window.addEventListener(evt, (e) => { e.preventDefault(); document.body.classList.add('drop-active'); });
+      });
+      ['dragleave', 'drop'].forEach(evt => {
+        window.addEventListener(evt, (e) => {
+          e.preventDefault();
+          if (evt === 'drop' && e.dataTransfer?.files?.length) handleFilesLoaded(e.dataTransfer.files);
+          document.body.classList.remove('drop-active');
+        });
+      });
+    }
+
+    // =========================================================================
+    // IMMEDIATE INITIALIZATION ON DOM LOAD (Never hangs or stays gray)
+    // =========================================================================
+    function initPlayer() {
+      bindControls();
+      renderScreen();
+      // Non-blocking background restore from IndexedDB
+      restoreSavedLibrary().catch(() => {});
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initPlayer);
+    } else {
+      initPlayer();
+    }
+  </script>
+</body>
+</html>
