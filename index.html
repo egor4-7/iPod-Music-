@@ -1488,7 +1488,7 @@
       { id: 'zoom', label: 'Масштаб (Zoom)' }
     ];
 
-    const STORAGE_KEY = 'ipod_lg_prefs_v10';
+    const STORAGE_KEY = 'ipod_lg_prefs_v11';
     const DB_NAME = 'iPodLiquidGlassOfflineDB';
     const DB_STORE = 'tracks';
 
@@ -1513,8 +1513,8 @@
       coverAnim: 'coverflow',
       lang: 'ru',
       clickSound: true,
-      welcomeEnabled: false,
-      welcomeSeen: true,
+      welcomeEnabled: true,
+      welcomeSeen: false,
       swChecking: false,
       tourIndex: 0,
       repeatMode: false,
@@ -2216,7 +2216,6 @@
       }
     }
 
-    // Two built-in games: Snake & Brick
     let gameTimer = null;
     let gameOver = false;
     let gameScore = 0;
