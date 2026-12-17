@@ -1262,7 +1262,7 @@
               <div class="inscreen-card" id="inInfoBody"></div>
             </div>
 
-            <!-- Знакомство при первом открытии (с выбором языка на 1-м шаге) -->
+            <!-- Знакомство при первом открытии -->
             <div class="view-pane" id="view-tour">
               <div class="inscreen-card" style="justify-content:space-between;flex:1;">
                 <div class="inscreen-box">
@@ -2140,7 +2140,7 @@
       { id: 'nano', name: 'iPod Nano Lime' }
     ];
 
-    const STORAGE_KEY = 'ipod_lg_prefs_v12';
+    const STORAGE_KEY = 'ipod_lg_prefs_v13';
     const DB_NAME = 'iPodLiquidGlassOfflineDB';
     const DB_STORE = 'tracks';
 
@@ -2246,6 +2246,16 @@
     }
 
     const t = () => getLocalePack(state.lang);
+
+    function followSelectedItem(containerEl) {
+      if (!containerEl) return;
+      requestAnimationFrame(() => {
+        const activeRow = containerEl.querySelector('.menu-row.selected, .track-row.selected');
+        if (activeRow) {
+          activeRow.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        }
+      });
+    }
 
     function applyLanguageDirection() {
       const isRtl = RTL_LANGS.has(state.lang);
@@ -2876,6 +2886,7 @@
         };
         box.appendChild(row);
       });
+      followSelectedItem(box);
     }
 
     function activateMainMenuItem(id) {
@@ -3043,6 +3054,7 @@
         row.onclick = () => { state.gameSelectIdx = idx; startGame(g.id); };
         list.appendChild(row);
       });
+      followSelectedItem(list);
     }
 
     function renderMenuIconsView() {
@@ -3062,6 +3074,7 @@
         };
         list.appendChild(row);
       });
+      followSelectedItem(list);
     }
 
     function renderEqView() {
@@ -3078,6 +3091,7 @@
         row.onclick = () => { state.eqIndex = idx; state.eqPreset = p.id; persistPrefs(); renderEqView(); renderSettingsView(); };
         list.appendChild(row);
       });
+      followSelectedItem(list);
     }
 
     function renderNpExtraControls() {
@@ -3257,6 +3271,7 @@
         };
         list.appendChild(row);
       });
+      followSelectedItem(list);
     }
 
     document.getElementById('cancelSelectionBtn').onclick = () => {
@@ -3539,6 +3554,7 @@
         };
         list.appendChild(row);
       });
+      followSelectedItem(list);
     }
 
     function renderFoldersView() {
@@ -3628,6 +3644,7 @@
         };
         list.appendChild(row);
       });
+      followSelectedItem(list);
     }
 
     async function triggerSoftwareUpdate() {
@@ -3704,6 +3721,7 @@
         };
         list.appendChild(row);
       });
+      followSelectedItem(list);
     }
 
     function renderAnimationsView() {
@@ -3722,6 +3740,7 @@
         };
         list.appendChild(row);
       });
+      followSelectedItem(list);
     }
 
     function renderOfflineView() {
@@ -3872,8 +3891,16 @@
         state.animIndex = (state.animIndex + dir + len) % len;
         renderAnimationsView();
       } else if (state.view === 'tracks') {
+        const rows = filteredTracks();
         const scroller = document.getElementById('trackScroll');
-        if (scroller) scroller.scrollTop += dir * 44;
+        if (rows.length) {
+          const curIdx = rows.findIndex(item => item.id === state.currentId);
+          const nextIdx = ((curIdx >= 0 ? curIdx : 0) + dir + rows.length) % rows.length;
+          state.currentId = rows[nextIdx].id;
+          renderTracksView();
+        } else if (scroller) {
+          scroller.scrollTop += dir * 44;
+        }
       } else if (state.view === 'folders') {
         const scroller = document.getElementById('foldersList');
         if (scroller) scroller.scrollTop += dir * 44;
