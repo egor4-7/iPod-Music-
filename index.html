@@ -377,33 +377,14 @@
       background: #ffffff;
     }
 
-    .eq-bars.playing .eq-bar:nth-child(1) {
-      animation: eqBounce1 0.65s ease-in-out infinite alternate;
-    }
-    .eq-bars.playing .eq-bar:nth-child(2) {
-      animation: eqBounce2 0.52s ease-in-out infinite alternate;
-    }
-    .eq-bars.playing .eq-bar:nth-child(3) {
-      animation: eqBounce3 0.72s ease-in-out infinite alternate;
-    }
+    .eq-bars.playing .eq-bar:nth-child(1) { animation: eqBounce1 0.65s ease-in-out infinite alternate; }
+    .eq-bars.playing .eq-bar:nth-child(2) { animation: eqBounce2 0.52s ease-in-out infinite alternate; }
+    .eq-bars.playing .eq-bar:nth-child(3) { animation: eqBounce3 0.72s ease-in-out infinite alternate; }
+    .eq-bars.paused .eq-bar { animation: none; height: 2.5px; }
 
-    .eq-bars.paused .eq-bar {
-      animation: none;
-      height: 2.5px;
-    }
-
-    @keyframes eqBounce1 {
-      0% { height: 2.5px; }
-      100% { height: 11px; }
-    }
-    @keyframes eqBounce2 {
-      0% { height: 3.5px; }
-      100% { height: 12px; }
-    }
-    @keyframes eqBounce3 {
-      0% { height: 2.5px; }
-      100% { height: 9px; }
-    }
+    @keyframes eqBounce1 { 0% { height: 2.5px; } 100% { height: 11px; } }
+    @keyframes eqBounce2 { 0% { height: 3.5px; } 100% { height: 12px; } }
+    @keyframes eqBounce3 { 0% { height: 2.5px; } 100% { height: 9px; } }
 
     .menu-list {
       display: flex;
@@ -439,6 +420,22 @@
       display: flex;
       flex-direction: column;
       gap: 1px;
+    }
+
+    .menu-row-title-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      width: 100%;
+    }
+
+    .menu-row-ico {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      display: inline-grid;
+      place-items: center;
     }
 
     .menu-row-note {
@@ -499,6 +496,38 @@
       transition: height 0.25s ease;
     }
 
+    .game-canvas-wrap {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      background: rgba(15, 23, 42, 0.22);
+      border: 1px solid var(--glass-border);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .game-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 8px;
+      font-size: var(--fs-base);
+      font-weight: 700;
+      background: var(--glass-bg);
+      border-bottom: 1px solid var(--glass-border);
+      flex-shrink: 0;
+    }
+
+    #gameCanvas {
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+    }
+
     .filter-bar {
       display: flex;
       gap: 4px;
@@ -537,9 +566,7 @@
       flex-wrap: wrap;
     }
 
-    .bulk-toolbar.visible {
-      display: flex;
-    }
+    .bulk-toolbar.visible { display: flex; }
 
     .bulk-btn {
       border: none;
@@ -638,15 +665,8 @@
       gap: 1px;
     }
 
-    .track-row-title {
-      font-weight: 700;
-      min-width: 0;
-    }
-
-    .track-row-artist {
-      opacity: 0.76;
-      min-width: 0;
-    }
+    .track-row-title { font-weight: 700; min-width: 0; }
+    .track-row-artist { opacity: 0.76; min-width: 0; }
 
     .track-actions-group {
       display: inline-flex;
@@ -669,19 +689,9 @@
       font-size: var(--fs-base);
     }
 
-    .row-icon-btn:active {
-      transform: scale(0.88);
-    }
-
-    .row-icon-btn.fav-active {
-      color: var(--fav-pink);
-      background: rgba(255, 45, 120, 0.16);
-    }
-
-    .row-icon-btn.mode-on {
-      background: var(--accent);
-      color: #ffffff;
-    }
+    .row-icon-btn:active { transform: scale(0.88); }
+    .row-icon-btn.fav-active { color: var(--fav-pink); background: rgba(255, 45, 120, 0.16); }
+    .row-icon-btn.mode-on { background: var(--accent); color: #ffffff; }
 
     .cloud-status-ico {
       width: 15px;
@@ -709,18 +719,8 @@
       flex-wrap: wrap;
     }
 
-    .np-extra-controls {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      flex-wrap: wrap;
-    }
-
-    .np-meta-actions {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
+    .np-extra-controls { display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .np-meta-actions { display: inline-flex; align-items: center; gap: 5px; }
 
     .np-top-bar .row-icon-btn {
       width: 26px;
@@ -808,39 +808,12 @@
     }
 
     .np-content.layout-center .np-meta .mq-box { justify-content: center; }
+    .np-title { font-size: var(--fs-base); font-weight: 800; line-height: 1.2; }
+    .np-artist { font-size: var(--fs-base); font-weight: 600; color: var(--screen-muted); }
+    .np-sub { font-size: var(--fs-base); color: var(--screen-muted); }
 
-    .np-title {
-      font-size: var(--fs-base);
-      font-weight: 800;
-      line-height: 1.2;
-    }
-
-    .np-artist {
-      font-size: var(--fs-base);
-      font-weight: 600;
-      color: var(--screen-muted);
-    }
-
-    .np-sub {
-      font-size: var(--fs-base);
-      color: var(--screen-muted);
-    }
-
-    .np-seek-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      flex-shrink: 0;
-      width: 100%;
-    }
-
-    .np-slider {
-      width: 100%;
-      height: 6px;
-      accent-color: var(--accent);
-      cursor: pointer;
-    }
-
+    .np-seek-wrap { display: flex; flex-direction: column; gap: 3px; flex-shrink: 0; width: 100%; }
+    .np-slider { width: 100%; height: 6px; accent-color: var(--accent); cursor: pointer; }
     .np-times {
       display: flex;
       justify-content: space-between;
@@ -850,13 +823,7 @@
       color: var(--screen-muted);
     }
 
-    .inscreen-card {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      font-size: var(--fs-base);
-    }
-
+    .inscreen-card { display: flex; flex-direction: column; gap: 5px; font-size: var(--fs-base); }
     .inscreen-box {
       padding: 6px 8px;
       border-radius: 8px;
@@ -878,12 +845,7 @@
       font-family: inherit;
     }
 
-    .inscreen-btn-row {
-      display: flex;
-      gap: 5px;
-      flex-wrap: wrap;
-    }
-
+    .inscreen-btn-row { display: flex; gap: 5px; flex-wrap: wrap; }
     .inscreen-btn {
       border: 1px solid var(--glass-border);
       border-radius: 7px;
@@ -895,17 +857,8 @@
       color: var(--screen-text);
     }
 
-    .inscreen-btn.primary {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: transparent;
-    }
-
-    .inscreen-btn.danger {
-      background: var(--danger-red);
-      color: #ffffff;
-      border-color: transparent;
-    }
+    .inscreen-btn.primary { background: var(--accent); color: #ffffff; border-color: transparent; }
+    .inscreen-btn.danger { background: var(--danger-red); color: #ffffff; border-color: transparent; }
 
     .volume-hud {
       position: absolute;
@@ -998,10 +951,7 @@
       min-height: 0;
     }
 
-    .ipod-shell.landscape-mode .wheel-area {
-      width: 34%;
-      height: 100%;
-    }
+    .ipod-shell.landscape-mode .wheel-area { width: 34%; height: 100%; }
 
     .click-wheel {
       position: relative;
@@ -1086,11 +1036,7 @@
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
     }
 
-    .ext-btn.primary {
-      background: #0f172a;
-      color: #ffffff;
-      border-color: #0f172a;
-    }
+    .ext-btn.primary { background: #0f172a; color: #ffffff; border-color: #0f172a; }
 
     .footer-hint {
       font-size: 12px;
@@ -1126,13 +1072,13 @@
 </head>
 <body>
   <div class="workspace">
-    <div class="ipod-shell theme-frosted" id="ipodShell">
+    <div class="ipod-shell theme-classic" id="ipodShell">
       <div class="ipod-screen-bezel">
         <div class="ipod-display" id="ipodDisplay">
           <div class="status-bar">
             <div class="status-left">
               <span id="statusTitle">iPod</span>
-              <span id="clockLabel">21:10</span>
+              <span id="clockLabel">21:51</span>
             </div>
             <div class="status-right">
               <span id="playStateBadge">||</span>
@@ -1204,20 +1150,38 @@
               </div>
             </div>
 
-            <!-- Эквалайзер -->
+            <!-- 4. Игры (выбор игры и активный экран игры) -->
+            <div class="view-pane" id="view-games">
+              <div class="menu-list" id="gamesMenuList"></div>
+              <div class="game-canvas-wrap" id="gameCanvasWrap" style="display:none;">
+                <div class="game-top-bar">
+                  <span id="gameTitleLabel">Змейка</span>
+                  <span id="gameScoreLabel">Очки: 0</span>
+                  <button type="button" class="inscreen-btn" id="gameRestartBtn">Заново</button>
+                </div>
+                <canvas id="gameCanvas"></canvas>
+              </div>
+            </div>
+
+            <!-- 5. Эквалайзер -->
             <div class="view-pane" id="view-eq">
               <div class="eq-visual-strip" id="eqVisualStrip"></div>
               <div class="menu-list" id="eqPresetList"></div>
             </div>
 
-            <!-- Загруженные папки -->
+            <!-- 6. Загруженные папки -->
             <div class="view-pane" id="view-folders">
               <div class="track-scroll" id="foldersList"></div>
             </div>
 
-            <!-- Настройки -->
+            <!-- 7. Настройки -->
             <div class="view-pane" id="view-settings">
               <div class="menu-list" id="settingsMenuList"></div>
+            </div>
+
+            <!-- Выбор иконки для этого главного меню -->
+            <div class="view-pane" id="view-menu-icons">
+              <div class="menu-list" id="menuIconsList"></div>
             </div>
 
             <!-- Настройка кнопок плеера -->
@@ -1239,10 +1203,9 @@
             <div class="view-pane" id="view-guide">
               <div class="inscreen-card">
                 <div class="inscreen-box"><strong>Папки и файлы:</strong> загружайте папки или файлы MP3/MP4 и удаляйте отдельные папки в разделе «Загруженные папки».</div>
-                <div class="inscreen-box"><strong>Колесо и перемотка:</strong> ведите по кругу для прокрутки и громкости. Короткий тап меняет трек, удержание — перематывает без перескока.</div>
-                <div class="inscreen-box"><strong>Навигация назад:</strong> нажимайте «MENU» или проводите по экрану iPod слева направо, чтобы вернуться назад.</div>
+                <div class="inscreen-box"><strong>Колесо, свайп и перемотка:</strong> ведите по кругу для прокрутки и громкости. Свайп слева направо по экрану или кнопка MENU возвращают назад. Удержание кнопок перематывает.</div>
+                <div class="inscreen-box"><strong>Игры и иконки меню:</strong> в меню доступны «Змейка» и «Арканоид», а в настройках — выбор иконки (или отключение иконки) для этого меню.</div>
                 <div class="inscreen-box"><strong>Обложки и теги:</strong> загружайте обложку или удаляйте её красной кнопкой «Удалить обложку» — воспроизведение трека продолжается без перезахода.</div>
-                <div class="inscreen-box"><strong>Выделение и облако:</strong> удерживайте трек для галочек, используйте «Выделить все», «Поделиться», «Удалить все» или «Отменить». Зелёное облако — офлайн, перечёркнутое — нет кэша.</div>
               </div>
             </div>
 
@@ -1343,7 +1306,7 @@
 
     <div class="footer-hint">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 10h8M8 14h5"/></svg>
-      <span id="footerStatus">Офлайн-кэш готов • Эквалайзер • Избранное</span>
+      <span id="footerStatus">Офлайн-кэш готов • Эквалайзер • Избранное • Игры</span>
     </div>
   </div>
 
@@ -1353,6 +1316,13 @@
 
   <script>
     const CHEVRON_SVG = `<svg class="chevron-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 6 16 12 8 18"/></svg>`;
+
+    const MENU_ICON_CHOICES = [
+      { id: 'none', label: 'Без иконки', svg: '' },
+      { id: 'note', label: 'Нота', svg: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>` },
+      { id: 'star', label: 'Звезда', svg: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 15 9 22 9 17 14 18.5 21 12 17.5 5.5 21 7 14 2 9 9 9"/></svg>` },
+      { id: 'gamepad', label: 'Игры', svg: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="6" width="20" height="12" rx="4"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/></svg>` }
+    ];
 
     const EQ_PRESETS = [
       { id: 'flat', label: 'Обычный', bars: [45, 45, 45, 45, 45, 45] },
@@ -1379,11 +1349,13 @@
           { id: 'favorites', label: 'Избранное', hasArrow: true },
           { id: 'eq', label: 'Эквалайзер', hasArrow: true },
           { id: 'folders', label: 'Загруженные папки', hasArrow: true },
+          { id: 'games', label: 'Игры', hasArrow: true },
           { id: 'settings', label: 'Настройки', hasArrow: true },
           { id: 'rotate', label: 'Перевернуть (Cover Flow)', hasArrow: false }
         ],
         settingsItems: [
           { id: 'theme', label: 'Тема оформления', value: () => THEMES.find(t => t.id === state.theme)?.name || state.theme },
+          { id: 'menuIcons', label: 'Иконки меню', value: () => MENU_ICON_CHOICES.find(m => m.id === state.mainMenuIcon)?.label || 'Без иконки' },
           { id: 'eqPreset', label: 'Эквалайзер', value: () => EQ_PRESETS.find(p => p.id === state.eqPreset)?.label || 'Обычный' },
           { id: 'layout', label: 'Расположение обложки', value: () => state.npLayout === 'center' ? 'Вверху по центру' : 'Слева от текста' },
           { id: 'fontScale', label: 'Размер шрифта', value: () => FONT_SCALES.find(s => s.val === state.fontScale)?.label || 'Единый' },
@@ -1415,7 +1387,8 @@
         coverAdded: 'Обложка успешно добавлена',
         coverRemoved: 'Обложка успешно удалена',
         trackSaved: 'Изменения о треке сохранены',
-        buttonsSaved: 'Изменения кнопок сохранены'
+        buttonsSaved: 'Изменения кнопок сохранены',
+        menuIconSaved: 'Иконка меню сохранена'
       },
       en: {
         ipod: 'iPod',
@@ -1425,11 +1398,13 @@
           { id: 'favorites', label: 'Favorites', hasArrow: true },
           { id: 'eq', label: 'Equalizer', hasArrow: true },
           { id: 'folders', label: 'Loaded Folders', hasArrow: true },
+          { id: 'games', label: 'Games', hasArrow: true },
           { id: 'settings', label: 'Settings', hasArrow: true },
           { id: 'rotate', label: 'Rotate (Cover Flow)', hasArrow: false }
         ],
         settingsItems: [
           { id: 'theme', label: 'Theme', value: () => THEMES.find(t => t.id === state.theme)?.name || state.theme },
+          { id: 'menuIcons', label: 'Menu Icons', value: () => MENU_ICON_CHOICES.find(m => m.id === state.mainMenuIcon)?.label || 'None' },
           { id: 'eqPreset', label: 'Equalizer', value: () => EQ_PRESETS.find(p => p.id === state.eqPreset)?.label || 'Flat' },
           { id: 'layout', label: 'Cover Layout', value: () => state.npLayout === 'center' ? 'Top Center' : 'Left of Text' },
           { id: 'fontScale', label: 'Font Size', value: () => FONT_SCALES.find(s => s.val === state.fontScale)?.label || 'Normal' },
@@ -1461,7 +1436,8 @@
         coverAdded: 'Cover added',
         coverRemoved: 'Cover removed',
         trackSaved: 'Track changes saved',
-        buttonsSaved: 'Button changes saved'
+        buttonsSaved: 'Button changes saved',
+        menuIconSaved: 'Menu icon saved'
       }
     };
 
@@ -1479,8 +1455,8 @@
         desc: 'Выбирайте пресет эквалайзера в меню или настройках, отмечайте треки розовым сердечком для раздела «Избранное».'
       },
       {
-        title: 'Обложки и массовые действия',
-        desc: 'В редакторе можно загрузить или удалить обложку без остановки музыки. Удерживайте трек в списке для галочек, отправки и удаления из приложения.'
+        title: 'Игры и настройка меню',
+        desc: 'В разделе «Игры» доступны «Змейка» и «Арканоид», а в настройках можно выбрать иконку или отключить её для этого меню.'
       },
       {
         title: 'Автоматическое обновление ПО',
@@ -1491,8 +1467,8 @@
     const LANG_NAMES = { ru: 'Русский', en: 'English' };
 
     const THEMES = [
+      { id: 'classic', name: 'iPod Classic' },
       { id: 'frosted', name: 'Матовое стекло (Тёмный)' },
-      { id: 'classic', name: 'iPod Classic (2007)' },
       { id: 'liquid', name: 'Liquid Glass' },
       { id: 'retro1g', name: 'iPod 1G (2001)' },
       { id: 'nano', name: 'iPod Nano Lime' }
@@ -1512,29 +1488,33 @@
       { id: 'zoom', label: 'Масштаб (Zoom)' }
     ];
 
-    const STORAGE_KEY = 'ipod_lg_prefs_v9';
+    const STORAGE_KEY = 'ipod_lg_prefs_v10';
     const DB_NAME = 'iPodLiquidGlassOfflineDB';
     const DB_STORE = 'tracks';
 
     const state = {
       view: 'main',
-      returnView: 'tracks',
-      menuIndex: 0,
+      returnView: 'main',
+      menuIndex: 1,
       settingsIndex: 0,
+      menuIconIdx: 0,
+      gameSelectIdx: 0,
+      activeGame: null,
       eqIndex: 0,
       btnCfgIndex: 0,
       langIndex: 0,
       animIndex: 0,
       trackFilter: 'all',
-      theme: 'frosted',
+      theme: 'classic',
+      mainMenuIcon: 'none',
       eqPreset: 'flat',
       npLayout: 'side',
       fontScale: 1.0,
       coverAnim: 'coverflow',
       lang: 'ru',
       clickSound: true,
-      welcomeEnabled: true,
-      welcomeSeen: false,
+      welcomeEnabled: false,
+      welcomeSeen: true,
       swChecking: false,
       tourIndex: 0,
       repeatMode: false,
@@ -1554,6 +1534,10 @@
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
       if (saved.theme && THEMES.some(t => t.id === saved.theme)) state.theme = saved.theme;
+      if (saved.mainMenuIcon && MENU_ICON_CHOICES.some(m => m.id === saved.mainMenuIcon)) {
+        state.mainMenuIcon = saved.mainMenuIcon;
+        state.menuIconIdx = Math.max(0, MENU_ICON_CHOICES.findIndex(m => m.id === saved.mainMenuIcon));
+      }
       if (saved.eqPreset && EQ_PRESETS.some(p => p.id === saved.eqPreset)) {
         state.eqPreset = saved.eqPreset;
         state.eqIndex = Math.max(0, EQ_PRESETS.findIndex(p => p.id === saved.eqPreset));
@@ -1585,6 +1569,7 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           theme: state.theme,
+          mainMenuIcon: state.mainMenuIcon,
           eqPreset: state.eqPreset,
           npLayout: state.npLayout,
           fontScale: state.fontScale,
@@ -1615,9 +1600,7 @@
       toastText.textContent = msg;
       toastBanner.classList.add('visible');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toastBanner.classList.remove('visible');
-      }, 1700);
+      toastTimer = setTimeout(() => { toastBanner.classList.remove('visible'); }, 1700);
     }
 
     function applyMarquee(boxEl, innerEl) {
@@ -2152,17 +2135,26 @@
     }
 
     function goBackView() {
-      if (state.view === 'eq' || state.view === 'buttons-cfg' || state.view === 'language' || state.view === 'animations' || state.view === 'offline' || state.view === 'guide') {
+      if (state.view === 'games' && state.activeGame) {
+        stopGameLoop();
+        state.activeGame = null;
+        renderGamesView();
+        return;
+      }
+      if (state.view === 'menu-icons' || state.view === 'eq' || state.view === 'buttons-cfg' || state.view === 'language' || state.view === 'animations' || state.view === 'offline' || state.view === 'guide') {
         setView('settings');
       } else if (state.view === 'editor' || state.view === 'info' || state.view === 'tour') {
         setView(state.returnView || 'main');
       } else if (state.view !== 'main') {
+        stopGameLoop();
+        state.activeGame = null;
         setView('main');
       }
     }
 
     function setView(nextView) {
-      if (nextView !== 'editor' && nextView !== 'info' && nextView !== 'tour' && nextView !== 'buttons-cfg' && nextView !== 'eq') {
+      if (nextView !== 'games') stopGameLoop();
+      if (nextView !== 'editor' && nextView !== 'info' && nextView !== 'tour' && nextView !== 'buttons-cfg' && nextView !== 'eq' && nextView !== 'menu-icons' && nextView !== 'games') {
         state.returnView = nextView;
       }
       state.view = nextView;
@@ -2185,6 +2177,240 @@
 
     function escapeHtml(s) {
       return String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function getMainMenuIconSvg() {
+      const found = MENU_ICON_CHOICES.find(m => m.id === state.mainMenuIcon);
+      if (!found || !found.svg) return '';
+      return `<span class="menu-row-ico">${found.svg}</span>`;
+    }
+
+    function renderMainMenu() {
+      const box = document.getElementById('mainMenuList');
+      box.innerHTML = '';
+      const ico = getMainMenuIconSvg();
+      t().menuMain.forEach((item, idx) => {
+        const row = document.createElement('div');
+        row.className = 'menu-row' + (idx === state.menuIndex ? ' selected' : '');
+        const extraSub = item.id === 'favorites'
+          ? `${state.tracks.filter(x => x.favorite).length} ${CHEVRON_SVG}`
+          : (item.hasArrow ? CHEVRON_SVG : '');
+        row.innerHTML = `<div class="menu-row-main"><div class="menu-row-title-wrap">${ico}${makeMarqueeSpan(item.label)}</div></div><div class="menu-row-sub">${extraSub}</div>`;
+        row.onclick = () => {
+          state.menuIndex = idx;
+          activateMainMenuItem(item.id);
+        };
+        box.appendChild(row);
+      });
+    }
+
+    function activateMainMenuItem(id) {
+      if (id === 'rotate') {
+        toggleLandscape();
+      } else if (id === 'favorites') {
+        state.trackFilter = 'fav';
+        setView('tracks');
+      } else {
+        if (id === 'tracks' && state.trackFilter === 'fav') state.trackFilter = 'all';
+        setView(id);
+      }
+    }
+
+    // Two built-in games: Snake & Brick
+    let gameTimer = null;
+    let gameOver = false;
+    let gameScore = 0;
+    let snakeState = null;
+    let brickState = null;
+
+    function stopGameLoop() {
+      if (gameTimer) {
+        clearInterval(gameTimer);
+        gameTimer = null;
+      }
+    }
+
+    function startGame(kind) {
+      stopGameLoop();
+      state.activeGame = kind;
+      gameOver = false;
+      gameScore = 0;
+      document.getElementById('gameScoreLabel').textContent = 'Очки: 0';
+      document.getElementById('gameTitleLabel').textContent = kind === 'snake' ? 'Змейка' : 'Арканоид';
+      renderGamesView();
+
+      const canvas = document.getElementById('gameCanvas');
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = Math.max(180, Math.floor(rect.width || 260));
+      canvas.height = Math.max(120, Math.floor(rect.height || 160));
+      const ctx = canvas.getContext('2d');
+
+      if (kind === 'snake') {
+        const grid = 12;
+        const cols = Math.max(10, Math.floor(canvas.width / grid));
+        const rows = Math.max(8, Math.floor(canvas.height / grid));
+        snakeState = {
+          grid, cols, rows,
+          dir: { x: 1, y: 0 },
+          snake: [{ x: 4, y: 4 }, { x: 3, y: 4 }, { x: 2, y: 4 }],
+          food: { x: Math.min(cols - 2, 8), y: Math.min(rows - 2, 4) }
+        };
+        gameTimer = setInterval(() => tickSnake(ctx, canvas), 150);
+      } else {
+        const paddleW = Math.max(42, Math.floor(canvas.width * 0.24));
+        brickState = {
+          paddleX: (canvas.width - paddleW) / 2,
+          paddleW,
+          ballX: canvas.width / 2,
+          ballY: canvas.height - 28,
+          vx: 2.2,
+          vy: -2.2,
+          bricks: []
+        };
+        const bCols = 6;
+        const bRows = 3;
+        const gap = 4;
+        const bw = (canvas.width - gap * (bCols + 1)) / bCols;
+        for (let r = 0; r < bRows; r++) {
+          for (let c = 0; c < bCols; c++) {
+            brickState.bricks.push({
+              x: gap + c * (bw + gap),
+              y: 10 + r * 12,
+              w: bw,
+              h: 8,
+              alive: true
+            });
+          }
+        }
+        gameTimer = setInterval(() => tickBrick(ctx, canvas), 16);
+      }
+    }
+
+    function tickSnake(ctx, canvas) {
+      if (gameOver || !snakeState) return;
+      const s = snakeState;
+      const head = { x: s.snake[0].x + s.dir.x, y: s.snake[0].y + s.dir.y };
+      if (head.x < 0 || head.x >= s.cols || head.y < 0 || head.y >= s.rows || s.snake.some(p => p.x === head.x && p.y === head.y)) {
+        gameOver = true;
+        stopGameLoop();
+        drawGameOver(ctx, canvas);
+        return;
+      }
+      s.snake.unshift(head);
+      if (head.x === s.food.x && head.y === s.food.y) {
+        gameScore++;
+        document.getElementById('gameScoreLabel').textContent = `Очки: ${gameScore}`;
+        s.food = {
+          x: Math.floor(Math.random() * s.cols),
+          y: Math.floor(Math.random() * s.rows)
+        };
+      } else {
+        s.snake.pop();
+      }
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#22c55e';
+      ctx.fillRect(s.food.x * s.grid + 1, s.food.y * s.grid + 1, s.grid - 2, s.grid - 2);
+      ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#0a84ff';
+      s.snake.forEach((p, i) => {
+        ctx.globalAlpha = i === 0 ? 1 : 0.82;
+        ctx.fillRect(p.x * s.grid + 1, p.y * s.grid + 1, s.grid - 2, s.grid - 2);
+      });
+      ctx.globalAlpha = 1;
+    }
+
+    function tickBrick(ctx, canvas) {
+      if (gameOver || !brickState) return;
+      const b = brickState;
+      b.ballX += b.vx;
+      b.ballY += b.vy;
+      if (b.ballX < 5 || b.ballX > canvas.width - 5) b.vx *= -1;
+      if (b.ballY < 5) b.vy *= -1;
+      if (b.ballY > canvas.height - 14 && b.ballY < canvas.height - 6 && b.ballX >= b.paddleX && b.ballX <= b.paddleX + b.paddleW) {
+        b.vy = -Math.abs(b.vy);
+      }
+      for (const br of b.bricks) {
+        if (!br.alive) continue;
+        if (b.ballX >= br.x && b.ballX <= br.x + br.w && b.ballY >= br.y && b.ballY <= br.y + br.h) {
+          br.alive = false;
+          b.vy *= -1;
+          gameScore++;
+          document.getElementById('gameScoreLabel').textContent = `Очки: ${gameScore}`;
+          break;
+        }
+      }
+      if (b.ballY > canvas.height + 6) {
+        gameOver = true;
+        stopGameLoop();
+        drawGameOver(ctx, canvas);
+        return;
+      }
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const acc = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#0a84ff';
+      ctx.fillStyle = acc;
+      b.bricks.forEach(br => { if (br.alive) ctx.fillRect(br.x, br.y, br.w, br.h); });
+      ctx.fillRect(b.paddleX, canvas.height - 11, b.paddleW, 5);
+      ctx.beginPath();
+      ctx.arc(b.ballX, b.ballY, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function drawGameOver(ctx, canvas) {
+      ctx.fillStyle = 'rgba(0,0,0,0.45)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 14px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(`Конец • Очки: ${gameScore}`, canvas.width / 2, canvas.height / 2);
+    }
+
+    document.getElementById('gameRestartBtn').onclick = () => {
+      if (state.activeGame) startGame(state.activeGame);
+    };
+
+    function renderGamesView() {
+      const list = document.getElementById('gamesMenuList');
+      const wrap = document.getElementById('gameCanvasWrap');
+      if (state.activeGame) {
+        list.style.display = 'none';
+        wrap.style.display = 'flex';
+        return;
+      }
+      wrap.style.display = 'none';
+      list.style.display = 'flex';
+      list.innerHTML = '';
+      const games = [
+        { id: 'snake', label: 'Змейка' },
+        { id: 'brick', label: 'Арканоид' }
+      ];
+      games.forEach((g, idx) => {
+        const row = document.createElement('div');
+        row.className = 'menu-row' + (idx === state.gameSelectIdx ? ' selected' : '');
+        row.innerHTML = `<div class="menu-row-main">${makeMarqueeSpan(g.label)}</div><div class="menu-row-sub">${CHEVRON_SVG}</div>`;
+        row.onclick = () => {
+          state.gameSelectIdx = idx;
+          startGame(g.id);
+        };
+        list.appendChild(row);
+      });
+    }
+
+    function renderMenuIconsView() {
+      const list = document.getElementById('menuIconsList');
+      list.innerHTML = '';
+      MENU_ICON_CHOICES.forEach((m, idx) => {
+        const row = document.createElement('div');
+        row.className = 'menu-row' + (idx === state.menuIconIdx ? ' selected' : '');
+        const preview = m.svg ? `<span class="menu-row-ico">${m.svg}</span>` : '';
+        row.innerHTML = `<div class="menu-row-main"><div class="menu-row-title-wrap">${preview}${makeMarqueeSpan(m.label)}</div></div><div class="menu-row-sub">${state.mainMenuIcon === m.id ? '✓' : ''}</div>`;
+        row.onclick = () => {
+          state.menuIconIdx = idx;
+          state.mainMenuIcon = m.id;
+          persistPrefs();
+          renderAll();
+          showCheckToast(t().menuIconSaved);
+        };
+        list.appendChild(row);
+      });
     }
 
     function renderEqView() {
@@ -2226,31 +2452,16 @@
 
         if (btnCfg.id === 'repeat') {
           b.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>`;
-          b.onclick = () => {
-            state.repeatMode = !state.repeatMode;
-            persistPrefs();
-            renderNpExtraControls();
-          };
+          b.onclick = () => { state.repeatMode = !state.repeatMode; persistPrefs(); renderNpExtraControls(); };
         } else if (btnCfg.id === 'shuffle') {
           b.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/></svg>`;
-          b.onclick = () => {
-            state.shuffleMode = !state.shuffleMode;
-            persistPrefs();
-            renderNpExtraControls();
-          };
+          b.onclick = () => { state.shuffleMode = !state.shuffleMode; persistPrefs(); renderNpExtraControls(); };
         } else if (btnCfg.id === 'allTracks') {
           b.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1.5" fill="currentColor"/><circle cx="4" cy="12" r="1.5" fill="currentColor"/><circle cx="4" cy="18" r="1.5" fill="currentColor"/></svg>`;
-          b.onclick = () => {
-            state.trackFilter = 'all';
-            setView('tracks');
-          };
+          b.onclick = () => { state.trackFilter = 'all'; setView('tracks'); };
         } else if (btnCfg.id === 'restart') {
           b.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></svg>`;
-          b.onclick = () => {
-            const m = getActiveMedia();
-            if (m) m.currentTime = 0;
-            syncTimeDisplay();
-          };
+          b.onclick = () => { const m = getActiveMedia(); if (m) m.currentTime = 0; syncTimeDisplay(); };
         } else if (btnCfg.id === 'videoFit') {
           b.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="16" rx="2"/><polyline points="9 9 6 12 9 15"/><polyline points="15 9 18 12 15 15"/></svg>`;
           b.onclick = () => {
@@ -2263,36 +2474,6 @@
         }
         box.appendChild(b);
       });
-    }
-
-    function renderMainMenu() {
-      const box = document.getElementById('mainMenuList');
-      box.innerHTML = '';
-      t().menuMain.forEach((item, idx) => {
-        const row = document.createElement('div');
-        row.className = 'menu-row' + (idx === state.menuIndex ? ' selected' : '');
-        const extraSub = item.id === 'favorites'
-          ? `${state.tracks.filter(x => x.favorite).length} ${CHEVRON_SVG}`
-          : (item.hasArrow ? CHEVRON_SVG : '');
-        row.innerHTML = `<div class="menu-row-main">${makeMarqueeSpan(item.label)}</div><div class="menu-row-sub">${extraSub}</div>`;
-        row.onclick = () => {
-          state.menuIndex = idx;
-          activateMainMenuItem(item.id);
-        };
-        box.appendChild(row);
-      });
-    }
-
-    function activateMainMenuItem(id) {
-      if (id === 'rotate') {
-        toggleLandscape();
-      } else if (id === 'favorites') {
-        state.trackFilter = 'fav';
-        setView('tracks');
-      } else {
-        if (id === 'tracks' && state.trackFilter === 'fav') state.trackFilter = 'all';
-        setView(id);
-      }
     }
 
     function filteredTracks() {
@@ -2389,18 +2570,9 @@
           };
         }
 
-        row.querySelector('[data-act="fav"]').onclick = (e) => {
-          e.stopPropagation();
-          toggleFavorite(item.id);
-        };
-        row.querySelector('[data-act="edit"]').onclick = (e) => {
-          e.stopPropagation();
-          openTrackEditor(item.id);
-        };
-        row.querySelector('[data-act="info"]').onclick = (e) => {
-          e.stopPropagation();
-          openTrackInfo(item.id);
-        };
+        row.querySelector('[data-act="fav"]').onclick = (e) => { e.stopPropagation(); toggleFavorite(item.id); };
+        row.querySelector('[data-act="edit"]').onclick = (e) => { e.stopPropagation(); openTrackEditor(item.id); };
+        row.querySelector('[data-act="info"]').onclick = (e) => { e.stopPropagation(); openTrackInfo(item.id); };
 
         let pressTimer = null;
         let longPressed = false;
@@ -2486,9 +2658,7 @@
       state.tracks = state.tracks.filter(r => !state.selectedIds.has(r.id));
       state.selectedIds.clear();
       state.selectionMode = false;
-      if (!state.tracks.some(r => r.id === state.currentId)) {
-        state.currentId = state.tracks[0]?.id || null;
-      }
+      if (!state.tracks.some(r => r.id === state.currentId)) state.currentId = state.tracks[0]?.id || null;
       persistPrefs();
       renderAll();
       await loadMediaForCurrent(false);
@@ -2618,12 +2788,8 @@
       setView('main');
     }
 
-    document.getElementById('inTourPrevBtn').onclick = () => {
-      if (state.tourIndex > 0) { state.tourIndex--; renderInScreenTour(); }
-    };
-    document.getElementById('inTourNextBtn').onclick = () => {
-      if (state.tourIndex < TOUR_STEPS.length - 1) { state.tourIndex++; renderInScreenTour(); }
-    };
+    document.getElementById('inTourPrevBtn').onclick = () => { if (state.tourIndex > 0) { state.tourIndex--; renderInScreenTour(); } };
+    document.getElementById('inTourNextBtn').onclick = () => { if (state.tourIndex < TOUR_STEPS.length - 1) { state.tourIndex++; renderInScreenTour(); } };
     document.getElementById('inTourSkipBtn').onclick = finishInScreenTour;
     document.getElementById('inTourDoneBtn').onclick = finishInScreenTour;
 
@@ -2768,6 +2934,8 @@
         applyTheme();
         persistPrefs();
         renderAll();
+      } else if (id === 'menuIcons') {
+        setView('menu-icons');
       } else if (id === 'eqPreset') {
         setView('eq');
       } else if (id === 'layout') {
@@ -2914,9 +3082,11 @@
       renderLabels();
       renderMainMenu();
       renderTracksView();
+      renderGamesView();
       renderEqView();
       renderFoldersView();
       renderSettingsView();
+      renderMenuIconsView();
       renderButtonsCfgView();
       renderLanguageView();
       renderAnimationsView();
@@ -2929,6 +3099,18 @@
     }
 
     function stepScrollMenu(dir) {
+      if (state.view === 'games' && state.activeGame === 'snake' && snakeState) {
+        const dirs = [{ x: 1, y: 0 }, { x: 0, y: 1 }, { x: -1, y: 0 }, { x: 0, y: -1 }];
+        const cur = dirs.findIndex(d => d.x === snakeState.dir.x && d.y === snakeState.dir.y);
+        const next = dirs[((cur >= 0 ? cur : 0) + dir + dirs.length) % dirs.length];
+        if (next.x !== -snakeState.dir.x || next.y !== -snakeState.dir.y) snakeState.dir = next;
+        return;
+      }
+      if (state.view === 'games' && state.activeGame === 'brick' && brickState) {
+        const c = document.getElementById('gameCanvas');
+        brickState.paddleX = Math.max(0, Math.min((c?.width || 240) - brickState.paddleW, brickState.paddleX + dir * 18));
+        return;
+      }
       if (state.view === 'nowplaying') {
         state.volume = Math.max(0, Math.min(1, Number((state.volume + dir * 0.05).toFixed(2))));
         applyVolume();
@@ -2939,6 +3121,9 @@
         const len = t().menuMain.length;
         state.menuIndex = (state.menuIndex + dir + len) % len;
         renderMainMenu();
+      } else if (state.view === 'games') {
+        state.gameSelectIdx = (state.gameSelectIdx + dir + 2) % 2;
+        renderGamesView();
       } else if (state.view === 'eq') {
         const len = EQ_PRESETS.length;
         state.eqIndex = (state.eqIndex + dir + len) % len;
@@ -2947,6 +3132,10 @@
         const len = t().settingsItems.length;
         state.settingsIndex = (state.settingsIndex + dir + len) % len;
         renderSettingsView();
+      } else if (state.view === 'menu-icons') {
+        const len = MENU_ICON_CHOICES.length;
+        state.menuIconIdx = (state.menuIconIdx + dir + len) % len;
+        renderMenuIconsView();
       } else if (state.view === 'buttons-cfg') {
         const len = state.npButtons.length;
         state.btnCfgIndex = (state.btnCfgIndex + dir + len) % len;
@@ -3048,12 +3237,19 @@
       if (state.view === 'main') {
         const item = t().menuMain[state.menuIndex];
         if (item) activateMainMenuItem(item.id);
+      } else if (state.view === 'games' && !state.activeGame) {
+        startGame(state.gameSelectIdx === 0 ? 'snake' : 'brick');
+      } else if (state.view === 'games' && state.activeGame) {
+        startGame(state.activeGame);
       } else if (state.view === 'eq') {
         const p = EQ_PRESETS[state.eqIndex];
         if (p) { state.eqPreset = p.id; persistPrefs(); renderAll(); }
       } else if (state.view === 'settings') {
         const item = t().settingsItems[state.settingsIndex];
         if (item) activateSetting(item.id);
+      } else if (state.view === 'menu-icons') {
+        const m = MENU_ICON_CHOICES[state.menuIconIdx];
+        if (m) { state.mainMenuIcon = m.id; persistPrefs(); renderAll(); showCheckToast(t().menuIconSaved); }
       } else if (state.view === 'buttons-cfg') {
         const b = state.npButtons[state.btnCfgIndex];
         if (b) { b.visible = !b.visible; persistPrefs(); renderAll(); showCheckToast(t().buttonsSaved); }
@@ -3127,18 +3323,9 @@
     bindSeekOrSkip('btnPrev', -1);
     bindSeekOrSkip('btnNext', 1);
 
-    document.getElementById('npFavBtn').onclick = () => {
-      const tr = currentTrack();
-      if (tr) toggleFavorite(tr.id);
-    };
-    document.getElementById('npEditBtn').onclick = () => {
-      const tr = currentTrack();
-      if (tr) openTrackEditor(tr.id);
-    };
-    document.getElementById('npInfoBtn').onclick = () => {
-      const tr = currentTrack();
-      if (tr) openTrackInfo(tr.id);
-    };
+    document.getElementById('npFavBtn').onclick = () => { const tr = currentTrack(); if (tr) toggleFavorite(tr.id); };
+    document.getElementById('npEditBtn').onclick = () => { const tr = currentTrack(); if (tr) openTrackEditor(tr.id); };
+    document.getElementById('npInfoBtn').onclick = () => { const tr = currentTrack(); if (tr) openTrackInfo(tr.id); };
 
     videoEl.addEventListener('click', () => {
       state.videoCoverMode = !state.videoCoverMode;
