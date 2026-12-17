@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>iPod — Liquid Glass / Frosted Dark / Classic</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: var(--font-sans);
+      background: radial-gradient(circle at 18% 18%, #eef2f7 0%, #dde3ec 45%, #cfd7e3 100%);
+      color: #111827;
+      overflow-x: hidden;
+    }
+
+    /* =====================================================================
+       IPOD SHELL (Adaptive, fits comfortably on mobile)
+       ===================================================================== */
+    .ipod-shell {
+      position: relative;
+      width: min(360px, 92vw);
+      max-width: 360px;
+      aspect-ratio: 360 / 592;
+      border-radius: 36px;
+      padding: 18px 18px 20px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      transition: background 0.35s ease, box-shadow 0.35s ease;
+      box-shadow:
+        0 30px 65px -16px rgba(15, 23, 42, 0.38),
+        0 10px 22px -8px rgba(15, 23, 42, 0.22),
+        inset 0 2px 3px rgba(255, 255, 255, 0.85),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.22),
+        inset 2px 0 4px rgba(255, 255, 255, 0.48),
+        inset -2px 0 4px rgba(0, 0, 0, 0.14);
+    }
+
+    /* Shell finishes per theme */
+    .ipod-shell.theme-liquid,
+    .ipod-shell.theme-classic {
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.03) 0px,
+          rgba(255, 255, 255, 0.03) 1px,
+          rgba(0, 0, 0, 0.024) 1px,
+          rgba(0, 0, 0, 0.024) 2px
+        ),
+        linear-gradient(155deg, #dce1e7 0%, #c6ccd4 36%, #b8bfc8 68%, #d2d7de 100%);
+    }
+
+    .ipod-shell.theme-frosted {
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.02) 0px,
+          rgba(255, 255, 255, 0.02) 1px,
+          rgba(0, 0, 0, 0.04) 1px,
+          rgba(0, 0, 0, 0.04) 2px
+        ),
+        linear-gradient(155deg, #525962 0%, #3d434b 40%, #32373e 72%, #464c54 100%);
+      box-shadow:
+        0 32px 70px -15px rgba(0, 0, 0, 0.55),
+        0 12px 24px -8px rgba(0, 0, 0, 0.35),
+        inset 0 2px 2px rgba(255, 255, 255, 0.25),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.48),
+        inset 2px 0 4px rgba(255, 255, 255, 0.1),
+        inset -2px 0 4px rgba(0, 0, 0, 0.32);
+    }
+
+    /* =====================================================================
+       SCREEN BEZEL & DISPLAY
+       ===================================================================== */
+    .ipod-screen-bezel {
+      width: 100%;
+      flex: 0 0 51%;
+      min-height: 0;
+      background: #0a0b0e;
+      border-radius: 20px;
+      padding: 4px;
+      box-shadow:
+        inset 0 2px 6px rgba(0, 0, 0, 0.9),
+        0 1px 1px rgba(255, 255, 255, 0.5);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .theme-classic .ipod-screen-bezel {
+      border-radius: 10px;
+      background: #141414;
+      padding: 5px;
+    }
+
+    .ipod-screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 16px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      background: #141720;
+    }
+
+    .theme-classic .ipod-screen {
+      border-radius: 4px;
+      background: #ffffff;
+      color: #111827;
+    }
+
+    /* Dynamic blurred background */
+    .screen-bg {
+      position: absolute;
+      inset: -24px;
+      background-size: cover;
+      background-position: center;
+      filter: blur(24px) saturate(145%);
+      transform: scale(1.12);
+      transition: background 0.5s ease, opacity 0.35s ease;
+      z-index: 0;
+    }
+
+    .theme-classic .screen-bg {
+      opacity: 0;
+    }
+
+    .screen-bg-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      transition: background 0.35s ease;
+    }
+
+    .theme-liquid .screen-bg-overlay {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.44), rgba(226, 236, 250, 0.28));
+    }
+
+    .theme-frosted .screen-bg-overlay {
+      background: linear-gradient(160deg, rgba(58, 63, 56, 0.72), rgba(28, 31, 29, 0.84));
+    }
+
+    .theme-classic .screen-bg-overlay {
+      background: #ffffff;
+    }
+
+    /* Status Bar */
+    .status-bar {
+      position: relative;
+      z-index: 10;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 11px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .theme-liquid .status-bar { color: #0f172a; }
+    .theme-frosted .status-bar { color: #f8fafc; }
+    .theme-classic .status-bar {
+      background: linear-gradient(180deg, #f3f4f6 0%, #d1d5db 52%, #b6bcc6 100%);
+      border-bottom: 1px solid #9ca3af;
+      color: #111827;
+      padding: 4px 9px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.85);
+    }
+
+    /* Classic green glossy battery */
+    .classic-battery {
+      position: relative;
+      width: 22px;
+      height: 11px;
+      border: 1px solid #525866;
+      border-radius: 2px;
+      padding: 1px;
+      background: #e5e7eb;
+      display: flex;
+      align-items: center;
+    }
+    .classic-battery::after {
+      content: '';
+      position: absolute;
+      right: -3px;
+      top: 2px;
+      width: 2px;
+      height: 5px;
+      background: #525866;
+      border-radius: 0 1px 1px 0;
+    }
+    .classic-battery-fill {
+      width: 82%;
+      height: 100%;
+      border-radius: 1px;
+      background: linear-gradient(180deg, #a7f38f 0%, #4ade80 45%, #16a34a 100%);
+    }
+
+    /* Glass Panels */
+    .glass-panel {
+      border-radius: 13px;
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .theme-liquid .glass-panel {
+      background: rgba(255, 255, 255, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      color: #0f172a;
+    }
+
+    .theme-frosted .glass-panel {
+      background: rgba(34, 38, 35, 0.64);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(20px) saturate(140%);
+      -webkit-backdrop-filter: blur(20px) saturate(140%);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      color: #f8fafc;
+    }
+
+    .theme-classic .glass-panel {
+      background: #ffffff;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+      color: #111827;
+    }
+
+    .theme-liquid .text-muted { color: rgba(15, 23, 42, 0.62); }
+    .theme-frosted .text-muted { color: rgba(241, 245, 249, 0.64); }
+    .theme-classic .text-muted { color: #52525b; }
+
+    /* Active menu / list item */
+    .theme-liquid .menu-item-active {
+      background: rgba(255, 255, 255, 0.95);
+      color: #0f172a;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.1);
+    }
+
+    .theme-frosted .menu-item-active {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+
+    .theme-classic .menu-item-active {
+      background: linear-gradient(180deg, #6cb4f5 0%, #2f7de1 52%, #1e62c7 100%);
+      color: #ffffff !important;
+      border-radius: 0;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    }
+    .theme-classic .menu-item-active .text-muted {
+      color: rgba(255, 255, 255, 0.85) !important;
+    }
+
+    /* Hide scrollbar inside iPod screen */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* =====================================================================
+       PERFECT CLICK WHEEL (strict 1:1 ratio, centered select button)
+       ===================================================================== */
+    .wheel-area {
+      flex: 1 1 auto;
+      width: 100%;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 0;
+    }
+
+    .click-wheel {
+      position: relative;
+      height: 100%;
+      max-height: 224px;
+      max-width: 224px;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+      cursor: grab;
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+      background: radial-gradient(circle at 34% 26%, #282b33 0%, #17191d 58%, #0f1013 100%);
+      box-shadow:
+        0 6px 16px rgba(0, 0, 0, 0.34),
+        0 -1px 2px rgba(255, 255, 255, 0.35),
+        inset 0 2px 4px rgba(255, 255, 255, 0.14),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.78);
+    }
+
+    .click-wheel:active { cursor: grabbing; }
+
+    /* Authentic light-gray wheel for iPod Classic */
+    .theme-classic .click-wheel {
+      background: radial-gradient(circle at 35% 30%, #f5f5f5 0%, #e5e7eb 65%, #d4d4d8 100%);
+      box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.16),
+        inset 0 1px 2px rgba(255, 255, 255, 0.9),
+        inset 0 -2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .wheel-btn {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, 0.92);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 10px;
+      border-radius: 9999px;
+      transition: transform 0.1s ease, opacity 0.1s ease;
+    }
+
+    .theme-classic .wheel-btn {
+      color: #6b7280;
+    }
+
+    .wheel-btn:active { opacity: 0.6; }
+    .wheel-btn.top { top: 4%; left: 50%; transform: translateX(-50%); }
+    .wheel-btn.bottom { bottom: 4%; left: 50%; transform: translateX(-50%); }
+    .wheel-btn.left { left: 4%; top: 50%; transform: translateY(-50%); }
+    .wheel-btn.right { right: 4%; top: 50%; transform: translateY(-50%); }
+
+    /* Center metallic Select button — strictly 1:1 & centered */
+    .wheel-center {
+      position: relative;
+      width: 36%;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      flex-shrink: 0;
+      z-index: 2;
+      background: radial-gradient(circle at 35% 28%, #f1f5f9 0%, #cfd5de 44%, #a8b0bc 86%, #8f98a6 100%);
+      box-shadow:
+        0 3px 8px rgba(0, 0, 0, 0.52),
+        inset 0 2px 3px rgba(255, 255, 255, 0.9),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.25);
+      transition: transform 0.1s ease, filter 0.1s ease;
+    }
+
+    .theme-frosted .wheel-center {
+      background: radial-gradient(circle at 35% 28%, #59616c 0%, #3d434c 52%, #292d34 100%);
+      box-shadow:
+        0 3px 8px rgba(0, 0, 0, 0.65),
+        inset 0 1px 2px rgba(255, 255, 255, 0.25),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.45);
+    }
+
+    .theme-classic .wheel-center {
+      background: radial-gradient(circle at 35% 30%, #d4d4d8 0%, #b4b9c2 60%, #9ca3af 100%);
+      box-shadow:
+        inset 0 1px 3px rgba(0, 0, 0, 0.28),
+        0 1px 1px rgba(255, 255, 255, 0.9);
+    }
+
+    .wheel-center:active {
+      transform: scale(0.95);
+      filter: brightness(0.94);
+    }
+
+    /* =====================================================================
+       PROGRESS BAR & SLIDERS
+       ===================================================================== */
+    input[type="range"].glass-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 9999px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .theme-liquid input[type="range"].glass-slider {
+      background: rgba(15, 23, 42, 0.16);
+    }
+    .theme-frosted input[type="range"].glass-slider {
+      background: rgba(255, 255, 255, 0.26);
+    }
+    .theme-classic input[type="range"].glass-slider {
+      height: 8px;
+      border-radius: 2px;
+      background: linear-gradient(180deg, #d1d5db 0%, #f3f4f6 100%);
+      border: 1px solid #9ca3af;
+    }
+
+    input[type="range"].glass-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 11px;
+      height: 11px;
+      border-radius: 9999px;
+      background: #ffffff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+    }
+    .theme-classic input[type="range"].glass-slider::-webkit-slider-thumb {
+      width: 10px;
+      height: 14px;
+      border-radius: 2px;
+      background: linear-gradient(180deg, #93c5fd 0%, #2563eb 100%);
+      border: 1px solid #1d4ed8;
+    }
+
+    /* Progress bar visual track wrapper for Classic blue fill */
+    .classic-progress-track {
+      position: relative;
+      width: 100%;
+      height: 9px;
+      background: linear-gradient(180deg, #e5e7eb 0%, #ffffff 55%, #d1d5db 100%);
+      border: 1px solid #a1a1aa;
+      border-radius: 1px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .classic-progress-fill {
+      height: 100%;
+      background: linear-gradient(180deg, #93c5fd 0%, #3b82f6 50%, #1d4ed8 100%);
+      pointer-events: none;
+    }
+
+    /* Subtle reflection under album art in Classic mode */
+    .classic-reflection {
+      -webkit-box-reflect: below 1px linear-gradient(to bottom, transparent 65%, rgba(255,255,255,0.42) 100%);
+    }
+
+    /* Dropzone highlight */
+    .drop-active .ipod-shell {
+      outline: 3px dashed #3b82f6;
+      outline-offset: 8px;
+    }
+
+    /* Animated equalizer bars */
+    @keyframes eqBounce {
+      0%, 100% { height: 22%; }
+      50% { height: 95%; }
+    }
+    .eq-bar {
+      width: 3px;
+      border-radius: 99px;
+      background: currentColor;
+      animation: eqBounce 0.9s ease-in-out infinite;
+    }
+    .eq-bar:nth-child(2) { animation-delay: 0.2s; animation-duration: 0.7s; }
+    .eq-bar:nth-child(3) { animation-delay: 0.4s; animation-duration: 1.05s; }
+    .eq-bar:nth-child(4) { animation-delay: 0.1s; animation-duration: 0.8s; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 60;
+    }
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center py-4 px-3 gap-4">
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast bg-slate-900/85 text-white text-xs font-medium px-4 py-2 rounded-full shadow-lg backdrop-blur-md">
+    Готово
+  </div>
+
+  <!-- Hidden file inputs -->
+  <input id="folderInput" type="file" webkitdirectory multiple accept=".mp3,.mp4,audio/*,video/*" class="hidden" />
+  <input id="filesInput" type="file" multiple accept=".mp3,.mp4,audio/*,video/*" class="hidden" />
+
+  <!-- Hidden audio element -->
+  <audio id="audioEngine" preload="metadata"></audio>
+
+  <!-- iPod Shell -->
+  <main id="ipodShell" class="ipod-shell theme-liquid" aria-label="iPod MP3/MP4 Плеер">
+    <!-- Screen Bezel -->
+    <div class="ipod-screen-bezel">
+      <div id="ipodScreen" class="ipod-screen theme-liquid">
+        <div id="screenBg" class="screen-bg"></div>
+        <div class="screen-bg-overlay"></div>
+
+        <!-- Status Bar -->
+        <header id="statusBar" class="status-bar">
+          <!-- Injected by JS per theme -->
+        </header>
+
+        <!-- Dynamic View Container -->
+        <section id="screenContent" class="relative z-10 flex-1 min-h-0 flex flex-col overflow-hidden">
+          <!-- Views rendered here by JS -->
+        </section>
+      </div>
+    </div>
+
+    <!-- Click Wheel Area -->
+    <div class="wheel-area">
+      <div id="clickWheel" class="click-wheel" role="region" aria-label="Колесо управления">
+        <!-- Top Button: Menu / Back -->
+        <button id="btnMenu" class="wheel-btn top" title="Меню / Назад" aria-label="Меню / Назад">
+          <span id="menuBtnLabel">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </span>
+        </button>
+
+        <!-- Left Button: Previous -->
+        <button id="btnPrev" class="wheel-btn left" title="Предыдущий трек" aria-label="Предыдущий трек">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <rect x="4" y="5" width="2.4" height="14" rx="1"></rect>
+            <path d="M18.5 5.6v12.8c0 .8-.9 1.2-1.5.7L8.6 12.7c-.5-.4-.5-1.1 0-1.4L17 4.9c.6-.5 1.5-.1 1.5.7z"></path>
+          </svg>
+        </button>
+
+        <!-- Right Button: Next -->
+        <button id="btnNext" class="wheel-btn right" title="Следующий трек" aria-label="Следующий трек">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <rect x="17.6" y="5" width="2.4" height="14" rx="1"></rect>
+            <path d="M5.5 5.6v12.8c0 .8.9 1.2 1.5.7l8.4-6.4c.5-.4.5-1.1 0-1.4L7 4.9c-.6-.5-1.5-.1-1.5.7z"></path>
+          </svg>
+        </button>
+
+        <!-- Bottom Button: Play / Pause -->
+        <button id="btnPlayPause" class="wheel-btn bottom" title="Воспроизведение / Пауза" aria-label="Воспроизведение / Пауза">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M5 5.8v12.4c0 .7.8 1.1 1.4.7l8.6-6.2c.5-.3.5-1 0-1.4L6.4 5.1C5.8 4.7 5 5.1 5 5.8z"></path>
+            <rect x="16" y="5.5" width="2.3" height="13" rx="1"></rect>
+            <rect x="19.6" y="5.5" width="2.3" height="13" rx="1"></rect>
+          </svg>
+        </button>
+
+        <!-- Center Select Button (strictly centered 1:1) -->
+        <button id="btnCenter" class="wheel-center" title="Выбрать / ОК" aria-label="Выбрать"></button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Compact Load Buttons Below iPod -->
+  <div class="flex flex-wrap items-center justify-center gap-2 max-w-[360px] w-full">
+    <button id="quickLoadFolder" class="flex-1 min-w-[155px] flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-full bg-white/85 hover:bg-white text-slate-800 text-xs font-semibold shadow-sm border border-white/90 backdrop-blur-md transition active:scale-95">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+      </svg>
+      Загрузить папку
+    </button>
+    <button id="quickLoadFiles" class="flex-1 min-w-[140px] flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-full bg-slate-900/85 hover:bg-slate-900 text-white text-xs font-semibold shadow-sm transition active:scale-95">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="12" y1="5" x2="12" y2="19"></line>
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+      </svg>
+      Выбрать файлы
+    </button>
+  </div>
+  <p class="text-[10.5px] text-slate-500 text-center max-w-[340px] leading-snug">
+    Drag & Drop MP3/MP4 прямо на плеер • Вращайте колесо для прокрутки • Клик по видео переключает contain/cover
+  </p>
+
+  <script>
+    // =========================================================================
+    // DEMO TRACKS & CONSTANTS
+    // =========================================================================
+    const THEMES = [
+      { id: 'liquid', name: 'Liquid Glass' },
+      { id: 'frosted', name: 'Frosted Dark' },
+      { id: 'classic', name: 'iPod Classic' }
+    ];
+
+    const DEMO_TRACKS = [
+      {
+        id: 'demo-1',
+        title: 'Age of Fluctuation',
+        artist: 'Parannoul',
+        album: 'Liquid Glass Demo',
+        type: 'audio',
+        format: 'MP3',
+        isDemo: true,
+        freq: 220,
+        duration: 42,
+        gradient: 'linear-gradient(135deg, #2563eb 0%, #38bdf8 52%, #dbeafe 100%)',
+        coverSvg: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient></defs><rect width="200" height="200" fill="url(#g1)"/><circle cx="140" cy="65" r="36" fill="rgba(255,255,255,0.32)"/><path d="M0 145 Q60 110 120 140 T200 125 L200 200 L0 200 Z" fill="rgba(255,255,255,0.75)"/><path d="M0 165 Q70 135 140 160 T200 150 L200 200 L0 200 Z" fill="rgba(255,255,255,0.92)"/></svg>`
+      },
+      {
+        id: 'demo-2',
+        title: 'Positions',
+        artist: 'Ariana Grande',
+        album: 'Positions (Demo)',
+        type: 'audio',
+        format: 'MP3',
+        isDemo: true,
+        freq: 196,
+        duration: 38,
+        gradient: 'linear-gradient(135deg, #4b5548 0%, #7d8b79 55%, #2f352e 100%)',
+        coverSvg: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#6b7f69"/><stop offset="100%" stop-color="#2e362c"/></linearGradient></defs><rect width="200" height="200" fill="url(#g2)"/><circle cx="100" cy="96" r="44" fill="rgba(255,255,255,0.18)"/><circle cx="100" cy="96" r="24" fill="rgba(255,255,255,0.75)"/></svg>`
+      },
+      {
+        id: 'demo-3',
+        title: 'If I Had Eyes',
+        artist: 'Jack Johnson',
+        album: 'Sleep Through the Static',
+        type: 'audio',
+        format: 'MP3',
+        isDemo: true,
+        freq: 261.63,
+        duration: 45,
+        gradient: 'linear-gradient(135deg, #0d9488 0%, #34d399 55%, #f0fdfa 100%)',
+        coverSvg: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f766e"/><stop offset="100%" stop-color="#6ee7b7"/></linearGradient></defs><rect width="200" height="200" fill="url(#g3)"/><circle cx="70" cy="80" r="38" fill="rgba(255,255,255,0.28)"/><circle cx="132" cy="128" r="48" fill="rgba(255,255,255,0.18)"/></svg>`
+      }
+    ];
+
+    const MENU_ITEMS = [
+      { id: 'recents', label: 'Недавние', icon: 'clock' },
+      { id: 'nowPlaying', label: 'Сейчас играет', icon: 'play' },
+      { id: 'library', label: 'Все треки / Плейлист', icon: 'music' },
+      { id: 'loadFolder', label: 'Загрузить папку', icon: 'folder' },
+      { id: 'settings', label: 'Настройки', icon: 'settings' }
+    ];
+
+    const state = {
+      screen: 'menu', // 'menu' | 'recents' | 'nowPlaying' | 'library' | 'settings'
+      history: [],
+      menuIndex: 1,
+      libraryIndex: 0,
+      recentsIndex: 0,
+      settingsIndex: 0,
+      libraryFilter: 'all', // 'all' | 'MP3' | 'MP4'
+      tracks: [...DEMO_TRACKS],
+      recents: [...DEMO_TRACKS.slice(0, 2)],
+      currentTrackIndex: 0,
+      isPlaying: false,
+      currentTime: 0,
+      duration: DEMO_TRACKS[0].duration,
+      volume: 0.78,
+      shuffle: false,
+      theme: 'liquid', // 'liquid' | 'frosted' | 'classic'
+      clickSound: true,
+      videoFit: 'contain' // 'contain' | 'cover'
+    };
+
+    // DOM References
+    const ipodShell = document.getElementById('ipodShell');
+    const ipodScreen = document.getElementById('ipodScreen');
+    const screenBg = document.getElementById('screenBg');
+    const statusBar = document.getElementById('statusBar');
+    const screenContent = document.getElementById('screenContent');
+    const menuBtnLabel = document.getElementById('menuBtnLabel');
+    const audioEngine = document.getElementById('audioEngine');
+    const folderInput = document.getElementById('folderInput');
+    const filesInput = document.getElementById('filesInput');
+    const toastEl = document.getElementById('toast');
+
+    let videoEl = null;
+    let demoTimer = null;
+    let audioCtx = null;
+    let demoOscNodes = null;
+
+    // =========================================================================
+    // AUDIO SYNTH & CLICK SOUND
+    // =========================================================================
+    function ensureAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+    }
+
+    function playClickTick() {
+      if (!state.clickSound) return;
+      try {
+        ensureAudioCtx();
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(1180, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(300, audioCtx.currentTime + 0.018);
+        gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.02);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.022);
+      } catch (_) {}
+    }
+
+    function stopDemoSynth() {
+      if (demoTimer) {
+        clearInterval(demoTimer);
+        demoTimer = null;
+      }
+      if (demoOscNodes) {
+        demoOscNodes.forEach(n => { try { n.stop(); } catch (_) {} });
+        demoOscNodes = null;
+      }
+    }
+
+    function startDemoSynth(track) {
+      stopDemoSynth();
+      try {
+        ensureAudioCtx();
+        if (audioCtx) {
+          const master = audioCtx.createGain();
+          master.gain.setValueAtTime(state.volume * 0.035, audioCtx.currentTime);
+          master.connect(audioCtx.destination);
+          const o1 = audioCtx.createOscillator();
+          const o2 = audioCtx.createOscillator();
+          o1.type = 'sine';
+          o2.type = 'triangle';
+          o1.frequency.setValueAtTime(track.freq || 220, audioCtx.currentTime);
+          o2.frequency.setValueAtTime((track.freq || 220) * 1.5, audioCtx.currentTime);
+          o1.connect(master);
+          o2.connect(master);
+          o1.start();
+          o2.start();
+          demoOscNodes = [o1, o2];
+        }
+      } catch (_) {}
+
+      demoTimer = setInterval(() => {
+        if (!state.isPlaying) return;
+        state.currentTime += 0.25;
+        if (state.currentTime >= state.duration) {
+          handleTrackEnded();
+        } else {
+          updateProgressUI();
+        }
+      }, 250);
+    }
+
+    // =========================================================================
+    // HELPERS
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2100);
+    }
+
+    function formatTime(sec) {
+      if (!isFinite(sec) || sec < 0) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    function getClockStr() {
+      const now = new Date();
+      return `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
+    }
+
+    function getIcon(name, size = 14) {
+      const icons = {
+        clock: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>`,
+        play: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l11-7z"/></svg>`,
+        pause: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>`,
+        music: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>`,
+        folder: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>`,
+        settings: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`,
+        video: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>`,
+        volume: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>`,
+        list: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>`
+      };
+      return icons[name] || '';
+    }
+
+    function currentTrack() {
+      return state.tracks[state.currentTrackIndex] || state.tracks[0];
+    }
+
+    function filteredLibraryTracks() {
+      if (state.libraryFilter === 'all') return state.tracks;
+      return state.tracks.filter(t => t.format === state.libraryFilter);
+    }
+
+    function updateStatusBar() {
+      const clock = getClockStr();
+      const titleMap = {
+        menu: 'iPod',
+        recents: 'Недавние',
+        nowPlaying: 'Сейчас играет',
+        library: 'Медиатека',
+        settings: 'Настройки'
+      };
+      const label = titleMap[state.screen] || 'iPod';
+
+      if (state.theme === 'classic') {
+        statusBar.innerHTML = `
+          <span class="font-bold text-[11px]">${label}</span>
+          <div class="flex items-center gap-2">
+            <span class="text-[#1d4ed8]">${state.isPlaying ? getIcon('play', 10) : getIcon('pause', 10)}</span>
+            <div class="classic-battery"><div class="classic-battery-fill"></div></div>
+          </div>
+        `;
+      } else if (state.theme === 'frosted') {
+        statusBar.innerHTML = `
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+          <span class="font-semibold text-[11px]">${clock}</span>
+          <div class="flex items-center gap-0.5">
+            <div class="w-4 h-2.5 border border-current rounded-[3px] p-[1px] flex items-center opacity-90"><div class="h-full w-4/5 bg-current rounded-[1px]"></div></div>
+            <div class="w-[2px] h-1 bg-current rounded-r opacity-75"></div>
+          </div>
+        `;
+      } else {
+        statusBar.innerHTML = `
+          <div class="flex items-center gap-1.5">
+            <span class="font-bold">iPod</span>
+            <span class="text-muted font-medium">${clock}</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="opacity-80">${state.isPlaying ? getIcon('play', 11) : getIcon('pause', 11)}</span>
+            <div class="flex items-center gap-0.5">
+              <div class="w-4 h-2.5 border border-current rounded-[3px] p-[1px] flex items-center opacity-85"><div class="h-full w-4/5 bg-current rounded-[1px]"></div></div>
+              <div class="w-[2px] h-1 bg-current rounded-r opacity-75"></div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function updateShellAndTheme() {
+      const themeClass = `theme-${state.theme}`;
+      ipodShell.className = `ipod-shell ${themeClass}`;
+      ipodScreen.className = `ipod-screen ${themeClass}`;
+      const track = currentTrack();
+      screenBg.style.background = track?.gradient || 'linear-gradient(135deg, #60a5fa, #a78bfa)';
+
+      // Top wheel button label: MENU for classic, < for others
+      if (state.theme === 'classic') {
+        menuBtnLabel.innerHTML = `<span class="text-[11px] font-bold tracking-wider">MENU</span>`;
+      } else {
+        menuBtnLabel.innerHTML = `
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        `;
+      }
+
+      updateStatusBar();
+    }
+
+    setInterval(updateStatusBar, 15000);
+
+    // =========================================================================
+    // FILE & FOLDER LOADING
+    // =========================================================================
+    function createGradientForIndex(i) {
+      const palette = [
+        'linear-gradient(135deg, #2563eb, #38bdf8)',
+        'linear-gradient(135deg, #7c3aed, #ec4899)',
+        'linear-gradient(135deg, #0ea5e9, #14b8a6)',
+        'linear-gradient(135deg, #f97316, #f43f5e)',
+        'linear-gradient(135deg, #334155, #6366f1)',
+        'linear-gradient(135deg, #10b981, #3b82f6)'
+      ];
+      return palette[i % palette.length];
+    }
+
+    function handleFilesLoaded(fileList) {
+      if (!fileList || !fileList.length) return;
+      const validFiles = Array.from(fileList).filter(f => {
+        const ext = f.name.toLowerCase();
+        return (
+          f.type.startsWith('audio/') ||
+          f.type.startsWith('video/') ||
+          /\.(mp3|m4a|wav|ogg|flac|mp4|webm|mov)$/i.test(ext)
+        );
+      });
+
+      if (!validFiles.length) {
+        showToast('Не найдено файлов MP3/MP4');
+        return;
+      }
+
+      const newTracks = validFiles.map((file, idx) => {
+        const url = URL.createObjectURL(file);
+        const isVideo = file.type.startsWith('video/') || /\.(mp4|webm|mov)$/i.test(file.name);
+        const cleanName = file.name.replace(/\.[^/.]+$/, '');
+        const parts = cleanName.split(' - ');
+        const artist = parts.length > 1 ? parts[0].trim() : (isVideo ? 'Локальное видео' : 'Локальный аудиофайл');
+        const title = parts.length > 1 ? parts.slice(1).join(' - ').trim() : cleanName;
+        const extMatch = file.name.match(/\.([^/.]+)$/);
+        const format = isVideo ? 'MP4' : (extMatch ? extMatch[1].toUpperCase() : 'MP3');
+
+        return {
+          id: `local-${Date.now()}-${idx}`,
+          title,
+          artist,
+          album: file.webkitRelativePath ? file.webkitRelativePath.split('/')[0] : 'Загруженные',
+          type: isVideo ? 'video' : 'audio',
+          format,
+          isDemo: false,
+          url,
+          duration: 0,
+          gradient: createGradientForIndex(idx + state.tracks.length)
+        };
+      });
+
+      state.tracks = [...newTracks, ...state.tracks.filter(t => t.isDemo)];
+      state.currentTrackIndex = 0;
+      state.libraryIndex = 0;
+      state.libraryFilter = 'all';
+      showToast(`Загружено файлов: ${newTracks.length}`);
+      playTrackByIndex(0, true);
+      navigateTo('nowPlaying');
+    }
+
+    folderInput.addEventListener('change', (e) => { handleFilesLoaded(e.target.files); e.target.value = ''; });
+    filesInput.addEventListener('change', (e) => { handleFilesLoaded(e.target.files); e.target.value = ''; });
+    document.getElementById('quickLoadFolder').addEventListener('click', () => folderInput.click());
+    document.getElementById('quickLoadFiles').addEventListener('click', () => filesInput.click());
+
+    ['dragenter', 'dragover'].forEach(evt => {
+      window.addEventListener(evt, (e) => { e.preventDefault(); document.body.classList.add('drop-active'); });
+    });
+    ['dragleave', 'drop'].forEach(evt => {
+      window.addEventListener(evt, (e) => {
+        e.preventDefault();
+        if (evt === 'drop' && e.dataTransfer?.files?.length) handleFilesLoaded(e.dataTransfer.files);
+        document.body.classList.remove('drop-active');
+      });
+    });
+
+    // =========================================================================
+    // PLAYBACK ENGINE
+    // =========================================================================
+    function addToRecents(track) {
+      state.recents = [track, ...state.recents.filter(t => t.id !== track.id)].slice(0, 12);
+    }
+
+    function playTrackByIndex(index, autoPlay = true) {
+      if (index < 0) index = state.tracks.length - 1;
+      if (index >= state.tracks.length) index = 0;
+      state.currentTrackIndex = index;
+      const track = currentTrack();
+      addToRecents(track);
+      state.currentTime = 0;
+      stopDemoSynth();
+      audioEngine.pause();
+      if (videoEl) videoEl.pause();
+
+      if (track.isDemo) {
+        state.duration = track.duration || 40;
+        state.isPlaying = autoPlay;
+        if (autoPlay) startDemoSynth(track);
+      } else if (track.type === 'video') {
+        state.duration = 0;
+        state.isPlaying = autoPlay;
+      } else {
+        audioEngine.src = track.url;
+        audioEngine.volume = state.volume;
+        state.isPlaying = autoPlay;
+        if (autoPlay) {
+          audioEngine.play().catch(() => {
+            state.isPlaying = false;
+            updateStatusBar();
+          });
+        }
+      }
+
+      updateShellAndTheme();
+      renderScreen();
+    }
+
+    function togglePlayPause() {
+      const track = currentTrack();
+      if (!track) return;
+      playClickTick();
+      state.isPlaying = !state.isPlaying;
+
+      if (track.isDemo) {
+        if (state.isPlaying) startDemoSynth(track);
+        else stopDemoSynth();
+      } else if (track.type === 'video' && videoEl) {
+        if (state.isPlaying) videoEl.play().catch(() => {});
+        else videoEl.pause();
+      } else {
+        if (state.isPlaying) audioEngine.play().catch(() => {});
+        else audioEngine.pause();
+      }
+
+      updateStatusBar();
+      if (state.screen === 'menu') renderScreen();
+    }
+
+    function nextTrack() {
+      playClickTick();
+      if (state.shuffle && state.tracks.length > 1) {
+        let idx = state.currentTrackIndex;
+        while (idx === state.currentTrackIndex) idx = Math.floor(Math.random() * state.tracks.length);
+        playTrackByIndex(idx, true);
+      } else {
+        playTrackByIndex(state.currentTrackIndex + 1, true);
+      }
+    }
+
+    function prevTrack() {
+      playClickTick();
+      if (state.currentTime > 3) {
+        seekTo(0);
+        return;
+      }
+      playTrackByIndex(state.currentTrackIndex - 1, true);
+    }
+
+    function handleTrackEnded() {
+      nextTrack();
+    }
+
+    function seekTo(seconds) {
+      const track = currentTrack();
+      const target = Math.max(0, Math.min(seconds, state.duration || 0));
+      state.currentTime = target;
+      if (!track.isDemo) {
+        if (track.type === 'video' && videoEl) videoEl.currentTime = target;
+        else audioEngine.currentTime = target;
+      }
+      updateProgressUI();
+    }
+
+    function setVolume(val) {
+      state.volume = Math.max(0, Math.min(1, val));
+      audioEngine.volume = state.volume;
+      if (videoEl) videoEl.volume = state.volume;
+    }
+
+    audioEngine.addEventListener('loadedmetadata', () => {
+      state.duration = audioEngine.duration || 0;
+      updateProgressUI();
+    });
+    audioEngine.addEventListener('timeupdate', () => {
+      if (!currentTrack().isDemo && currentTrack().type === 'audio') {
+        state.currentTime = audioEngine.currentTime || 0;
+        updateProgressUI();
+      }
+    });
+    audioEngine.addEventListener('ended', handleTrackEnded);
+
+    function updateProgressUI() {
+      const elapsedEl = document.getElementById('npElapsed');
+      const remainEl = document.getElementById('npRemaining');
+      const sliderEl = document.getElementById('npProgress');
+      const classicFill = document.getElementById('npClassicFill');
+      const pct = state.duration > 0 ? Math.min(100, (state.currentTime / state.duration) * 100) : 0;
+
+      if (elapsedEl) elapsedEl.textContent = formatTime(state.currentTime);
+      if (remainEl) remainEl.textContent = '-' + formatTime(Math.max(0, state.duration - state.currentTime));
+      if (sliderEl) sliderEl.value = pct;
+      if (classicFill) classicFill.style.width = `${pct}%`;
+    }
+
+    // =========================================================================
+    // NAVIGATION & RENDERING
+    // =========================================================================
+    function navigateTo(screen) {
+      if (state.screen === screen) return;
+      state.history.push(state.screen);
+      state.screen = screen;
+      renderScreen();
+    }
+
+    function goBack() {
+      playClickTick();
+      if (state.history.length > 0) state.screen = state.history.pop();
+      else state.screen = 'menu';
+      renderScreen();
+    }
+
+    function renderMediaBox(track, extraClass = '') {
+      // Strictly fixed square container for BOTH cover art and MP4 video
+      if (track.type === 'video') {
+        return `
+          <div id="videoBox" title="Клик: contain / cover" class="w-[112px] h-[112px] shrink-0 rounded-xl overflow-hidden bg-black shadow-lg border ${state.theme === 'frosted' ? 'border-white/50' : 'border-white/35'} relative cursor-pointer ${extraClass}">
+            <video id="npVideo" src="${track.url}" class="w-full h-full ${state.videoFit === 'cover' ? 'object-cover' : 'object-contain'}" playsinline webkit-playsinline></video>
+            <span class="absolute bottom-1 right-1 px-1 py-0.5 text-[8px] font-bold rounded bg-black/60 text-white uppercase">${state.videoFit}</span>
+          </div>
+        `;
+      }
+      return `
+        <div class="w-[112px] h-[112px] shrink-0 rounded-xl overflow-hidden shadow-lg border ${state.theme === 'frosted' ? 'border-white/45' : state.theme === 'classic' ? 'border-slate-300 rounded-[2px]' : 'border-white/40'} flex items-center justify-center ${extraClass}" style="background:${track.gradient}">
+          ${track.coverSvg ? track.coverSvg : `<span class="text-white/90">${getIcon('music', 38)}</span>`}
+        </div>
+      `;
+    }
+
+    function bindVideoEvents() {
+      const track = currentTrack();
+      if (track.type !== 'video') return;
+      videoEl = document.getElementById('npVideo');
+      const box = document.getElementById('videoBox');
+      if (!videoEl) return;
+
+      videoEl.volume = state.volume;
+      videoEl.currentTime = state.currentTime || 0;
+      videoEl.addEventListener('loadedmetadata', () => {
+        state.duration = videoEl.duration || 0;
+        updateProgressUI();
+      });
+      videoEl.addEventListener('timeupdate', () => {
+        state.currentTime = videoEl.currentTime || 0;
+        updateProgressUI();
+      });
+      videoEl.addEventListener('ended', handleTrackEnded);
+      if (state.isPlaying) videoEl.play().catch(() => {});
+
+      // Toggle contain/cover on click without fullscreen
+      if (box) {
+        box.addEventListener('click', (e) => {
+          e.stopPropagation();
+          playClickTick();
+          state.videoFit = state.videoFit === 'contain' ? 'cover' : 'contain';
+          renderScreen();
+        });
+      }
+    }
+
+    function renderScreen() {
+      updateShellAndTheme();
+      const track = currentTrack();
+      if (state.screen !== 'nowPlaying') videoEl = null;
+
+      const padClass = state.theme === 'classic' ? 'p-0' : 'px-2 pb-2';
+
+      // -------------------- MAIN MENU --------------------
+      if (state.screen === 'menu') {
+        const rows = MENU_ITEMS.map((item, idx) => {
+          const active = idx === state.menuIndex;
+          return `
+            <button data-menu-idx="${idx}" class="w-full flex items-center justify-between gap-2 px-2.5 py-1.5 ${state.theme === 'classic' ? 'text-[12px] font-bold' : 'rounded-lg text-[11.5px] font-medium'} text-left transition ${active ? 'menu-item-active font-semibold' : 'opacity-85 hover:opacity-100'}">
+              <div class="flex items-center gap-2 min-w-0">
+                ${state.theme === 'classic' ? '' : `<span class="opacity-80 shrink-0">${getIcon(item.icon, 13)}</span>`}
+                <span class="truncate">${item.label}</span>
+              </div>
+              ${active ? `<span class="text-[11px] opacity-90">›</span>` : ''}
+            </button>
+          `;
+        }).join('');
+
+        screenContent.innerHTML = `
+          <div class="flex-1 min-h-0 grid grid-cols-12 ${state.theme === 'classic' ? 'gap-0' : 'gap-2'} ${padClass}">
+            <div class="col-span-7 glass-panel ${state.theme === 'classic' ? 'border-r border-slate-300 py-1' : 'p-1.5'} flex flex-col justify-start gap-0.5 overflow-y-auto no-scrollbar">
+              ${rows}
+            </div>
+            <div class="col-span-5 flex flex-col items-center justify-center p-1.5 text-center ${state.theme === 'classic' ? 'bg-slate-100' : ''}">
+              <div class="w-24 h-24 ${state.theme === 'classic' ? 'rounded-[2px] border border-slate-300' : 'rounded-2xl border border-white/35'} overflow-hidden shadow-md mb-2 flex items-center justify-center" style="background:${track.gradient}">
+                ${track.coverSvg ? track.coverSvg : getIcon(track.type === 'video' ? 'video' : 'music', 32)}
+              </div>
+              <div class="text-[11px] font-semibold leading-tight line-clamp-2 px-1">${track.title}</div>
+              <div class="text-[10px] text-muted truncate w-full px-1">${track.artist}</div>
+              ${state.isPlaying ? `
+                <div class="mt-1.5 h-3 flex items-end gap-0.5 opacity-80">
+                  <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `;
+
+        screenContent.querySelectorAll('[data-menu-idx]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.menuIndex = Number(btn.dataset.menuIdx);
+            activateSelectedItem();
+          });
+        });
+      }
+
+      // -------------------- NOW PLAYING --------------------
+      else if (state.screen === 'nowPlaying') {
+        const pct = state.duration > 0 ? (state.currentTime / state.duration) * 100 : 0;
+
+        if (state.theme === 'frosted') {
+          screenContent.innerHTML = `
+            <div class="flex-1 min-h-0 flex flex-col justify-between px-3 pb-2.5 pt-2">
+              <div class="flex items-center gap-3">
+                ${renderMediaBox(track)}
+                <div class="flex-1 min-w-0 flex flex-col justify-center">
+                  <div class="text-[14px] font-bold text-white leading-snug line-clamp-2">${track.title}</div>
+                  <div class="text-[12px] text-white/75 truncate mt-0.5">${track.artist}</div>
+                  <div class="text-[11px] text-white/55 truncate">${track.album || track.format}</div>
+                </div>
+              </div>
+              <div class="space-y-1.5">
+                <input id="npProgress" type="range" min="0" max="100" step="0.2" value="${pct}" class="glass-slider" />
+                <div class="flex items-center justify-between text-[10px] text-white/65 font-medium">
+                  <span id="npElapsed">${formatTime(state.currentTime)}</span>
+                  <span id="npRemaining">-${formatTime(Math.max(0, state.duration - state.currentTime))}</span>
+                </div>
+              </div>
+              <div class="flex items-center justify-between text-white/85 pt-0.5">
+                <button id="npVolBtn" class="w-8 h-8 rounded-full border border-white/40 flex items-center justify-center hover:bg-white/10 transition" title="Громкость">
+                  ${getIcon('volume', 14)}
+                </button>
+                <div class="flex items-center gap-1.5 text-[11px] font-medium">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+                  <span>AirPods</span>
+                </div>
+                <button id="npListBtn" class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-white/10 transition" title="Плейлист">
+                  ${getIcon('list', 15)}
+                </button>
+              </div>
+            </div>
+          `;
+        } else if (state.theme === 'classic') {
+          screenContent.innerHTML = `
+            <div class="flex-1 min-h-0 flex flex-col justify-between bg-white px-3 py-2.5">
+              <div class="flex items-center gap-3">
+                <div class="classic-reflection">
+                  ${renderMediaBox(track)}
+                </div>
+                <div class="flex-1 min-w-0 flex flex-col justify-center text-left">
+                  <div class="text-[13px] font-bold text-slate-900 leading-tight line-clamp-2">${track.title}</div>
+                  <div class="text-[11px] font-medium text-slate-600 truncate mt-0.5">${track.artist}</div>
+                  <div class="text-[10px] text-slate-500 truncate">${track.album || ''}</div>
+                  <div class="text-[11px] text-slate-500 tracking-wider mt-1">★★★★★</div>
+                  <div class="text-[10px] font-bold text-slate-700 mt-0.5">${state.currentTrackIndex + 1} из ${state.tracks.length}</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 pt-2">
+                <span id="npElapsed" class="text-[10px] font-bold text-slate-800 w-7 text-right">${formatTime(state.currentTime)}</span>
+                <div id="classicTrackBar" class="classic-progress-track flex-1">
+                  <div id="npClassicFill" class="classic-progress-fill" style="width:${pct}%"></div>
+                </div>
+                <span id="npRemaining" class="text-[10px] font-bold text-slate-800 w-8">-${formatTime(Math.max(0, state.duration - state.currentTime))}</span>
+              </div>
+            </div>
+          `;
+        } else {
+          // Liquid Glass
+          screenContent.innerHTML = `
+            <div class="flex-1 min-h-0 flex flex-col justify-between px-2.5 pb-2 pt-1.5 gap-1.5">
+              <div class="flex items-center gap-2.5">
+                ${renderMediaBox(track)}
+                <div class="flex-1 min-w-0 flex flex-col justify-center">
+                  <span class="self-start px-1.5 py-0.5 mb-1 text-[9px] font-bold rounded bg-white/50 border border-white/60">${track.format}</span>
+                  <div class="text-[13.5px] font-bold leading-snug line-clamp-2">${track.title}</div>
+                  <div class="text-[11px] text-muted truncate mt-0.5">${track.artist}</div>
+                  <div class="text-[10px] text-muted truncate opacity-75">${track.album || ''}</div>
+                </div>
+              </div>
+              <div class="space-y-1">
+                <div class="flex items-center justify-between text-[10px] text-muted font-medium">
+                  <span id="npElapsed">${formatTime(state.currentTime)}</span>
+                  <span id="npRemaining">-${formatTime(Math.max(0, state.duration - state.currentTime))}</span>
+                </div>
+                <input id="npProgress" type="range" min="0" max="100" step="0.2" value="${pct}" class="glass-slider" />
+              </div>
+              <div class="glass-panel px-2.5 py-1.5 flex items-center justify-between text-[10px]">
+                <div class="flex items-center gap-1.5 truncate opacity-85">
+                  ${getIcon('volume', 12)}
+                  <span>Liquid Audio</span>
+                </div>
+                <button id="npListBtn" class="hover:scale-110 transition" title="Список треков">${getIcon('list', 13)}</button>
+              </div>
+            </div>
+          `;
+        }
+
+        bindVideoEvents();
+
+        const slider = document.getElementById('npProgress');
+        if (slider) {
+          slider.addEventListener('input', (e) => {
+            seekTo((Number(e.target.value) / 100) * (state.duration || 0));
+          });
+        }
+        const classicBar = document.getElementById('classicTrackBar');
+        if (classicBar) {
+          classicBar.addEventListener('click', (e) => {
+            const rect = classicBar.getBoundingClientRect();
+            const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+            seekTo(ratio * (state.duration || 0));
+          });
+        }
+        const listBtn = document.getElementById('npListBtn');
+        if (listBtn) listBtn.addEventListener('click', () => { playClickTick(); navigateTo('library'); });
+        const volBtn = document.getElementById('npVolBtn');
+        if (volBtn) volBtn.addEventListener('click', () => {
+          playClickTick();
+          const nextVol = state.volume >= 0.9 ? 0.4 : Math.min(1, state.volume + 0.25);
+          setVolume(nextVol);
+          showToast(`Громкость: ${Math.round(nextVol * 100)}%`);
+        });
+      }
+
+      // -------------------- LIBRARY / RECENTS (Non-overlapping flex filters!) --------------------
+      else if (state.screen === 'library' || state.screen === 'recents') {
+        const isRecents = state.screen === 'recents';
+        const list = isRecents ? state.recents : filteredLibraryTracks();
+        const activeIdx = isRecents ? state.recentsIndex : state.libraryIndex;
+
+        const filterHtml = isRecents
+          ? `<div class="shrink-0 text-[11px] font-semibold px-2 py-1 border-b border-black/10">Недавние</div>`
+          : `
+            <div class="shrink-0 flex items-center gap-1 px-1.5 py-1.5 border-b ${state.theme === 'classic' ? 'border-slate-200 bg-slate-50' : 'border-white/20'}">
+              ${['all', 'MP3', 'MP4'].map(f => `
+                <button data-filter="${f}" class="px-2.5 py-1 rounded-full text-[10px] font-semibold transition ${state.libraryFilter === f ? 'menu-item-active' : 'opacity-65 hover:opacity-100'}">
+                  ${f === 'all' ? `Все (${state.tracks.length})` : f}
+                </button>
+              `).join('')}
+            </div>
+          `;
+
+        const rows = list.length ? list.map((t, i) => {
+          const selected = i === activeIdx;
+          const isCurr = currentTrack()?.id === t.id;
+          return `
+            <button data-track-id="${t.id}" data-row-idx="${i}" class="w-full flex items-center justify-between gap-2 px-2 py-1.5 ${state.theme === 'classic' ? 'border-b border-slate-100' : 'rounded-lg'} text-left transition ${selected ? 'menu-item-active' : 'hover:bg-white/10'}">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="opacity-75 shrink-0">${getIcon(t.type === 'video' ? 'video' : 'music', 12)}</span>
+                <div class="min-w-0">
+                  <div class="text-[11px] font-semibold truncate">${t.title}</div>
+                  <div class="text-[9.5px] text-muted truncate">${t.artist}</div>
+                </div>
+              </div>
+              <span class="text-[9px] font-bold opacity-75 shrink-0">${isCurr && state.isPlaying ? '▶' : t.format}</span>
+            </button>
+          `;
+        }).join('') : `<div class="text-[11px] text-muted text-center py-6">Нет файлов</div>`;
+
+        screenContent.innerHTML = `
+          <div class="flex-1 min-h-0 flex flex-col ${padClass}">
+            <div class="flex-1 min-h-0 glass-panel flex flex-col overflow-hidden">
+              ${filterHtml}
+              <div id="scrollList" class="flex-1 min-h-0 overflow-y-auto no-scrollbar p-1 flex flex-col gap-0.5">
+                ${rows}
+              </div>
+            </div>
+          </div>
+        `;
+
+        if (!isRecents) {
+          screenContent.querySelectorAll('[data-filter]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              playClickTick();
+              state.libraryFilter = btn.dataset.filter;
+              state.libraryIndex = 0;
+              renderScreen();
+            });
+          });
+        }
+
+        screenContent.querySelectorAll('[data-track-id]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = state.tracks.findIndex(t => t.id === btn.dataset.trackId);
+            if (idx >= 0) {
+              playTrackByIndex(idx, true);
+              navigateTo('nowPlaying');
+            }
+          });
+        });
+
+        const scrollEl = document.getElementById('scrollList');
+        const activeEl = scrollEl?.querySelector(`[data-row-idx="${activeIdx}"]`);
+        if (activeEl) activeEl.scrollIntoView({ block: 'nearest' });
+      }
+
+      // -------------------- SETTINGS --------------------
+      else if (state.screen === 'settings') {
+        const currentThemeName = THEMES.find(t => t.id === state.theme)?.name || 'Liquid Glass';
+        const items = [
+          { id: 'theme', label: 'Тема', value: currentThemeName },
+          { id: 'sound', label: 'Звук клика', value: state.clickSound ? 'Вкл' : 'Выкл' },
+          { id: 'shuffle', label: 'Перемешивание', value: state.shuffle ? 'Вкл' : 'Выкл' },
+          { id: 'folder', label: 'Загрузить папку', value: 'Открыть' }
+        ];
+
+        screenContent.innerHTML = `
+          <div class="flex-1 min-h-0 flex flex-col ${padClass}">
+            <div class="flex-1 min-h-0 glass-panel p-1.5 flex flex-col gap-0.5 overflow-y-auto no-scrollbar">
+              <div class="text-[11px] font-semibold px-2 py-1 opacity-75">Настройки</div>
+              ${items.map((it, i) => `
+                <button data-set-idx="${i}" class="w-full flex items-center justify-between px-2.5 py-2 ${state.theme === 'classic' ? 'text-[12px] font-semibold' : 'rounded-lg text-[11.5px]'} transition ${i === state.settingsIndex ? 'menu-item-active font-semibold' : 'opacity-85 hover:opacity-100'}">
+                  <span>${it.label}</span>
+                  <span class="text-muted text-[10px] font-medium">${it.value}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+
+        screenContent.querySelectorAll('[data-set-idx]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.settingsIndex = Number(btn.dataset.setIdx);
+            activateSelectedItem();
+          });
+        });
+      }
+    }
+
+    // =========================================================================
+    // CLICK WHEEL ACTIONS & GESTURES
+    // =========================================================================
+    function scrollSelection(delta) {
+      playClickTick();
+      if (state.screen === 'menu') {
+        state.menuIndex = (state.menuIndex + delta + MENU_ITEMS.length) % MENU_ITEMS.length;
+        renderScreen();
+      } else if (state.screen === 'library') {
+        const list = filteredLibraryTracks();
+        if (list.length) {
+          state.libraryIndex = (state.libraryIndex + delta + list.length) % list.length;
+          renderScreen();
+        }
+      } else if (state.screen === 'recents') {
+        if (state.recents.length) {
+          state.recentsIndex = (state.recentsIndex + delta + state.recents.length) % state.recents.length;
+          renderScreen();
+        }
+      } else if (state.screen === 'settings') {
+        state.settingsIndex = (state.settingsIndex + delta + 4) % 4;
+        renderScreen();
+      } else if (state.screen === 'nowPlaying') {
+        setVolume(state.volume + (delta > 0 ? 0.05 : -0.05));
+        showToast(`Громкость: ${Math.round(state.volume * 100)}%`);
+      }
+    }
+
+    function activateSelectedItem() {
+      playClickTick();
+      if (state.screen === 'menu') {
+        const item = MENU_ITEMS[state.menuIndex];
+        if (item.id === 'loadFolder') folderInput.click();
+        else navigateTo(item.id);
+      } else if (state.screen === 'library') {
+        const list = filteredLibraryTracks();
+        const chosen = list[state.libraryIndex];
+        if (chosen) {
+          const idx = state.tracks.findIndex(t => t.id === chosen.id);
+          playTrackByIndex(idx, true);
+          navigateTo('nowPlaying');
+        }
+      } else if (state.screen === 'recents') {
+        const chosen = state.recents[state.recentsIndex];
+        if (chosen) {
+          const idx = state.tracks.findIndex(t => t.id === chosen.id);
+          playTrackByIndex(idx, true);
+          navigateTo('nowPlaying');
+        }
+      } else if (state.screen === 'nowPlaying') {
+        togglePlayPause();
+      } else if (state.screen === 'settings') {
+        if (state.settingsIndex === 0) {
+          const order = THEMES.map(t => t.id);
+          state.theme = order[(order.indexOf(state.theme) + 1) % order.length];
+          showToast(`Тема: ${THEMES.find(t => t.id === state.theme).name}`);
+        } else if (state.settingsIndex === 1) {
+          state.clickSound = !state.clickSound;
+        } else if (state.settingsIndex === 2) {
+          state.shuffle = !state.shuffle;
+        } else if (state.settingsIndex === 3) {
+          folderInput.click();
+        }
+        renderScreen();
+      }
+    }
+
+    document.getElementById('btnMenu').addEventListener('click', (e) => { e.stopPropagation(); goBack(); });
+    document.getElementById('btnCenter').addEventListener('click', (e) => { e.stopPropagation(); activateSelectedItem(); });
+    document.getElementById('btnPlayPause').addEventListener('click', (e) => { e.stopPropagation(); togglePlayPause(); });
+    document.getElementById('btnPrev').addEventListener('click', (e) => { e.stopPropagation(); prevTrack(); });
+    document.getElementById('btnNext').addEventListener('click', (e) => { e.stopPropagation(); nextTrack(); });
+
+    const clickWheel = document.getElementById('clickWheel');
+    let isDraggingWheel = false;
+    let lastAngle = 0;
+    let angleAccum = 0;
+
+    function getAngle(clientX, clientY) {
+      const rect = clickWheel.getBoundingClientRect();
+      return Math.atan2(clientY - (rect.top + rect.height / 2), clientX - (rect.left + rect.width / 2)) * (180 / Math.PI);
+    }
+
+    function startWheelDrag(e) {
+      if (e.target.closest('button')) return;
+      isDraggingWheel = true;
+      const pt = e.touches ? e.touches[0] : e;
+      lastAngle = getAngle(pt.clientX, pt.clientY);
+      angleAccum = 0;
+    }
+
+    function moveWheelDrag(e) {
+      if (!isDraggingWheel) return;
+      const pt = e.touches ? e.touches[0] : e;
+      const currAngle = getAngle(pt.clientX, pt.clientY);
+      let diff = currAngle - lastAngle;
+      if (diff > 180) diff -= 360;
+      if (diff < -180) diff += 360;
+      lastAngle = currAngle;
+      angleAccum += diff;
+      if (Math.abs(angleAccum) >= 24) {
+        scrollSelection(angleAccum > 0 ? 1 : -1);
+        angleAccum = 0;
+      }
+    }
+
+    clickWheel.addEventListener('mousedown', startWheelDrag);
+    window.addEventListener('mousemove', moveWheelDrag);
+    window.addEventListener('mouseup', () => { isDraggingWheel = false; });
+
+    clickWheel.addEventListener('touchstart', startWheelDrag, { passive: true });
+    clickWheel.addEventListener('touchmove', moveWheelDrag, { passive: true });
+    clickWheel.addEventListener('touchend', () => { isDraggingWheel = false; });
+
+    ipodShell.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      scrollSelection(e.deltaY > 0 ? 1 : -1);
+    }, { passive: false });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); scrollSelection(1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); scrollSelection(-1); }
+      else if (e.key === 'Enter') { e.preventDefault(); activateSelectedItem(); }
+      else if (e.key === 'Escape' || e.key === 'Backspace') { e.preventDefault(); goBack(); }
+      else if (e.key === ' ') { e.preventDefault(); togglePlayPause(); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); nextTrack(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); prevTrack(); }
+    });
+
+    renderScreen();
+  </script>
+</body>
+</html>
