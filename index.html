@@ -2,51 +2,51 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./resized-BFAEBAFA-AFBC-4966-B4A9-C3BAC1D1C9CA.jpg">
-  <link rel="icon" type="image/jpeg" href="./resized-BFAEBAFA-AFBC-4966-B4A9-C3BAC1D1C9CA.jpg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#dde3ec" />
   <title>iPod in Liquid Glass</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif;
-    }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
-    }
-
-    html, body {
+  <link id="ipodFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='shell' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23e2e8f0'/%3E%3Cstop offset='55%25' stop-color='%23cbd5e1'/%3E%3Cstop offset='100%25' stop-color='%2394a3b8'/%3E%3C/linearGradient%3E%3ClinearGradient id='glass' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='50%25' stop-color='%23818cf8'/%3E%3Cstop offset='100%25' stop-color='%23c084fc'/%3E%3C/linearGradient%3E%3CradialGradient id='wheel' cx='35%25' cy='30%25' r='70%25'%3E%3Cstop offset='0%25' stop-color='%2327272a'/%3E%3Cstop offset='100%25' stop-color='%2309090b'/%3E%3C/radialGradient%3E%3CradialGradient id='centerBtn' cx='35%25' cy='30%25' r='65%25'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='100%25' stop-color='%23cbd5e1'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect x='24' y='8' width='80' height='112' rx='18' fill='url(%23shell)' stroke='%2364748b' stroke-width='2'/%3E%3Crect x='31' y='15' width='66' height='44' rx='8' fill='%23090d16'/%3E%3Crect x='33' y='17' width='62' height='40' rx='6' fill='url(%23glass)'/%3E%3Cpath d='M36 42 Q50 30 64 39 T92 34 L92 55 L36 55 Z' fill='rgba(255,255,255,0.35)'/%3E%3Ccircle cx='64' cy='89' r='23' fill='url(%23wheel)'/%3E%3Ccircle cx='64' cy='89' r='8.5' fill='url(%23centerBtn)'/%3E%3C/svg%3E" />
+    html {
       margin: 0;
       padding: 0;
       min-height: 100%;
+      min-height: 100dvh;
+      background: linear-gradient(160deg, #eef2f7 0%, #dde3ec 48%, #cfd7e3 100%);
+      background-attachment: fixed;
+    }
+
+    body {
+      margin: 0;
+      padding-top: max(12px, env(safe-area-inset-top));
+      padding-bottom: max(16px, env(safe-area-inset-bottom));
+      padding-left: max(12px, env(safe-area-inset-left));
+      padding-right: max(12px, env(safe-area-inset-right));
+      min-height: 100vh;
+      min-height: 100dvh;
       font-family: var(--font-sans);
-      background: radial-gradient(circle at 18% 18%, #eef2f7 0%, #dde3ec 45%, #cfd7e3 100%);
+      background: transparent;
       color: #111827;
       overflow-x: hidden;
     }
 
     /* =====================================================================
-       IPOD SHELL (Brushed aluminum, responsive for mobile & desktop)
+       IPOD SHELL (Brushed aluminum, responsive + taller screen)
        ===================================================================== */
     .ipod-shell {
       position: relative;
-      width: min(360px, 92vw);
-      max-width: 360px;
-      aspect-ratio: 360 / 592;
+      width: min(368px, 92vw);
+      max-width: 368px;
+      aspect-ratio: 368 / 650;
       border-radius: 36px;
-      padding: 18px 18px 20px 18px;
+      padding: 16px 16px 18px 16px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      transition: background 0.35s ease, box-shadow 0.35s ease;
+      gap: 12px;
+      transition: background 0.35s ease, box-shadow 0.35s ease, width 0.35s ease, aspect-ratio 0.35s ease, flex-direction 0.35s ease;
       box-shadow:
         0 30px 65px -16px rgba(15, 23, 42, 0.38),
         0 10px 22px -8px rgba(15, 23, 42, 0.22),
@@ -54,6 +54,16 @@
         inset 0 -3px 6px rgba(0, 0, 0, 0.22),
         inset 2px 0 4px rgba(255, 255, 255, 0.48),
         inset -2px 0 4px rgba(0, 0, 0, 0.14);
+    }
+
+    /* Landscape Cover Flow Mode */
+    .ipod-shell.landscape-mode {
+      width: min(640px, 96vw);
+      max-width: 640px;
+      aspect-ratio: 16 / 9;
+      flex-direction: row;
+      padding: 14px;
+      gap: 14px;
     }
 
     .ipod-shell.theme-liquid,
@@ -88,12 +98,39 @@
         inset -2px 0 4px rgba(0, 0, 0, 0.32);
     }
 
+    /* New Theme 4: iPod 1G (2001) - White acrylic */
+    .ipod-shell.theme-retro1g {
+      background: linear-gradient(145deg, #ffffff 0%, #f1f3f5 52%, #e2e6ea 100%);
+      border: 2px solid rgba(255, 255, 255, 0.92);
+      box-shadow:
+        0 28px 60px -14px rgba(15, 23, 42, 0.26),
+        inset 0 2px 5px rgba(255, 255, 255, 1),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    /* New Theme 5: iPod Nano Lime */
+    .ipod-shell.theme-nano {
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.03) 0px,
+          rgba(255, 255, 255, 0.03) 1px,
+          rgba(0, 0, 0, 0.03) 1px,
+          rgba(0, 0, 0, 0.03) 2px
+        ),
+        linear-gradient(145deg, #8fb81a 0%, #749a12 45%, #5e7e0c 100%);
+      box-shadow:
+        0 30px 65px -16px rgba(62, 92, 6, 0.48),
+        inset 0 2px 3px rgba(255, 255, 255, 0.42),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.28);
+    }
+
     /* =====================================================================
-       SCREEN BEZEL & DISPLAY (guaranteed visible even without JS)
+       SCREEN BEZEL & DISPLAY (taller across ALL themes)
        ===================================================================== */
     .ipod-screen-bezel {
       width: 100%;
-      flex: 0 0 51%;
+      flex: 0 0 58%;
       min-height: 0;
       background: #0a0b0e;
       border-radius: 20px;
@@ -103,12 +140,31 @@
         0 1px 1px rgba(255, 255, 255, 0.5);
       position: relative;
       overflow: hidden;
+      transition: flex 0.3s ease;
+    }
+
+    .landscape-mode .ipod-screen-bezel {
+      flex: 1 1 66%;
+      height: 100%;
     }
 
     .theme-classic .ipod-screen-bezel {
       border-radius: 10px;
       background: #141414;
       padding: 5px;
+    }
+
+    .theme-retro1g .ipod-screen-bezel {
+      border-radius: 8px;
+      background: #b8bdb3;
+      padding: 5px;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.25);
+    }
+
+    .theme-nano .ipod-screen-bezel {
+      border-radius: 10px;
+      background: #0a0c06;
+      padding: 4px;
     }
 
     .ipod-screen {
@@ -131,6 +187,28 @@
       border-radius: 4px;
       background: #ffffff;
       color: #111827;
+    }
+
+    .theme-retro1g .ipod-screen {
+      border-radius: 3px;
+      background: #d7dcd1;
+      color: #1e221e;
+      font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+      image-rendering: pixelated;
+    }
+
+    .theme-nano .ipod-screen {
+      border-radius: 6px;
+      background: #090c0a;
+      color: #f8fafc;
+    }
+    .theme-classic .screen-bg,
+    .theme-retro1g .screen-bg {
+      opacity: 0;
+    }
+
+    .theme-nano .screen-bg {
+      opacity: 0.35;
     }
 
     .screen-bg {
@@ -168,6 +246,14 @@
       background: #ffffff;
     }
 
+    .theme-retro1g .screen-bg-overlay {
+      background: linear-gradient(180deg, rgba(215, 220, 209, 0.96), rgba(202, 208, 195, 0.98));
+    }
+
+    .theme-nano .screen-bg-overlay {
+      background: rgba(8, 10, 8, 0.65);
+    }
+
     /* Status Bar */
     .status-bar {
       position: relative;
@@ -192,17 +278,44 @@
       box-shadow: inset 0 1px 0 rgba(255,255,255,0.85);
     }
 
-    /* Classic green glossy battery */
-    .classic-battery {
-      position: relative;
-      width: 22px;
-      height: 11px;
-      border: 1px solid #525866;
-      border-radius: 2px;
-      padding: 1px;
-      background: #e5e7eb;
-      display: flex;
+    .theme-retro1g .status-bar {
+      background: #cfd5c9;
+      border-bottom: 2px solid #2a2f2a;
+      color: #1e221e;
+      padding: 4px 9px;
+    }
+
+    .theme-nano .status-bar {
+      background: rgba(15, 20, 12, 0.9);
+      border-bottom: 1px solid rgba(143, 184, 26, 0.35);
+      color: #f8fafc;
+      padding: 4px 9px;
+    }
+
+    /* Retro 1G Segmented Battery */
+    .retro-battery {
+      display: inline-flex;
       align-items: center;
+      gap: 1.5px;
+      padding: 1.5px;
+      border: 1.5px solid #1e221e;
+      border-radius: 1px;
+      position: relative;
+      height: 11px;
+    }
+    .retro-battery::after {
+      content: '';
+      position: absolute;
+      right: -3.5px;
+      top: 2px;
+      width: 2px;
+      height: 4px;
+      background: #1e221e;
+    }
+    .retro-battery span {
+      width: 3px;
+      height: 100%;
+      background: #1e221e;
     }
     .classic-battery::after {
       content: '';
@@ -253,15 +366,67 @@
       color: #111827;
     }
 
+    .theme-retro1g .glass-panel {
+      background: #d7dcd1;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+      color: #1e221e;
+    }
+
+    .theme-nano .glass-panel {
+      background: rgba(18, 22, 16, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      box-shadow: none;
+      color: #f8fafc;
+    }
+
     .theme-liquid .text-muted { color: rgba(15, 23, 42, 0.62); }
     .theme-frosted .text-muted { color: rgba(241, 245, 249, 0.64); }
     .theme-classic .text-muted { color: #52525b; }
+    .theme-retro1g .text-muted { color: #414841; }
+    .theme-nano .text-muted { color: rgba(226, 232, 240, 0.68); }
 
     /* Active menu / list item */
     .theme-liquid .menu-item-active {
       background: rgba(255, 255, 255, 0.96);
       color: #0f172a;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
+    }
+
+    .theme-frosted .menu-item-active {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+
+    .theme-classic .menu-item-active {
+      background: linear-gradient(180deg, #6cb4f5 0%, #2f7de1 52%, #1e62c7 100%);
+      color: #ffffff !important;
+      border-radius: 0;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    }
+    .theme-classic .menu-item-active .text-muted {
+      color: rgba(255, 255, 255, 0.85) !important;
+    }
+
+    .theme-retro1g .menu-item-active {
+      background: #232823;
+      color: #d7dcd1 !important;
+      border-radius: 0;
+    }
+    .theme-retro1g .menu-item-active .text-muted {
+      color: #b7beb1 !important;
+    }
+
+    .theme-nano .menu-item-active {
+      background: linear-gradient(180deg, #91ba1c 0%, #6d9210 100%);
+      color: #090c06 !important;
+      box-shadow: 0 2px 8px rgba(145, 186, 28, 0.35);
+    }
+    .theme-nano .menu-item-active .text-muted {
+      color: rgba(9, 12, 6, 0.72) !important;
     }
 
     .theme-frosted .menu-item-active {
@@ -296,11 +461,16 @@
       padding: 2px 0;
     }
 
+    .landscape-mode .wheel-area {
+      flex: 0 0 32%;
+      height: 100%;
+    }
+
     .click-wheel {
       position: relative;
       height: 100%;
-      max-height: 224px;
-      max-width: 224px;
+      max-height: 210px;
+      max-width: 210px;
       aspect-ratio: 1 / 1;
       border-radius: 50%;
       display: flex;
@@ -327,6 +497,23 @@
         inset 0 -2px 5px rgba(0, 0, 0, 0.1);
     }
 
+    .theme-retro1g .click-wheel {
+      background: #f8f9fa;
+      border: 2px solid #cbd2d9;
+      box-shadow:
+        0 4px 14px rgba(0, 0, 0, 0.08),
+        inset 0 0 0 16px #eef0f3,
+        inset 0 0 0 17px #d0d6dc;
+    }
+
+    .theme-nano .click-wheel {
+      background: radial-gradient(circle at 35% 30%, #ffffff 0%, #eef2ec 70%, #dfe5db 100%);
+      box-shadow:
+        0 6px 14px rgba(0, 0, 0, 0.25),
+        inset 0 1px 2px rgba(255, 255, 255, 1),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.1);
+    }
+
     .wheel-btn {
       position: absolute;
       display: flex;
@@ -339,9 +526,9 @@
       padding: 10px;
       border-radius: 9999px;
       transition: transform 0.1s ease, opacity 0.1s ease;
-    }
-
-    .theme-classic .wheel-btn {
+    .theme-classic .wheel-btn,
+    .theme-retro1g .wheel-btn,
+    .theme-nano .wheel-btn {
       color: #6b7280;
     }
 
@@ -383,63 +570,63 @@
         0 1px 1px rgba(255, 255, 255, 0.9);
     }
 
-    .wheel-center:active {
-      transform: scale(0.95);
-      filter: brightness(0.94);
+    .theme-retro1g .wheel-center {
+      background: linear-gradient(145deg, #ffffff 0%, #e5e8ec 100%);
+      border: 1.5px solid #cbd2d9;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08), inset 0 1px 2px #ffffff;
+    }
+
+    .theme-nano .wheel-center {
+      background: radial-gradient(circle at 35% 28%, #9cc71f 0%, #749a12 65%, #5b790a 100%);
+      box-shadow:
+        inset 0 1px 3px rgba(0, 0, 0, 0.25),
+        0 1px 1px rgba(255, 255, 255, 0.8);
     }
 
     /* =====================================================================
-       PROGRESS BAR & SLIDERS
+       COVER FLOW & TRANSITION ANIMATIONS
        ===================================================================== */
-    input[type="range"].glass-slider {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 5px;
-      border-radius: 9999px;
-      outline: none;
-      cursor: pointer;
+    .cf-stage {
+      perspective: 750px;
+      transform-style: preserve-3d;
     }
-
-    .theme-liquid input[type="range"].glass-slider {
-      background: rgba(15, 23, 42, 0.16);
-    }
-    .theme-frosted input[type="range"].glass-slider {
-      background: rgba(255, 255, 255, 0.26);
-    }
-    .theme-classic input[type="range"].glass-slider {
-      height: 8px;
-      border-radius: 2px;
-      background: linear-gradient(180deg, #d1d5db 0%, #f3f4f6 100%);
-      border: 1px solid #9ca3af;
-    }
-
-    input[type="range"].glass-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 11px;
-      height: 11px;
-      border-radius: 9999px;
-      background: #ffffff;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
-      cursor: pointer;
-    }
-    .theme-classic input[type="range"].glass-slider::-webkit-slider-thumb {
-      width: 10px;
-      height: 14px;
-      border-radius: 2px;
-      background: linear-gradient(180deg, #93c5fd 0%, #2563eb 100%);
-      border: 1px solid #1d4ed8;
-    }
-
-    .classic-progress-track {
-      position: relative;
-      width: 100%;
-      height: 9px;
-      background: linear-gradient(180deg, #e5e7eb 0%, #ffffff 55%, #d1d5db 100%);
-      border: 1px solid #a1a1aa;
-      border-radius: 1px;
+    .cf-card {
+      position: absolute;
+      width: 118px;
+      height: 118px;
+      border-radius: 10px;
       overflow: hidden;
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease, filter 0.32s ease;
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      -webkit-box-reflect: below 2px linear-gradient(to bottom, transparent 62%, rgba(255,255,255,0.28) 100%);
+    }
+
+    @keyframes animSlideIn {
+      from { opacity: 0; transform: translateX(36px) scale(0.96); }
+      to { opacity: 1; transform: translateX(0) scale(1); }
+    }
+    @keyframes animFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes animFlipIn {
+      from { opacity: 0; transform: perspective(600px) rotateY(-85deg) scale(0.92); }
+      to { opacity: 1; transform: perspective(600px) rotateY(0deg) scale(1); }
+    }
+    @keyframes animZoomIn {
+      from { opacity: 0; transform: scale(0.72); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .anim-slide { animation: animSlideIn 0.34s cubic-bezier(0.22, 1, 0.36, 1); }
+    .anim-fade { animation: animFadeIn 0.34s ease; }
+    .anim-flip { animation: animFlipIn 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
+    .anim-zoom { animation: animZoomIn 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+    .anim-coverflow { animation: animFlipIn 0.38s cubic-bezier(0.22, 1, 0.36, 1); }
       cursor: pointer;
     }
     .classic-progress-fill {
@@ -645,476 +832,28 @@
   </main>
 
   <!-- Compact Load Buttons Below iPod -->
-  <div class="flex flex-wrap items-center justify-center gap-2 max-w-[360px] w-full">
-    <button id="quickLoadFolder" class="flex-1 min-w-[155px] flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-full bg-white/85 hover:bg-white text-slate-800 text-xs font-semibold shadow-sm border border-white/90 backdrop-blur-md transition active:scale-95">
+  <div class="flex flex-wrap items-center justify-center gap-2 max-w-[368px] w-full">
+    <button id="quickLoadFolder" class="flex-1 min-w-[130px] flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-full bg-white/85 hover:bg-white text-slate-800 text-xs font-semibold shadow-sm border border-white/90 backdrop-blur-md transition active:scale-95">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
       </svg>
-      Загрузить папку
+      <span id="lblQuickFolder">Загрузить папку</span>
     </button>
-    <button id="quickLoadFiles" class="flex-1 min-w-[140px] flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-full bg-slate-900/85 hover:bg-slate-900 text-white text-xs font-semibold shadow-sm transition active:scale-95">
+    <button id="quickLoadFiles" class="flex-1 min-w-[120px] flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-full bg-slate-900/85 hover:bg-slate-900 text-white text-xs font-semibold shadow-sm transition active:scale-95">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
         <line x1="12" y1="5" x2="12" y2="19"></line>
         <line x1="5" y1="12" x2="19" y2="12"></line>
       </svg>
-      + Выбрать файлы
+      <span id="lblQuickFiles">Файлы</span>
+    </button>
+    <button id="quickRotateBtn" title="Cover Flow / Повернуть" class="flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-full bg-white/85 hover:bg-white text-slate-800 text-xs font-semibold shadow-sm border border-white/90 backdrop-blur-md transition active:scale-95">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="7" width="18" height="10" rx="2"></rect>
+        <path d="M7 3l-4 4 4 4"></path>
+      </svg>
+      <span id="lblRotate">Cover Flow</span>
     </button>
   </div>
-  <p class="text-[10.5px] text-slate-500 text-center max-w-[340px] leading-snug">
-    Папки сохраняются в памяти браузера • Перетащите MP3/MP4 на плеер • Нажмите на видео для contain/cover
-  </p>
-
-  <script>
-    // =========================================================================
-    // SAFE STORAGE WRAPPERS (Never block or hang in Safari / PWA / Sandbox)
-    // =========================================================================
-    function safeStorageGet(key, fallback = null) {
-      try {
-        if (!window.localStorage) return fallback;
-        const val = window.localStorage.getItem(key);
-        return val !== null ? val : fallback;
-      } catch (_) {
-        return fallback;
-      }
-    }
-
-    function safeStorageSet(key, val) {
-      try {
-        if (!window.localStorage) return;
-        window.localStorage.setItem(key, String(val));
-      } catch (_) {}
-    }
-
-    const DB_NAME = 'iPodLiquidGlassDB';
-    const DB_VERSION = 1;
-    const STORE_NAME = 'tracks';
-
-    function openMediaDB() {
-      return new Promise((resolve, reject) => {
-        try {
-          if (!window.indexedDB) {
-            reject(new Error('IndexedDB unavailable'));
-            return;
-          }
-          let settled = false;
-          const timeout = setTimeout(() => {
-            if (!settled) {
-              settled = true;
-              reject(new Error('IndexedDB timeout'));
-            }
-          }, 1800);
-
-          const req = indexedDB.open(DB_NAME, DB_VERSION);
-          req.onupgradeneeded = (e) => {
-            try {
-              const db = e.target.result;
-              if (!db.objectStoreNames.contains(STORE_NAME)) {
-                db.createObjectStore(STORE_NAME, { keyPath: 'id' });
-              }
-            } catch (_) {}
-          };
-          req.onsuccess = (e) => {
-            if (settled) return;
-            settled = true;
-            clearTimeout(timeout);
-            resolve(e.target.result);
-          };
-          req.onerror = (e) => {
-            if (settled) return;
-            settled = true;
-            clearTimeout(timeout);
-            reject(e.target?.error || new Error('IndexedDB open error'));
-          };
-          req.onblocked = () => {
-            if (settled) return;
-            settled = true;
-            clearTimeout(timeout);
-            reject(new Error('IndexedDB blocked'));
-          };
-        } catch (err) {
-          reject(err);
-        }
-      });
-    }
-
-    async function saveTracksToDB(trackRecords) {
-      try {
-        const db = await openMediaDB();
-        await new Promise((resolve, reject) => {
-          const tx = db.transaction(STORE_NAME, 'readwrite');
-          const store = tx.objectStore(STORE_NAME);
-          for (const rec of trackRecords) {
-            store.put(rec);
-          }
-          tx.oncomplete = () => resolve();
-          tx.onerror = (e) => reject(e.target?.error || new Error('Save tx error'));
-        });
-      } catch (_) {}
-    }
-
-    async function loadTracksFromDB() {
-      try {
-        const db = await openMediaDB();
-        return await new Promise((resolve) => {
-          let done = false;
-          const timer = setTimeout(() => {
-            if (!done) {
-              done = true;
-              resolve([]);
-            }
-          }, 1800);
-          const tx = db.transaction(STORE_NAME, 'readonly');
-          const store = tx.objectStore(STORE_NAME);
-          const req = store.getAll();
-          req.onsuccess = () => {
-            if (!done) {
-              done = true;
-              clearTimeout(timer);
-              resolve(Array.isArray(req.result) ? req.result : []);
-            }
-          };
-          req.onerror = () => {
-            if (!done) {
-              done = true;
-              clearTimeout(timer);
-              resolve([]);
-            }
-          };
-        });
-      } catch (_) {
-        return [];
-      }
-    }
-
-    async function clearTracksDB() {
-      try {
-        const db = await openMediaDB();
-        await new Promise((resolve, reject) => {
-          const tx = db.transaction(STORE_NAME, 'readwrite');
-          tx.objectStore(STORE_NAME).clear();
-          tx.oncomplete = () => resolve();
-          tx.onerror = (e) => reject(e.target?.error || new Error('Clear error'));
-        });
-      } catch (_) {}
-    }
-
-    async function deleteFolderFromDB(folderName) {
-      try {
-        const db = await openMediaDB();
-        await new Promise((resolve, reject) => {
-          const tx = db.transaction(STORE_NAME, 'readwrite');
-          const store = tx.objectStore(STORE_NAME);
-          const req = store.getAll();
-          req.onsuccess = () => {
-            const all = req.result || [];
-            for (const rec of all) {
-              const recFolder = rec.folder || rec.album || 'Отдельные файлы';
-              if (recFolder === folderName) {
-                store.delete(rec.id);
-              }
-            }
-          };
-          tx.oncomplete = () => resolve();
-          tx.onerror = (e) => reject(e.target?.error || new Error('Delete folder error'));
-        });
-      } catch (_) {}
-    }
-
-    // =========================================================================
-    // DEMO TRACKS & CONSTANTS (No emojis anywhere)
-    // =========================================================================
-    const THEMES = [
-      { id: 'liquid', name: 'Liquid Glass' },
-      { id: 'frosted', name: 'Матовое стекло' },
-      { id: 'classic', name: 'iPod Classic' }
-    ];
-
-    function normalizeThemeId(raw) {
-      if (raw === 'frosted-dark' || raw === 'frosted') return 'frosted';
-      if (raw === 'ipod-classic' || raw === 'classic') return 'classic';
-      return 'liquid';
-    }
-
-    const DEMO_TRACKS = [
-      {
-        id: 'demo-1',
-        title: 'Age of Fluctuation',
-        artist: 'Parannoul',
-        album: 'Liquid Glass Demo',
-        folder: 'Демо-папка',
-        type: 'audio',
-        format: 'MP3',
-        isDemo: true,
-        freq: 220,
-        duration: 42,
-        gradient: 'linear-gradient(135deg, #2563eb 0%, #38bdf8 52%, #dbeafe 100%)',
-        coverSvg: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient></defs><rect width="200" height="200" fill="url(#g1)"/><circle cx="140" cy="65" r="36" fill="rgba(255,255,255,0.32)"/><path d="M0 145 Q60 110 120 140 T200 125 L200 200 L0 200 Z" fill="rgba(255,255,255,0.75)"/><path d="M0 165 Q70 135 140 160 T200 150 L200 200 L0 200 Z" fill="rgba(255,255,255,0.92)"/></svg>`
-      },
-      {
-        id: 'demo-2',
-        title: 'Positions',
-        artist: 'Ariana Grande',
-        album: 'Positions (Demo)',
-        folder: 'Демо-папка',
-        type: 'audio',
-        format: 'MP3',
-        isDemo: true,
-        freq: 196,
-        duration: 38,
-        gradient: 'linear-gradient(135deg, #4b5548 0%, #7d8b79 55%, #2f352e 100%)',
-        coverSvg: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#6b7f69"/><stop offset="100%" stop-color="#2e362c"/></linearGradient></defs><rect width="200" height="200" fill="url(#g2)"/><circle cx="100" cy="96" r="44" fill="rgba(255,255,255,0.18)"/><circle cx="100" cy="96" r="24" fill="rgba(255,255,255,0.75)"/></svg>`
-      },
-      {
-        id: 'demo-3',
-        title: 'If I Had Eyes',
-        artist: 'Jack Johnson',
-        album: 'Sleep Through the Static',
-        folder: 'Демо-папка',
-        type: 'audio',
-        format: 'MP3',
-        isDemo: true,
-        freq: 261.63,
-        duration: 45,
-        gradient: 'linear-gradient(135deg, #0d9488 0%, #34d399 55%, #f0fdfa 100%)',
-        coverSvg: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f766e"/><stop offset="100%" stop-color="#6ee7b7"/></linearGradient></defs><rect width="200" height="200" fill="url(#g3)"/><circle cx="70" cy="80" r="38" fill="rgba(255,255,255,0.28)"/><circle cx="132" cy="128" r="48" fill="rgba(255,255,255,0.18)"/></svg>`
-      }
-    ];
-
-    const MENU_ITEMS = [
-      { id: 'recents', label: 'Недавние', icon: 'clock' },
-      { id: 'nowPlaying', label: 'Сейчас играет', icon: 'play' },
-      { id: 'library', label: 'Все треки / Плейлисты', icon: 'music' },
-      { id: 'folders', label: 'Загруженные папки', icon: 'folder' },
-      { id: 'settings', label: 'Настройки', icon: 'settings' }
-    ];
-
-    const state = {
-      screen: 'menu',
-      menuIndex: 1,
-      libraryIndex: 0,
-      foldersIndex: 0,
-      recentsIndex: 0,
-      settingsIndex: 0,
-      libraryFilter: 'all',
-      activeFolder: safeStorageGet('ipodActiveFolder', null),
-      tracks: [...DEMO_TRACKS],
-      recents: [...DEMO_TRACKS.slice(0, 2)],
-      currentTrackIndex: 0,
-      isPlaying: false,
-      currentTime: (() => {
-        const t = parseFloat(safeStorageGet('ipodLastTime', '0'));
-        return isFinite(t) && t >= 0 ? t : 0;
-      })(),
-      duration: DEMO_TRACKS[0].duration,
-      volume: (() => {
-        const v = parseFloat(safeStorageGet('ipodVolume', '0.78'));
-        return isFinite(v) ? Math.max(0, Math.min(1, v)) : 0.78;
-      })(),
-      shuffle: safeStorageGet('ipodShuffle', '0') === '1',
-      theme: normalizeThemeId(safeStorageGet('ipodTheme', 'liquid')),
-      clickSound: safeStorageGet('ipodClickSound', '1') !== '0',
-      videoFit: 'contain',
-      seekDirection: 0
-    };
-
-    function savePrefs() {
-      const track = state.tracks[state.currentTrackIndex] || state.tracks[0];
-      safeStorageSet('ipodTheme', state.theme);
-      safeStorageSet('ipodVolume', state.volume);
-      safeStorageSet('ipodClickSound', state.clickSound ? '1' : '0');
-      safeStorageSet('ipodShuffle', state.shuffle ? '1' : '0');
-      safeStorageSet('ipodLastTrackId', track ? track.id : '');
-      safeStorageSet('ipodLastTime', Math.floor(state.currentTime || 0));
-      safeStorageSet('ipodActiveFolder', state.activeFolder || '');
-    }
-
-    // DOM References
-    const ipodShell = document.getElementById('ipodShell');
-    const ipodScreen = document.getElementById('ipodScreen');
-    const screenBg = document.getElementById('screenBg');
-    const statusBar = document.getElementById('statusBar');
-    const screenContent = document.getElementById('screenContent');
-    const menuBtnLabel = document.getElementById('menuBtnLabel');
-    const audioEngine = document.getElementById('audioEngine');
-    const folderInput = document.getElementById('folderInput');
-    const filesInput = document.getElementById('filesInput');
-    const toastEl = document.getElementById('toast');
-    const volumeOverlay = document.getElementById('volumeOverlay');
-    const volumeBarFill = document.getElementById('volumeBarFill');
-    const volumePct = document.getElementById('volumePct');
-
-    let videoEl = null;
-    let demoTimer = null;
-    let audioCtx = null;
-    let demoOscNodes = null;
-    let volumeHideTimer = null;
-
-    // =========================================================================
-    // SAFE WEB AUDIO SYNTH & CLICK SOUND
-    // =========================================================================
-    function ensureAudioCtx() {
-      try {
-        if (!audioCtx) {
-          const Ctx = window.AudioContext || window.webkitAudioContext;
-          if (Ctx) audioCtx = new Ctx();
-        }
-        if (audioCtx && audioCtx.state === 'suspended') {
-          audioCtx.resume().catch(() => {});
-        }
-      } catch (_) {}
-    }
-
-    function playClickTick() {
-      if (!state.clickSound) return;
-      try {
-        ensureAudioCtx();
-        if (!audioCtx) return;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(1180, audioCtx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(300, audioCtx.currentTime + 0.018);
-        gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.02);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + 0.022);
-      } catch (_) {}
-    }
-
-    function stopDemoSynth() {
-      if (demoTimer) {
-        clearInterval(demoTimer);
-        demoTimer = null;
-      }
-      if (demoOscNodes) {
-        demoOscNodes.forEach(n => { try { n.stop(); } catch (_) {} });
-        demoOscNodes = null;
-      }
-    }
-
-    function startDemoSynth(track) {
-      stopDemoSynth();
-      try {
-        ensureAudioCtx();
-        if (audioCtx) {
-          const master = audioCtx.createGain();
-          master.gain.setValueAtTime(state.volume * 0.035, audioCtx.currentTime);
-          master.connect(audioCtx.destination);
-          const o1 = audioCtx.createOscillator();
-          const o2 = audioCtx.createOscillator();
-          o1.type = 'sine';
-          o2.type = 'triangle';
-          o1.frequency.setValueAtTime(track.freq || 220, audioCtx.currentTime);
-          o2.frequency.setValueAtTime((track.freq || 220) * 1.5, audioCtx.currentTime);
-          o1.connect(master);
-          o2.connect(master);
-          o1.start();
-          o2.start();
-          demoOscNodes = [o1, o2];
-        }
-      } catch (_) {}
-
-      demoTimer = setInterval(() => {
-        if (!state.isPlaying) return;
-        state.currentTime += 0.25;
-        if (state.currentTime >= state.duration) {
-          handleTrackEnded();
-        } else {
-          updateProgressUI();
-        }
-      }, 250);
-    }
-
-    // =========================================================================
-    // HELPERS & VECTOR ICONS (Zero emojis)
-    // =========================================================================
-    let toastTimer = null;
-    function showToast(msg, duration = 2200) {
-      try {
-        if (!toastEl) return;
-        toastEl.textContent = msg;
-        toastEl.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toastEl.classList.remove('show'), duration);
-      } catch (_) {}
-    }
-
-    function formatTime(sec) {
-      if (!isFinite(sec) || sec < 0) return '0:00';
-      const m = Math.floor(sec / 60);
-      const s = Math.floor(sec % 60);
-      return `${m}:${s < 10 ? '0' : ''}${s}`;
-    }
-
-    function getClockStr() {
-      const now = new Date();
-      return `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
-    }
-
-    function getIcon(name, size = 14) {
-      const icons = {
-        clock: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>`,
-        play: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l11-7z"/></svg>`,
-        pause: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>`,
-        music: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>`,
-        folder: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>`,
-        trash: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>`,
-        settings: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`,
-        video: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>`,
-        volume: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>`,
-        list: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>`,
-        star: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`
-      };
-      return icons[name] || '';
-    }
-
-    function currentTrack() {
-      return state.tracks[state.currentTrackIndex] || state.tracks[0];
-    }
-
-    function getSavedFolders() {
-      const map = new Map();
-      for (const t of state.tracks) {
-        if (t.isDemo) continue;
-        const folderName = t.folder || t.album || 'Отдельные файлы';
-        map.set(folderName, (map.get(folderName) || 0) + 1);
-      }
-      return Array.from(map.entries()).map(([name, count]) => ({ name, count }));
-    }
-
-    function filteredLibraryTracks() {
-      let list = state.tracks;
-      if (state.activeFolder) {
-        list = list.filter(t => !t.isDemo && (t.folder || t.album || 'Отдельные файлы') === state.activeFolder);
-      }
-      if (state.libraryFilter !== 'all') {
-        list = list.filter(t => t.format === state.libraryFilter);
-      }
-      return list;
-    }
-
-    function updateStatusBar() {
-      if (!statusBar) return;
-      const clock = getClockStr();
-      const titleMap = {
-        menu: 'iPod',
-        recents: 'Недавние',
-        nowPlaying: 'Сейчас играет',
-        library: state.activeFolder ? state.activeFolder : 'Все треки',
-        folders: 'Загруженные папки',
-        settings: 'Настройки'
-      };
-      const label = titleMap[state.screen] || 'iPod';
-
-      if (state.theme === 'classic') {
-        statusBar.innerHTML = `
-          <span class="font-bold text-[11px] truncate max-w-[170px]">${label}</span>
-          <div class="flex items-center gap-2 shrink-0">
-            <span class="text-[#1d4ed8]">${state.isPlaying ? getIcon('play', 10) : getIcon('pause', 10)}</span>
-            <div class="classic-battery"><div class="classic-battery-fill"></div></div>
-          </div>
         `;
       } else if (state.theme === 'frosted') {
         statusBar.innerHTML = `
@@ -1169,93 +908,249 @@
     setInterval(updateStatusBar, 15000);
 
     // =========================================================================
-    // FILE & FOLDER LOADING + INDEXEDDB PERSISTENCE
+    // THEMES, LANGUAGES & COVER ANIMATIONS
     // =========================================================================
-    function createGradientForIndex(i) {
-      const palette = [
-        'linear-gradient(135deg, #2563eb, #38bdf8)',
-        'linear-gradient(135deg, #7c3aed, #ec4899)',
-        'linear-gradient(135deg, #0ea5e9, #14b8a6)',
-        'linear-gradient(135deg, #f97316, #f43f5e)',
-        'linear-gradient(135deg, #334155, #6366f1)',
-        'linear-gradient(135deg, #10b981, #3b82f6)'
-      ];
-      return palette[i % palette.length];
+    const THEMES = [
+      { id: 'liquid', name: 'Liquid Glass' },
+      { id: 'frosted', name: 'Матовое стекло' },
+      { id: 'classic', name: 'iPod Classic' },
+      { id: 'retro1g', name: 'iPod 1G (2001)' },
+      { id: 'nano', name: 'iPod Nano Lime' }
+    ];
+
+    function normalizeThemeId(raw) {
+      if (raw === 'frosted-dark' || raw === 'frosted') return 'frosted';
+      if (raw === 'ipod-classic' || raw === 'classic') return 'classic';
+      if (raw === 'retro1g') return 'retro1g';
+      if (raw === 'nano') return 'nano';
+      return 'liquid';
     }
 
-    async function handleFilesLoaded(fileList) {
-      if (!fileList || !fileList.length) return;
-      const validFiles = Array.from(fileList).filter(f => {
-        const ext = (f.name || '').toLowerCase();
-        return (
-          (f.type && (f.type.startsWith('audio/') || f.type.startsWith('video/'))) ||
-          /\.(mp3|m4a|wav|ogg|flac|mp4|webm|mov)$/i.test(ext)
-        );
-      });
+    const COVER_ANIMS = [
+      { id: 'coverflow', name: 'Cover Flow 3D' },
+      { id: 'slide', name: 'Slide' },
+      { id: 'fade', name: 'Crossfade' },
+      { id: 'flip', name: '3D Flip' },
+      { id: 'zoom', name: 'Smooth Zoom' }
+    ];
 
-      if (!validFiles.length) {
-        showToast('Не найдено файлов MP3/MP4');
-        return;
+    const LANGUAGES = [
+      { id: 'ru', name: 'Русский', welcome: 'Добро пожаловать' },
+      { id: 'en', name: 'English', welcome: 'Welcome' },
+      { id: 'es', name: 'Español', welcome: 'Bienvenido' },
+      { id: 'de', name: 'Deutsch', welcome: 'Willkommen' },
+      { id: 'fr', name: 'Français', welcome: 'Bienvenue' },
+      { id: 'tr', name: 'Türkçe', welcome: 'Hoş Geldiniz' }
+    ];
+
+    const I18N = {
+      ru: {
+        recents: 'Недавние', nowPlaying: 'Сейчас играет', library: 'Все треки / Плейлисты',
+        folders: 'Загруженные папки', coverflow: 'Cover Flow / Поворот', settings: 'Настройки',
+        theme: 'Тема', language: 'Язык / Language', animation: 'Анимация обложек',
+        clickSound: 'Звук клика', shuffle: 'Перемешивание', loadFolder: 'Загрузить папку',
+        files: 'Файлы', clearDB: 'Очистить медиатеку', on: 'Вкл', off: 'Выкл',
+        open: 'Открыть', all: 'Все', noFiles: 'Нет файлов',
+        noFolders: 'Нет сохранённых папок.\nНажмите «Загрузить папку».',
+        cleared: 'Медиатека очищена', pieces: 'шт.', tracks: 'трек.'
+      },
+      en: {
+        recents: 'Recents', nowPlaying: 'Now Playing', library: 'All Tracks / Playlists',
+        folders: 'Saved Folders', coverflow: 'Cover Flow / Rotate', settings: 'Settings',
+        theme: 'Theme', language: 'Language', animation: 'Cover Animation',
+        clickSound: 'Click Sound', shuffle: 'Shuffle', loadFolder: 'Load Folder',
+        files: 'Files', clearDB: 'Clear Library', on: 'On', off: 'Off',
+        open: 'Open', all: 'All', noFiles: 'No files',
+        noFolders: 'No saved folders.\nTap "Load Folder".',
+        cleared: 'Library cleared', pieces: 'pcs', tracks: 'tracks'
+      },
+      es: {
+        recents: 'Recientes', nowPlaying: 'Reproduciendo', library: 'Todas las pistas',
+        folders: 'Carpetas guardadas', coverflow: 'Cover Flow / Girar', settings: 'Ajustes',
+        theme: 'Tema', language: 'Idioma', animation: 'Animación de portada',
+        clickSound: 'Sonido de clic', shuffle: 'Aleatorio', loadFolder: 'Cargar carpeta',
+        files: 'Archivos', clearDB: 'Limpiar biblioteca', on: 'Sí', off: 'No',
+        open: 'Abrir', all: 'Todo', noFiles: 'Sin archivos',
+        noFolders: 'No hay carpetas guardadas.',
+        cleared: 'Biblioteca limpia', pieces: 'uds', tracks: 'pistas'
+      },
+      de: {
+        recents: 'Zuletzt', nowPlaying: 'Läuft gerade', library: 'Alle Titel',
+        folders: 'Gespeicherte Ordner', coverflow: 'Cover Flow / Drehen', settings: 'Einstellungen',
+        theme: 'Design', language: 'Sprache', animation: 'Cover-Animation',
+        clickSound: 'Klickton', shuffle: 'Zufällig', loadFolder: 'Ordner laden',
+        files: 'Dateien', clearDB: 'Mediathek leeren', on: 'An', off: 'Aus',
+        open: 'Öffnen', all: 'Alle', noFiles: 'Keine Dateien',
+        noFolders: 'Keine Ordner gespeichert.',
+        cleared: 'Mediathek geleert', pieces: 'Stk', tracks: 'Titel'
+      },
+      fr: {
+        recents: 'Récents', nowPlaying: 'À l’écoute', library: 'Tous les titres',
+        folders: 'Dossiers enregistrés', coverflow: 'Cover Flow / Pivoter', settings: 'Réglages',
+        theme: 'Thème', language: 'Langue', animation: 'Animation pochette',
+        clickSound: 'Son du clic', shuffle: 'Aléatoire', loadFolder: 'Charger dossier',
+        files: 'Fichiers', clearDB: 'Vider la bibliothèque', on: 'Oui', off: 'Non',
+        open: 'Ouvrir', all: 'Tout', noFiles: 'Aucun fichier',
+        noFolders: 'Aucun dossier enregistré.',
+        cleared: 'Bibliothèque vidée', pieces: 'pcs', tracks: 'titres'
+      },
+      tr: {
+        recents: 'Son Çalınanlar', nowPlaying: 'Şimdi Çalıyor', library: 'Tüm Parçalar',
+        folders: 'Kayıtlı Klasörler', coverflow: 'Cover Flow / Çevir', settings: 'Ayarlar',
+        theme: 'Tema', language: 'Dil', animation: 'Kapak Animasyonu',
+        clickSound: 'Tıklama Sesi', shuffle: 'Karıştır', loadFolder: 'Klasör Yükle',
+        files: 'Dosyalar', clearDB: 'Kütüphaneyi Temizle', on: 'Açık', off: 'Kapalı',
+        open: 'Aç', all: 'Tümü', noFiles: 'Dosya yok',
+        noFolders: 'Kayıtlı klasör yok.',
+        cleared: 'Kütüphane temizlendi', pieces: 'adet', tracks: 'parça'
+      }
+    };
+
+    function t(key) {
+      const dict = I18N[state.lang] || I18N.ru;
+      return dict[key] || I18N.ru[key] || key;
+    }
+
+    function getMenuItems() {
+      return [
+        { id: 'recents', label: t('recents'), icon: 'clock' },
+        { id: 'nowPlaying', label: t('nowPlaying'), icon: 'play' },
+        { id: 'library', label: t('library'), icon: 'music' },
+        { id: 'folders', label: t('folders'), icon: 'folder' },
+        { id: 'coverflow', label: t('coverflow'), icon: 'video' },
+        { id: 'settings', label: t('settings'), icon: 'settings' }
+      ];
+    }
+    const state = {
+      screen: 'menu',
+      menuIndex: 1,
+      libraryIndex: 0,
+      foldersIndex: 0,
+      recentsIndex: 0,
+      settingsIndex: 0,
+      langIndex: 0,
+      cfIndex: 0,
+      landscape: false,
+      libraryFilter: 'all',
+      activeFolder: safeStorageGet('ipodActiveFolder', null),
+      tracks: [...DEMO_TRACKS],
+      recents: [...DEMO_TRACKS.slice(0, 2)],
+      currentTrackIndex: 0,
+      isPlaying: false,
+      currentTime: (() => {
+        const tVal = parseFloat(safeStorageGet('ipodLastTime', '0'));
+        return isFinite(tVal) && tVal >= 0 ? tVal : 0;
+      })(),
+      duration: DEMO_TRACKS[0].duration,
+      volume: (() => {
+        const v = parseFloat(safeStorageGet('ipodVolume', '0.78'));
+        return isFinite(v) ? Math.max(0, Math.min(1, v)) : 0.78;
+      })(),
+      shuffle: safeStorageGet('ipodShuffle', '0') === '1',
+      theme: normalizeThemeId(safeStorageGet('ipodTheme', 'liquid')),
+      lang: safeStorageGet('ipodLang', 'ru'),
+      coverAnim: safeStorageGet('ipodCoverAnim', 'coverflow'),
+      clickSound: safeStorageGet('ipodClickSound', '1') !== '0',
+      videoFit: 'contain',
+      seekDirection: 0
+    };
+
+    function savePrefs() {
+      const track = state.tracks[state.currentTrackIndex] || state.tracks[0];
+      safeStorageSet('ipodTheme', state.theme);
+      safeStorageSet('ipodLang', state.lang);
+      safeStorageSet('ipodCoverAnim', state.coverAnim);
+      safeStorageSet('ipodVolume', state.volume);
+      safeStorageSet('ipodClickSound', state.clickSound ? '1' : '0');
+      safeStorageSet('ipodShuffle', state.shuffle ? '1' : '0');
+      safeStorageSet('ipodLastTrackId', track ? track.id : '');
+      safeStorageSet('ipodLastTime', Math.floor(state.currentTime || 0));
+      safeStorageSet('ipodActiveFolder', state.activeFolder || '');
+    }
+    function updateStatusBar() {
+      if (!statusBar) return;
+      const clock = getClockStr();
+      const titleMap = {
+        menu: 'iPod',
+        recents: t('recents'),
+        nowPlaying: t('nowPlaying'),
+        library: state.activeFolder ? state.activeFolder : t('library'),
+        folders: t('folders'),
+        coverflow: 'Cover Flow',
+        settings: t('settings'),
+        language: t('language')
+      };
+      const label = titleMap[state.screen] || 'iPod';
+
+      const lblF = document.getElementById('lblQuickFolder');
+      const lblFiles = document.getElementById('lblQuickFiles');
+      if (lblF) lblF.textContent = t('loadFolder');
+      if (lblFiles) lblFiles.textContent = t('files');
+
+      if (state.theme === 'retro1g') {
+        statusBar.innerHTML = `
+          <span class="font-bold text-[11px] tracking-tight">${label}</span>
+          <div class="retro-battery"><span></span><span></span><span></span><span></span></div>
+        `;
+      } else if (state.theme === 'classic') {
+        statusBar.innerHTML = `
+          <span class="font-bold text-[11px] truncate max-w-[170px]">${label}</span>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="text-[#1d4ed8]">${state.isPlaying ? getIcon('play', 10) : getIcon('pause', 10)}</span>
+            <div class="classic-battery"><div class="classic-battery-fill"></div></div>
+          </div>
+        `;
+      } else if (state.theme === 'frosted') {
+        statusBar.innerHTML = `
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+          <span class="font-semibold text-[11px]">${clock}</span>
+          <div class="flex items-center gap-0.5">
+            <div class="w-4 h-2.5 border border-current rounded-[3px] p-[1px] flex items-center opacity-90"><div class="h-full w-4/5 bg-current rounded-[1px]"></div></div>
+            <div class="w-[2px] h-1 bg-current rounded-r opacity-75"></div>
+          </div>
+        `;
+      } else {
+        statusBar.innerHTML = `
+          <div class="flex items-center gap-1.5">
+            <span class="font-bold">iPod</span>
+            <span class="text-muted font-medium">${clock}</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="opacity-80">${state.isPlaying ? getIcon('play', 11) : getIcon('pause', 11)}</span>
+            <div class="flex items-center gap-0.5">
+              <div class="w-4 h-2.5 border border-current rounded-[3px] p-[1px] flex items-center opacity-85"><div class="h-full w-4/5 bg-current rounded-[1px]"></div></div>
+              <div class="w-[2px] h-1 bg-current rounded-r opacity-75"></div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function updateShellAndTheme() {
+      const themeClass = `theme-${state.theme}`;
+      const landClass = state.landscape ? 'landscape-mode' : '';
+      if (ipodShell) ipodShell.className = `ipod-shell ${themeClass} ${landClass}`.trim();
+      if (ipodScreen) ipodScreen.className = `ipod-screen ${themeClass}`;
+      const track = currentTrack();
+      if (screenBg) {
+        screenBg.style.background = track?.gradient || 'linear-gradient(135deg, #60a5fa, #a78bfa)';
       }
 
-      const dbRecords = [];
-      const newTracks = validFiles.map((file, idx) => {
-        let url = '';
-        try { url = URL.createObjectURL(file); } catch (_) {}
-        const isVideo = (file.type && file.type.startsWith('video/')) || /\.(mp4|webm|mov)$/i.test(file.name);
-        const cleanName = file.name.replace(/\.[^/.]+$/, '');
-        const parts = cleanName.split(' - ');
-        const artist = parts.length > 1 ? parts[0].trim() : (isVideo ? 'Локальное видео' : 'Локальный аудиофайл');
-        const title = parts.length > 1 ? parts.slice(1).join(' - ').trim() : cleanName;
-        const extMatch = file.name.match(/\.([^/.]+)$/);
-        const format = isVideo ? 'MP4' : (extMatch ? extMatch[1].toUpperCase() : 'MP3');
-        const gradient = createGradientForIndex(idx + state.tracks.length);
-        const id = `local-${file.name}-${file.size}`;
-        const folder = file.webkitRelativePath
-          ? file.webkitRelativePath.split('/')[0]
-          : 'Отдельные файлы';
+      if (menuBtnLabel) {
+        if (state.theme === 'retro1g') {
+          menuBtnLabel.innerHTML = `<span class="text-[11px] font-semibold lowercase tracking-tight">menu</span>`;
+        } else if (state.theme === 'classic' || state.theme === 'nano') {
+          menuBtnLabel.innerHTML = `<span class="text-[11px] font-bold tracking-wider">MENU</span>`;
+        } else {
+          menuBtnLabel.innerHTML = `
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          `;
+        }
+      }
 
-        dbRecords.push({
-          id,
-          name: title,
-          artist,
-          album: folder,
-          folder,
-          type: isVideo ? 'video' : 'audio',
-          format,
-          gradient,
-          file
-        });
-
-        return {
-          id,
-          title,
-          artist,
-          album: folder,
-          folder,
-          type: isVideo ? 'video' : 'audio',
-          format,
-          isDemo: false,
-          url,
-          duration: 0,
-          gradient
-        };
-      });
-
-      const existingLocal = state.tracks.filter(t => !t.isDemo && !newTracks.some(nt => nt.id === t.id));
-      state.tracks = [...newTracks, ...existingLocal, ...DEMO_TRACKS];
-      state.activeFolder = null;
-      state.currentTrackIndex = 0;
-      state.libraryIndex = 0;
-      state.libraryFilter = 'all';
-
-      playTrackByIndex(0, true);
-      navigateTo('nowPlaying');
-      savePrefs();
-
-      showToast(`Сохраняем в памяти (${newTracks.length})...`, 2200);
-      await saveTracksToDB(dbRecords);
-      showToast(`Загружено треков: ${newTracks.length}`);
+      updateStatusBar();
     }
 
     async function restoreSavedLibrary() {
@@ -1503,13 +1398,24 @@
     // NAVIGATION & SCREEN RENDERING (Flex layout, zero overlap)
     // =========================================================================
     function navigateTo(screen) {
+      if (screen === 'coverflow') {
+        state.landscape = true;
+        state.cfIndex = state.currentTrackIndex;
+      } else if (screen === 'menu') {
+        state.landscape = false;
+      }
       state.screen = screen;
       renderScreen();
     }
 
     function goBack() {
       playClickTick();
-      if (state.screen === 'nowPlaying') {
+      if (state.screen === 'language') {
+        state.screen = 'settings';
+      } else if (state.screen === 'coverflow') {
+        state.landscape = false;
+        state.screen = 'menu';
+      } else if (state.screen === 'nowPlaying') {
         state.screen = 'library';
       } else if (state.screen === 'library' && state.activeFolder) {
         state.activeFolder = null;
@@ -1524,16 +1430,17 @@
     }
 
     function renderMediaBox(track, extraClass = '') {
+      const animClass = `anim-${state.coverAnim || 'coverflow'}`;
       if (track.type === 'video') {
         return `
-          <div id="videoBox" title="Нажмите для переключения contain / cover" class="w-[112px] h-[112px] shrink-0 rounded-xl overflow-hidden bg-black shadow-lg border ${state.theme === 'frosted' ? 'border-white/50' : 'border-white/35'} relative cursor-pointer ${extraClass}">
+          <div id="videoBox" title="contain / cover" class="w-[116px] h-[116px] shrink-0 rounded-xl overflow-hidden bg-black shadow-lg border ${state.theme === 'frosted' ? 'border-white/50' : 'border-white/35'} relative cursor-pointer ${animClass} ${extraClass}">
             <video id="npVideo" src="${track.url || ''}" class="w-full h-full ${state.videoFit === 'cover' ? 'object-cover' : 'object-contain'}" playsinline webkit-playsinline></video>
             <span class="absolute bottom-1 right-1 px-1 py-0.5 text-[8px] font-bold rounded bg-black/60 text-white uppercase">${state.videoFit}</span>
           </div>
         `;
       }
       return `
-        <div class="w-[112px] h-[112px] shrink-0 rounded-xl overflow-hidden shadow-lg border ${state.theme === 'frosted' ? 'border-white/45' : state.theme === 'classic' ? 'border-slate-300 rounded-[2px]' : 'border-white/40'} flex items-center justify-center ${extraClass}" style="background:${track.gradient}">
+        <div class="w-[116px] h-[116px] shrink-0 rounded-xl overflow-hidden shadow-lg border ${state.theme === 'frosted' ? 'border-white/45' : state.theme === 'classic' ? 'border-slate-300 rounded-[2px]' : 'border-white/40'} flex items-center justify-center ${animClass} ${extraClass}" style="background:${track.gradient}">
           ${track.coverSvg ? track.coverSvg : `<span class="text-white/90">${getIcon('music', 38)}</span>`}
         </div>
       `;
@@ -1581,43 +1488,115 @@
 
         // -------------------- MAIN MENU --------------------
         if (state.screen === 'menu') {
-          const rows = MENU_ITEMS.map((item, idx) => {
+          const menuList = getMenuItems();
+          const rows = menuList.map((item, idx) => {
             const active = idx === state.menuIndex;
             return `
-              <button data-menu-idx="${idx}" class="w-full flex items-center justify-between gap-2 px-2.5 py-1.5 ${state.theme === 'classic' ? 'text-[11.5px] font-bold' : 'rounded-lg text-[11px] font-medium'} text-left transition ${active ? 'menu-item-active font-semibold' : 'opacity-85 hover:opacity-100'}">
+              <button data-menu-idx="${idx}" class="w-full flex items-center justify-between gap-2 px-2.5 py-1.5 ${state.theme === 'classic' || state.theme === 'retro1g' ? 'text-[11.5px] font-bold' : 'rounded-lg text-[11px] font-medium'} text-left transition ${active ? 'menu-item-active font-semibold' : 'opacity-85 hover:opacity-100'}">
                 <div class="flex items-center gap-2 min-w-0">
-                  ${state.theme === 'classic' ? '' : `<span class="opacity-80 shrink-0">${getIcon(item.icon, 13)}</span>`}
+                  ${state.theme === 'classic' || state.theme === 'retro1g' ? '' : `<span class="opacity-80 shrink-0">${getIcon(item.icon, 13)}</span>`}
                   <span class="truncate">${item.label}</span>
                 </div>
                 ${active ? `<span class="text-[11px] opacity-90 shrink-0">›</span>` : ''}
               </button>
             `;
           }).join('');
+        // -------------------- COVER FLOW CAROUSEL --------------------
+        else if (state.screen === 'coverflow') {
+          const total = state.tracks.length;
+          const activeIdx = Math.max(0, Math.min(total - 1, state.cfIndex));
+          const activeTrack = state.tracks[activeIdx];
+          const cards = state.tracks.map((tr, i) => {
+            const offset = i - activeIdx;
+            if (Math.abs(offset) > 3) return '';
+            let transform = '';
+            let opacity = 1;
+            let zIndex = 10 - Math.abs(offset);
+
+            if (state.coverAnim === 'slide') {
+              transform = `translateX(${offset * 128}px) scale(${offset === 0 ? 1 : 0.85})`;
+              opacity = offset === 0 ? 1 : 0.55;
+            } else if (state.coverAnim === 'fade') {
+              transform = `scale(${offset === 0 ? 1 : 0.9})`;
+              opacity = offset === 0 ? 1 : 0;
+            } else if (state.coverAnim === 'flip') {
+              transform = `translateX(${offset * 96}px) rotateY(${offset * -55}deg) scale(${offset === 0 ? 1 : 0.8})`;
+              opacity = Math.abs(offset) > 2 ? 0 : 1;
+            } else if (state.coverAnim === 'zoom') {
+              transform = `translateX(${offset * 110}px) scale(${offset === 0 ? 1.08 : 0.65})`;
+              opacity = offset === 0 ? 1 : 0.45;
+            } else {
+              // default 3D Cover Flow
+              if (offset === 0) transform = 'translateX(0px) translateZ(36px) rotateY(0deg)';
+              else transform = `translateX(${offset * 78 + (offset > 0 ? 34 : -34)}px) translateZ(-28px) rotateY(${offset > 0 ? -52 : 52}deg) scale(0.86)`;
+              opacity = Math.max(0.2, 1 - Math.abs(offset) * 0.25);
+            }
+
+            return `
+              <div data-cf-idx="${i}" class="cf-card" style="background:${tr.gradient}; transform:${transform}; opacity:${opacity}; z-index:${zIndex};">
+                ${tr.coverSvg ? tr.coverSvg : `<span class="text-white/90">${getIcon(tr.type === 'video' ? 'video' : 'music', 38)}</span>`}
+              </div>
+            `;
+          }).join('');
 
           screenContent.innerHTML = `
-            <div class="flex-1 min-h-0 grid grid-cols-12 ${state.theme === 'classic' ? 'gap-0' : 'gap-2'} ${padClass}">
-              <div class="col-span-7 glass-panel ${state.theme === 'classic' ? 'border-r border-slate-300 py-1' : 'p-1.5'} flex flex-col justify-start gap-0.5 overflow-y-auto no-scrollbar">
-                ${rows}
+            <div class="flex-1 min-h-0 flex flex-col items-center justify-between py-2 px-2 overflow-hidden">
+              <div class="cf-stage relative flex-1 w-full flex items-center justify-center">
+                ${cards}
               </div>
-              <div class="col-span-5 flex flex-col items-center justify-center p-1.5 text-center ${state.theme === 'classic' ? 'bg-slate-100' : ''}">
-                <div class="w-24 h-24 ${state.theme === 'classic' ? 'rounded-[2px] border border-slate-300' : 'rounded-2xl border border-white/35'} overflow-hidden shadow-md mb-2 flex items-center justify-center" style="background:${track.gradient}">
-                  ${track.coverSvg ? track.coverSvg : getIcon(track.type === 'video' ? 'video' : 'music', 32)}
-                </div>
-                <div class="text-[11px] font-semibold leading-tight line-clamp-2 px-1">${track.title}</div>
-                <div class="text-[10px] text-muted truncate w-full px-1">${track.artist}</div>
-                ${state.isPlaying ? `
-                  <div class="mt-1.5 h-3 flex items-end gap-0.5 opacity-80">
-                    <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
-                  </div>
-                ` : ''}
+              <div class="text-center pt-1 pb-0.5 max-w-full px-2">
+                <div class="text-[13px] font-bold truncate">${activeTrack.title}</div>
+                <div class="text-[10.5px] text-muted truncate">${activeTrack.artist}</div>
               </div>
             </div>
           `;
 
-          screenContent.querySelectorAll('[data-menu-idx]').forEach(btn => {
+          screenContent.querySelectorAll('[data-cf-idx]').forEach(el => {
+            el.addEventListener('click', () => {
+              const i = Number(el.dataset.cfIdx);
+              if (i === state.cfIndex) {
+                playTrackByIndex(i, true);
+                state.landscape = false;
+                navigateTo('nowPlaying');
+              } else {
+                state.cfIndex = i;
+                playClickTick();
+                renderScreen();
+              }
+            });
+          });
+        }
+
+        // -------------------- LANGUAGE PICKER (Split-screen) --------------------
+        else if (state.screen === 'language') {
+          const activeLang = LANGUAGES[state.langIndex] || LANGUAGES[0];
+          const rows = LANGUAGES.map((l, i) => `
+            <button data-lang-idx="${i}" class="w-full flex items-center justify-between px-2.5 py-1.5 ${state.theme === 'classic' || state.theme === 'retro1g' ? 'text-[11.5px] font-bold' : 'rounded-lg text-[11px]'} text-left transition ${i === state.langIndex ? 'menu-item-active font-semibold' : 'opacity-85 hover:opacity-100'}">
+              <span>${l.name}</span>
+              ${state.lang === l.id ? `<span class="text-[10px]">●</span>` : ''}
+            </button>
+          `).join('');
+
+          screenContent.innerHTML = `
+            <div class="flex-1 min-h-0 grid grid-cols-12 ${state.theme === 'classic' || state.theme === 'retro1g' ? 'gap-0' : 'gap-2'} ${padClass}">
+              <div class="col-span-7 glass-panel ${state.theme === 'classic' || state.theme === 'retro1g' ? 'border-r border-slate-300 py-1' : 'p-1.5'} flex flex-col gap-0.5 overflow-y-auto no-scrollbar">
+                ${rows}
+              </div>
+              <div class="col-span-5 flex flex-col items-center justify-center p-2 text-center ${state.theme === 'classic' ? 'bg-slate-100' : ''}">
+                <div class="text-[13px] font-bold leading-snug">${activeLang.welcome}</div>
+                <div class="text-[10px] text-muted mt-1">${activeLang.name}</div>
+              </div>
+            </div>
+          `;
+
+          screenContent.querySelectorAll('[data-lang-idx]').forEach(btn => {
             btn.addEventListener('click', () => {
-              state.menuIndex = Number(btn.dataset.menuIdx);
-              activateSelectedItem();
+              state.langIndex = Number(btn.dataset.langIdx);
+              state.lang = LANGUAGES[state.langIndex].id;
+              savePrefs();
+              playClickTick();
+              showToast(`${activeLang.name}`);
+              renderScreen();
             });
           });
         }
@@ -1887,22 +1866,27 @@
 
         // -------------------- SETTINGS --------------------
         else if (state.screen === 'settings') {
-          const currentThemeName = THEMES.find(t => t.id === state.theme)?.name || 'Liquid Glass';
-          const savedCount = state.tracks.filter(t => !t.isDemo).length;
+          const currentThemeName = THEMES.find(th => th.id === state.theme)?.name || 'Liquid Glass';
+          const currentLangName = LANGUAGES.find(l => l.id === state.lang)?.name || 'Русский';
+          const currentAnimName = COVER_ANIMS.find(a => a.id === state.coverAnim)?.name || 'Cover Flow 3D';
+          const savedCount = state.tracks.filter(tr => !tr.isDemo).length;
           const items = [
-            { id: 'theme', label: 'Тема', value: currentThemeName },
-            { id: 'sound', label: 'Звук клика', value: state.clickSound ? 'Вкл' : 'Выкл' },
-            { id: 'shuffle', label: 'Перемешивание', value: state.shuffle ? 'Вкл' : 'Выкл' },
-            { id: 'folder', label: 'Загрузить папку', value: 'Открыть' },
-            { id: 'clearDB', label: 'Очистить медиатеку', value: `${savedCount} шт.` }
+            { id: 'theme', label: t('theme'), value: currentThemeName },
+            { id: 'language', label: t('language'), value: currentLangName },
+            { id: 'anim', label: t('animation'), value: currentAnimName },
+            { id: 'coverflow', label: t('coverflow'), value: state.landscape ? t('on') : t('off') },
+            { id: 'sound', label: t('clickSound'), value: state.clickSound ? t('on') : t('off') },
+            { id: 'shuffle', label: t('shuffle'), value: state.shuffle ? t('on') : t('off') },
+            { id: 'folder', label: t('loadFolder'), value: t('open') },
+            { id: 'clearDB', label: t('clearDB'), value: `${savedCount} ${t('pieces')}` }
           ];
 
           screenContent.innerHTML = `
             <div class="flex-1 min-h-0 flex flex-col ${padClass}">
               <div class="flex-1 min-h-0 glass-panel p-1.5 flex flex-col gap-0.5 overflow-y-auto no-scrollbar">
-                <div class="text-[11px] font-semibold px-2 py-1 opacity-75">Настройки</div>
+                <div class="text-[11px] font-semibold px-2 py-1 opacity-75">${t('settings')}</div>
                 ${items.map((it, i) => `
-                  <button data-set-idx="${i}" class="w-full flex items-center justify-between px-2.5 py-2 ${state.theme === 'classic' ? 'text-[11.5px] font-semibold' : 'rounded-lg text-[11px]'} transition ${i === state.settingsIndex ? 'menu-item-active font-semibold' : 'opacity-85 hover:opacity-100'} ${it.id === 'clearDB' ? 'text-rose-600' : ''}">
+                  <button data-set-idx="${i}" class="w-full flex items-center justify-between px-2.5 py-2 ${state.theme === 'classic' || state.theme === 'retro1g' ? 'text-[11.5px] font-semibold' : 'rounded-lg text-[11px]'} transition ${i === state.settingsIndex ? 'menu-item-active font-semibold' : 'opacity-85 hover:opacity-100'} ${it.id === 'clearDB' ? 'text-rose-600' : ''}">
                     <span>${it.label}</span>
                     <span class="text-muted text-[10px] font-medium">${it.value}</span>
                   </button>
@@ -1938,13 +1922,60 @@
     // =========================================================================
     function scrollSelection(delta) {
       playClickTick();
+      const menuList = getMenuItems();
       if (state.screen === 'menu') {
-        state.menuIndex = (state.menuIndex + delta + MENU_ITEMS.length) % MENU_ITEMS.length;
+        state.menuIndex = (state.menuIndex + delta + menuList.length) % menuList.length;
+        renderScreen();
+      } else if (state.screen === 'coverflow') {
+        if (state.tracks.length) {
+          state.cfIndex = (state.cfIndex + delta + state.tracks.length) % state.tracks.length;
+          renderScreen();
+        }
+      } else if (state.screen === 'language') {
+        state.langIndex = (state.langIndex + delta + LANGUAGES.length) % LANGUAGES.length;
         renderScreen();
       } else if (state.screen === 'library') {
         const list = filteredLibraryTracks();
         if (list.length) {
           state.libraryIndex = (state.libraryIndex + delta + list.length) % list.length;
+          renderScreen();
+        }
+      } else if (state.screen === 'folders') {
+        const folders = getSavedFolders();
+        if (folders.length) {
+          state.foldersIndex = (state.foldersIndex + delta + folders.length) % folders.length;
+          renderScreen();
+        }
+      } else if (state.screen === 'recents') {
+        if (state.recents.length) {
+          state.recentsIndex = (state.recentsIndex + delta + state.recents.length) % state.recents.length;
+          renderScreen();
+        }
+      } else if (state.screen === 'settings') {
+        state.settingsIndex = (state.settingsIndex + delta + 8) % 8;
+        renderScreen();
+      } else if (state.screen === 'nowPlaying') {
+        setVolume(state.volume + (delta > 0 ? 0.04 : -0.04), true);
+      }
+    }
+
+    async function activateSelectedItem() {
+      playClickTick();
+      const menuList = getMenuItems();
+      if (state.screen === 'menu') {
+        const item = menuList[state.menuIndex];
+        if (item.id === 'library') state.activeFolder = null;
+        navigateTo(item.id);
+      } else if (state.screen === 'coverflow') {
+        playTrackByIndex(state.cfIndex, true);
+        state.landscape = false;
+        navigateTo('nowPlaying');
+      } else if (state.screen === 'language') {
+        const chosen = LANGUAGES[state.langIndex];
+        if (chosen) {
+          state.lang = chosen.id;
+          savePrefs();
+          showToast(chosen.name);
           renderScreen();
         }
       } else if (state.screen === 'folders') {
@@ -2001,22 +2032,34 @@
         togglePlayPause();
       } else if (state.screen === 'settings') {
         if (state.settingsIndex === 0) {
-          const order = THEMES.map(t => t.id);
+          const order = THEMES.map(th => th.id);
           state.theme = order[(order.indexOf(state.theme) + 1) % order.length];
           savePrefs();
-          showToast(`Тема: ${THEMES.find(t => t.id === state.theme).name}`);
+          showToast(`${t('theme')}: ${THEMES.find(th => th.id === state.theme).name}`);
         } else if (state.settingsIndex === 1) {
+          state.langIndex = Math.max(0, LANGUAGES.findIndex(l => l.id === state.lang));
+          navigateTo('language');
+          return;
+        } else if (state.settingsIndex === 2) {
+          const order = COVER_ANIMS.map(a => a.id);
+          state.coverAnim = order[(order.indexOf(state.coverAnim) + 1) % order.length];
+          savePrefs();
+          showToast(`${t('animation')}: ${COVER_ANIMS.find(a => a.id === state.coverAnim).name}`);
+        } else if (state.settingsIndex === 3) {
+          navigateTo('coverflow');
+          return;
+        } else if (state.settingsIndex === 4) {
           state.clickSound = !state.clickSound;
           savePrefs();
-        } else if (state.settingsIndex === 2) {
+        } else if (state.settingsIndex === 5) {
           state.shuffle = !state.shuffle;
           savePrefs();
-        } else if (state.settingsIndex === 3) {
+        } else if (state.settingsIndex === 6) {
           folderInput.click();
-        } else if (state.settingsIndex === 4) {
+        } else if (state.settingsIndex === 7) {
           await clearTracksDB();
-          state.tracks.filter(t => !t.isDemo && t.url).forEach(t => {
-            try { URL.revokeObjectURL(t.url); } catch (_) {}
+          state.tracks.filter(tr => !tr.isDemo && tr.url).forEach(tr => {
+            try { URL.revokeObjectURL(tr.url); } catch (_) {}
           });
           stopDemoSynth();
           try { audioEngine.pause(); } catch (_) {}
@@ -2028,7 +2071,7 @@
           state.libraryIndex = 0;
           state.foldersIndex = 0;
           savePrefs();
-          showToast('Медиатека очищена');
+          showToast(t('cleared'));
         }
         renderScreen();
       }
@@ -2159,18 +2202,18 @@
       filesInput.addEventListener('change', (e) => { handleFilesLoaded(e.target.files); e.target.value = ''; });
       document.getElementById('quickLoadFolder').addEventListener('click', () => folderInput.click());
       document.getElementById('quickLoadFiles').addEventListener('click', () => filesInput.click());
-
-      ['dragenter', 'dragover'].forEach(evt => {
-        window.addEventListener(evt, (e) => { e.preventDefault(); document.body.classList.add('drop-active'); });
-      });
-      ['dragleave', 'drop'].forEach(evt => {
-        window.addEventListener(evt, (e) => {
-          e.preventDefault();
-          if (evt === 'drop' && e.dataTransfer?.files?.length) handleFilesLoaded(e.dataTransfer.files);
-          document.body.classList.remove('drop-active');
+      const rotBtn = document.getElementById('quickRotateBtn');
+      if (rotBtn) {
+        rotBtn.addEventListener('click', () => {
+          playClickTick();
+          if (state.screen === 'coverflow') {
+            state.landscape = false;
+            navigateTo('menu');
+          } else {
+            navigateTo('coverflow');
+          }
         });
-      });
-    }
+      }
 
     // =========================================================================
     // IMMEDIATE INITIALIZATION ON DOM LOAD (Never hangs or stays gray)
