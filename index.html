@@ -3,13 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>iPod — Liquid Glass / Frosted Dark / Classic</title>
+  <title>iPod in Liquid Glass</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
- <link rel="apple-touch-icon" sizes="180x180" href="./resized-BFAEBAFA-AFBC-4966-B4A9-C3BAC1D1C9CA.jpg">
-  <link rel="icon" type="image/jpeg" href="./resized-BFAEBAFA-AFBC-4966-B4A9-C3BAC1D1C9CA.jpg">
   <style>
     :root {
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif;
@@ -32,7 +30,7 @@
     }
 
     /* =====================================================================
-       IPOD SHELL (Adaptive, fits comfortably on mobile)
+       IPOD SHELL (Brushed aluminum, responsive for mobile & desktop)
        ===================================================================== */
     .ipod-shell {
       position: relative;
@@ -281,7 +279,7 @@
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
     /* =====================================================================
-       PERFECT CLICK WHEEL (strict 1:1 ratio, centered select button)
+       PERFECT CLICK WHEEL (strict 1:1 ratio, centered 36% select button)
        ===================================================================== */
     .wheel-area {
       flex: 1 1 auto;
@@ -484,6 +482,10 @@
       pointer-events: none;
       transition: all 0.25s ease;
       z-index: 60;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .toast.show {
       transform: translateX(-50%) translateY(0);
@@ -494,13 +496,13 @@
 <body class="min-h-screen flex flex-col items-center justify-center py-4 px-3 gap-4">
 
   <!-- Toast notification -->
-  <div id="toast" class="toast bg-slate-900/85 text-white text-xs font-medium px-4 py-2 rounded-full shadow-lg backdrop-blur-md">
+  <div id="toast" class="toast bg-slate-900/90 text-white text-xs font-medium px-4 py-2 rounded-full shadow-lg backdrop-blur-md">
     Готово
   </div>
 
   <!-- Hidden file inputs -->
-  <input id="folderInput" type="file" webkitdirectory multiple accept=".mp3,.mp4,audio/*,video/*" class="hidden" />
-  <input id="filesInput" type="file" multiple accept=".mp3,.mp4,audio/*,video/*" class="hidden" />
+  <input id="folderInput" type="file" webkitdirectory multiple accept="audio/*,video/mp4,.mp3,.mp4" class="hidden" />
+  <input id="filesInput" type="file" multiple accept="audio/*,video/mp4,.mp3,.mp4" class="hidden" />
 
   <!-- Hidden audio element -->
   <audio id="audioEngine" preload="metadata"></audio>
@@ -562,7 +564,7 @@
           </svg>
         </button>
 
-        <!-- Center Select Button (strictly centered 1:1) -->
+        <!-- Center Select Button (strictly centered 1:1, 36% width) -->
         <button id="btnCenter" class="wheel-center" title="Выбрать / ОК" aria-label="Выбрать"></button>
       </div>
     </div>
@@ -585,10 +587,70 @@
     </button>
   </div>
   <p class="text-[10.5px] text-slate-500 text-center max-w-[340px] leading-snug">
-    Drag & Drop MP3/MP4 прямо на плеер • Вращайте колесо для прокрутки • Клик по видео переключает contain/cover
+    Треки сохраняются в браузере (IndexedDB) • Drag &amp; Drop MP3/MP4 • Клик по видео переключает contain/cover
   </p>
 
   <script>
+    // =========================================================================
+    // INDEXEDDB PERSISTENT STORAGE ('iPodLiquidGlassDB')
+    // =========================================================================
+    const DB_NAME = 'iPodLiquidGlassDB';
+    const DB_VERSION = 1;
+    const STORE_NAME = 'tracks';
+
+    function openMediaDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) {
+          reject(new Error('IndexedDB не поддерживается'));
+          return;
+        }
+        const req = indexedDB.open(DB_NAME, DB_VERSION);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            db.createObjectStore(STORE_NAME, { keyPath: 'id' });
+          }
+        };
+        req.onsuccess = (e) => resolve(e.target.result);
+        req.onerror = (e) => reject(e.target.error);
+      });
+    }
+
+    async function saveTracksToDB(trackRecords) {
+      const db = await openMediaDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        const store = tx.objectStore(STORE_NAME);
+        for (const rec of trackRecords) {
+          store.put(rec);
+        }
+        tx.oncomplete = () => resolve();
+        tx.onerror = (e) => reject(e.target.error);
+      });
+    }
+
+    async function loadTracksFromDB() {
+      const db = await openMediaDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readonly');
+        const store = tx.objectStore(STORE_NAME);
+        const req = store.getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = (e) => reject(e.target.error);
+      });
+    }
+
+    async function clearTracksDB() {
+      const db = await openMediaDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        const store = tx.objectStore(STORE_NAME);
+        store.clear();
+        tx.oncomplete = () => resolve();
+        tx.onerror = (e) => reject(e.target.error);
+      });
+    }
+
     // =========================================================================
     // DEMO TRACKS & CONSTANTS
     // =========================================================================
@@ -643,14 +705,13 @@
     const MENU_ITEMS = [
       { id: 'recents', label: 'Недавние', icon: 'clock' },
       { id: 'nowPlaying', label: 'Сейчас играет', icon: 'play' },
-      { id: 'library', label: 'Все треки / Плейлист', icon: 'music' },
+      { id: 'library', label: 'Все треки', icon: 'music' },
       { id: 'loadFolder', label: 'Загрузить папку', icon: 'folder' },
       { id: 'settings', label: 'Настройки', icon: 'settings' }
     ];
 
     const state = {
       screen: 'menu', // 'menu' | 'recents' | 'nowPlaying' | 'library' | 'settings'
-      history: [],
       menuIndex: 1,
       libraryIndex: 0,
       recentsIndex: 0,
@@ -664,7 +725,7 @@
       duration: DEMO_TRACKS[0].duration,
       volume: 0.78,
       shuffle: false,
-      theme: 'liquid', // 'liquid' | 'frosted' | 'classic'
+      theme: localStorage.getItem('ipodTheme') || 'liquid', // 'liquid' | 'frosted' | 'classic'
       clickSound: true,
       videoFit: 'contain' // 'contain' | 'cover'
     };
@@ -766,11 +827,11 @@
     // HELPERS
     // =========================================================================
     let toastTimer = null;
-    function showToast(msg) {
+    function showToast(msg, duration = 2200) {
       toastEl.textContent = msg;
       toastEl.classList.add('show');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2100);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), duration);
     }
 
     function formatTime(sec) {
@@ -815,7 +876,7 @@
         menu: 'iPod',
         recents: 'Недавние',
         nowPlaying: 'Сейчас играет',
-        library: 'Медиатека',
+        library: 'Все треки',
         settings: 'Настройки'
       };
       const label = titleMap[state.screen] || 'iPod';
@@ -878,7 +939,7 @@
     setInterval(updateStatusBar, 15000);
 
     // =========================================================================
-    // FILE & FOLDER LOADING
+    // FILE & FOLDER LOADING + INDEXEDDB PERSISTENCE
     // =========================================================================
     function createGradientForIndex(i) {
       const palette = [
@@ -892,7 +953,7 @@
       return palette[i % palette.length];
     }
 
-    function handleFilesLoaded(fileList) {
+    async function handleFilesLoaded(fileList) {
       if (!fileList || !fileList.length) return;
       const validFiles = Array.from(fileList).filter(f => {
         const ext = f.name.toLowerCase();
@@ -908,6 +969,7 @@
         return;
       }
 
+      const dbRecords = [];
       const newTracks = validFiles.map((file, idx) => {
         const url = URL.createObjectURL(file);
         const isVideo = file.type.startsWith('video/') || /\.(mp4|webm|mov)$/i.test(file.name);
@@ -917,9 +979,22 @@
         const title = parts.length > 1 ? parts.slice(1).join(' - ').trim() : cleanName;
         const extMatch = file.name.match(/\.([^/.]+)$/);
         const format = isVideo ? 'MP4' : (extMatch ? extMatch[1].toUpperCase() : 'MP3');
+        const gradient = createGradientForIndex(idx + state.tracks.length);
+        const id = `local-${file.name}-${file.size}`;
+
+        dbRecords.push({
+          id,
+          name: title,
+          artist,
+          album: file.webkitRelativePath ? file.webkitRelativePath.split('/')[0] : 'Загруженные',
+          type: isVideo ? 'video' : 'audio',
+          format,
+          gradient,
+          file
+        });
 
         return {
-          id: `local-${Date.now()}-${idx}`,
+          id,
           title,
           artist,
           album: file.webkitRelativePath ? file.webkitRelativePath.split('/')[0] : 'Загруженные',
@@ -928,17 +1003,61 @@
           isDemo: false,
           url,
           duration: 0,
-          gradient: createGradientForIndex(idx + state.tracks.length)
+          gradient
         };
       });
 
-      state.tracks = [...newTracks, ...state.tracks.filter(t => t.isDemo)];
+      // Deduplicate by id when merging with existing local tracks
+      const existingLocal = state.tracks.filter(t => !t.isDemo && !newTracks.some(nt => nt.id === t.id));
+      state.tracks = [...newTracks, ...existingLocal, ...DEMO_TRACKS];
       state.currentTrackIndex = 0;
       state.libraryIndex = 0;
       state.libraryFilter = 'all';
-      showToast(`Загружено файлов: ${newTracks.length}`);
+
       playTrackByIndex(0, true);
       navigateTo('nowPlaying');
+
+      showToast(`Сохраняем в IndexedDB (${newTracks.length})...`, 2600);
+      try {
+        await saveTracksToDB(dbRecords);
+        showToast(`Сохранено треков: ${newTracks.length}`);
+      } catch (err) {
+        console.warn('IndexedDB save error:', err);
+        showToast(`Загружено: ${newTracks.length} (без сохранения в БД)`);
+      }
+    }
+
+    async function restoreSavedLibrary() {
+      try {
+        const records = await loadTracksFromDB();
+        if (!records.length) return;
+
+        const restored = records
+          .filter(r => r && r.file)
+          .map((r, idx) => ({
+            id: r.id,
+            title: r.name || 'Без названия',
+            artist: r.artist || 'Локальный файл',
+            album: r.album || 'Сохранённые',
+            type: r.type || 'audio',
+            format: r.format || (r.type === 'video' ? 'MP4' : 'MP3'),
+            isDemo: false,
+            url: URL.createObjectURL(r.file),
+            duration: 0,
+            gradient: r.gradient || createGradientForIndex(idx)
+          }));
+
+        if (restored.length) {
+          state.tracks = [...restored, ...DEMO_TRACKS];
+          state.recents = [...restored.slice(0, 3)];
+          state.currentTrackIndex = 0;
+          updateShellAndTheme();
+          renderScreen();
+          showToast(`Восстановлено из памяти: ${restored.length}`, 2600);
+        }
+      } catch (err) {
+        console.warn('IndexedDB restore error:', err);
+      }
     }
 
     folderInput.addEventListener('change', (e) => { handleFilesLoaded(e.target.files); e.target.value = ''; });
@@ -1086,24 +1205,29 @@
     }
 
     // =========================================================================
-    // NAVIGATION & RENDERING
+    // NAVIGATION HIERARCHY
+    // Pressing '<' on 'nowPlaying' -> 'library' ('Все треки')
+    // Pressing '<' on 'library' / 'recents' / 'settings' -> 'menu'
     // =========================================================================
     function navigateTo(screen) {
       if (state.screen === screen) return;
-      state.history.push(state.screen);
       state.screen = screen;
       renderScreen();
     }
 
     function goBack() {
       playClickTick();
-      if (state.history.length > 0) state.screen = state.history.pop();
-      else state.screen = 'menu';
+      if (state.screen === 'nowPlaying') {
+        state.screen = 'library';
+      } else if (state.screen === 'library' || state.screen === 'recents' || state.screen === 'settings') {
+        state.screen = 'menu';
+      } else {
+        state.screen = 'menu';
+      }
       renderScreen();
     }
 
     function renderMediaBox(track, extraClass = '') {
-      // Strictly fixed square container for BOTH cover art and MP4 video
       if (track.type === 'video') {
         return `
           <div id="videoBox" title="Клик: contain / cover" class="w-[112px] h-[112px] shrink-0 rounded-xl overflow-hidden bg-black shadow-lg border ${state.theme === 'frosted' ? 'border-white/50' : 'border-white/35'} relative cursor-pointer ${extraClass}">
@@ -1139,7 +1263,6 @@
       videoEl.addEventListener('ended', handleTrackEnded);
       if (state.isPlaying) videoEl.play().catch(() => {});
 
-      // Toggle contain/cover on click without fullscreen
       if (box) {
         box.addEventListener('click', (e) => {
           e.stopPropagation();
@@ -1318,7 +1441,7 @@
         });
       }
 
-      // -------------------- LIBRARY / RECENTS (Non-overlapping flex filters!) --------------------
+      // -------------------- LIBRARY / RECENTS --------------------
       else if (state.screen === 'library' || state.screen === 'recents') {
         const isRecents = state.screen === 'recents';
         const list = isRecents ? state.recents : filteredLibraryTracks();
@@ -1393,11 +1516,13 @@
       // -------------------- SETTINGS --------------------
       else if (state.screen === 'settings') {
         const currentThemeName = THEMES.find(t => t.id === state.theme)?.name || 'Liquid Glass';
+        const savedCount = state.tracks.filter(t => !t.isDemo).length;
         const items = [
           { id: 'theme', label: 'Тема', value: currentThemeName },
           { id: 'sound', label: 'Звук клика', value: state.clickSound ? 'Вкл' : 'Выкл' },
           { id: 'shuffle', label: 'Перемешивание', value: state.shuffle ? 'Вкл' : 'Выкл' },
-          { id: 'folder', label: 'Загрузить папку', value: 'Открыть' }
+          { id: 'folder', label: 'Загрузить папку', value: 'Открыть' },
+          { id: 'clearDB', label: 'Очистить медиатеку', value: `${savedCount} шт.` }
         ];
 
         screenContent.innerHTML = `
@@ -1405,7 +1530,7 @@
             <div class="flex-1 min-h-0 glass-panel p-1.5 flex flex-col gap-0.5 overflow-y-auto no-scrollbar">
               <div class="text-[11px] font-semibold px-2 py-1 opacity-75">Настройки</div>
               ${items.map((it, i) => `
-                <button data-set-idx="${i}" class="w-full flex items-center justify-between px-2.5 py-2 ${state.theme === 'classic' ? 'text-[12px] font-semibold' : 'rounded-lg text-[11.5px]'} transition ${i === state.settingsIndex ? 'menu-item-active font-semibold' : 'opacity-85 hover:opacity-100'}">
+                <button data-set-idx="${i}" class="w-full flex items-center justify-between px-2.5 py-2 ${state.theme === 'classic' ? 'text-[11.5px] font-semibold' : 'rounded-lg text-[11px]'} transition ${i === state.settingsIndex ? 'menu-item-active font-semibold' : 'opacity-85 hover:opacity-100'} ${it.id === 'clearDB' ? 'text-rose-600' : ''}">
                   <span>${it.label}</span>
                   <span class="text-muted text-[10px] font-medium">${it.value}</span>
                 </button>
@@ -1443,7 +1568,7 @@
           renderScreen();
         }
       } else if (state.screen === 'settings') {
-        state.settingsIndex = (state.settingsIndex + delta + 4) % 4;
+        state.settingsIndex = (state.settingsIndex + delta + 5) % 5;
         renderScreen();
       } else if (state.screen === 'nowPlaying') {
         setVolume(state.volume + (delta > 0 ? 0.05 : -0.05));
@@ -1451,7 +1576,7 @@
       }
     }
 
-    function activateSelectedItem() {
+    async function activateSelectedItem() {
       playClickTick();
       if (state.screen === 'menu') {
         const item = MENU_ITEMS[state.menuIndex];
@@ -1478,6 +1603,7 @@
         if (state.settingsIndex === 0) {
           const order = THEMES.map(t => t.id);
           state.theme = order[(order.indexOf(state.theme) + 1) % order.length];
+          localStorage.setItem('ipodTheme', state.theme);
           showToast(`Тема: ${THEMES.find(t => t.id === state.theme).name}`);
         } else if (state.settingsIndex === 1) {
           state.clickSound = !state.clickSound;
@@ -1485,6 +1611,23 @@
           state.shuffle = !state.shuffle;
         } else if (state.settingsIndex === 3) {
           folderInput.click();
+        } else if (state.settingsIndex === 4) {
+          try {
+            await clearTracksDB();
+            state.tracks.filter(t => !t.isDemo && t.url).forEach(t => {
+              try { URL.revokeObjectURL(t.url); } catch (_) {}
+            });
+            stopDemoSynth();
+            audioEngine.pause();
+            state.isPlaying = false;
+            state.tracks = [...DEMO_TRACKS];
+            state.recents = [...DEMO_TRACKS.slice(0, 2)];
+            state.currentTrackIndex = 0;
+            state.libraryIndex = 0;
+            showToast('Медиатека очищена');
+          } catch (err) {
+            showToast('Ошибка очистки IndexedDB');
+          }
         }
         renderScreen();
       }
@@ -1552,7 +1695,9 @@
       else if (e.key === 'ArrowLeft') { e.preventDefault(); prevTrack(); }
     });
 
+    // Initial render & restore saved tracks from IndexedDB
     renderScreen();
+    restoreSavedLibrary();
   </script>
 </body>
 </html>
