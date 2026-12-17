@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ipod-liquid-glass-v8';
+const CACHE_NAME = 'ipod-liquid-glass-v9';
 const ASSETS = [
   './',
   './index.html',
