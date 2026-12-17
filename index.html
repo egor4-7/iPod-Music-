@@ -294,8 +294,8 @@
       flex: 1;
       min-height: 0;
       flex-direction: column;
-      padding: 9px 10px;
-      gap: 7px;
+      padding: 8px 9px;
+      gap: 6px;
       overflow-y: auto;
     }
 
@@ -304,7 +304,7 @@
     }
 
     /* =====================================================================
-       MARQUEE (Running text)
+       MARQUEE
        ===================================================================== */
     .mq-box {
       position: relative;
@@ -333,12 +333,12 @@
     }
 
     /* =====================================================================
-       MENUS & SETTINGS
+       MENUS & SETTINGS (Compact fit like reference)
        ===================================================================== */
     .menu-list {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
     }
 
     .menu-row {
@@ -346,9 +346,9 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 7px 10px;
-      border-radius: 10px;
-      font-size: calc(12.5px * var(--ui-scale));
+      padding: 6px 9px;
+      border-radius: 9px;
+      font-size: calc(12px * var(--ui-scale));
       font-weight: 600;
       cursor: pointer;
       background: var(--glass-bg);
@@ -363,42 +363,63 @@
     }
 
     .menu-row-main {
-      flex: 1.25;
+      flex: 1.3;
       min-width: 0;
       overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .menu-row-note {
+      font-size: calc(9.5px * var(--ui-scale));
+      opacity: 0.72;
+      font-weight: 500;
+      line-height: 1.15;
     }
 
     .menu-row-sub {
-      flex: 0.95;
+      flex: 0.85;
       min-width: 0;
-      max-width: 48%;
-      font-size: calc(11px * var(--ui-scale));
-      opacity: 0.84;
+      max-width: 46%;
+      font-size: calc(10.5px * var(--ui-scale));
+      opacity: 0.86;
       font-weight: 500;
       text-align: right;
-      display: flex;
+      display: inline-flex;
+      align-items: center;
       justify-content: flex-end;
+      gap: 4px;
       overflow: hidden;
+    }
+
+    .chevron-ico {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      opacity: 0.8;
     }
 
     /* Filter tabs & track list */
     .filter-bar {
       display: flex;
-      gap: 5px;
+      gap: 4px;
       flex-shrink: 0;
-      padding-bottom: 2px;
-      flex-wrap: wrap;
+      padding-bottom: 1px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
     }
 
     .filter-pill {
       border: 1px solid var(--glass-border);
       background: var(--glass-bg);
       color: var(--screen-text);
-      font-size: calc(10.5px * var(--ui-scale));
+      font-size: calc(10px * var(--ui-scale));
       font-weight: 700;
-      padding: 4px 8px;
-      border-radius: 8px;
+      padding: 4px 7px;
+      border-radius: 7px;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .filter-pill.active {
@@ -413,7 +434,7 @@
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
     }
 
     .track-row {
@@ -421,12 +442,12 @@
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      padding: 6px 8px;
-      border-radius: 10px;
+      padding: 5px 8px;
+      border-radius: 9px;
       background: var(--glass-bg);
       border: 1px solid var(--glass-border);
       cursor: pointer;
-      font-size: calc(12px * var(--ui-scale));
+      font-size: calc(11.5px * var(--ui-scale));
       min-width: 0;
     }
 
@@ -436,8 +457,8 @@
     }
 
     .track-thumb-sm {
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       border-radius: 7px;
       background: var(--accent-soft);
       background-size: cover;
@@ -445,7 +466,7 @@
       flex-shrink: 0;
       display: grid;
       place-items: center;
-      font-size: 9px;
+      font-size: 8.5px;
       font-weight: 800;
     }
 
@@ -463,7 +484,7 @@
     }
 
     .track-row-artist {
-      font-size: calc(10px * var(--ui-scale));
+      font-size: calc(9.5px * var(--ui-scale));
       opacity: 0.76;
       min-width: 0;
     }
@@ -476,9 +497,9 @@
     }
 
     .row-icon-btn {
-      width: 24px;
-      height: 24px;
-      border-radius: 7px;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
       border: none;
       background: rgba(128, 128, 128, 0.14);
       color: inherit;
@@ -498,21 +519,15 @@
     }
 
     .cloud-status-ico {
-      width: 18px;
-      height: 18px;
+      width: 16px;
+      height: 16px;
       display: inline-grid;
       place-items: center;
       flex-shrink: 0;
     }
 
-    .cloud-ok {
-      color: #22c55e;
-    }
-
-    .cloud-off {
-      color: #ef4444;
-      opacity: 0.85;
-    }
+    .cloud-ok { color: #22c55e; }
+    .cloud-off { color: #ef4444; opacity: 0.85; }
 
     /* =====================================================================
        NOW PLAYING
@@ -520,14 +535,14 @@
     #view-nowplaying {
       justify-content: space-between;
       gap: 8px;
-      padding: 10px 12px;
+      padding: 9px 11px;
     }
 
     .np-top-actions {
       display: flex;
       align-items: center;
       justify-content: flex-end;
-      gap: 6px;
+      gap: 5px;
       flex-shrink: 0;
     }
 
@@ -537,25 +552,18 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
+      gap: 10px;
       width: 100%;
     }
 
-    .np-content.layout-side {
-      flex-direction: row;
-    }
-
-    .np-content.layout-center {
-      flex-direction: column;
-      text-align: center;
-      gap: 8px;
-    }
+    .np-content.layout-side { flex-direction: row; }
+    .np-content.layout-center { flex-direction: column; text-align: center; gap: 7px; }
 
     .media-stage {
       position: relative;
-      width: 138px;
-      height: 138px;
-      border-radius: 14px;
+      width: 132px;
+      height: 132px;
+      border-radius: 13px;
       overflow: hidden;
       background: rgba(15, 23, 42, 0.16);
       border: 1px solid var(--glass-border);
@@ -563,13 +571,13 @@
       display: grid;
       place-items: center;
       perspective: 600px;
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.24);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.22);
     }
 
     .np-content.layout-center .media-stage {
-      width: min(162px, 46vw);
-      height: min(162px, 46vw);
-      max-height: 162px;
+      width: min(152px, 44vw);
+      height: min(152px, 44vw);
+      max-height: 152px;
     }
 
     .cover-art-box {
@@ -577,7 +585,7 @@
       height: 100%;
       display: grid;
       place-items: center;
-      font-size: calc(13px * var(--ui-scale));
+      font-size: calc(12px * var(--ui-scale));
       font-weight: 800;
       text-align: center;
       padding: 8px;
@@ -588,11 +596,7 @@
       transition: transform var(--cover-anim-dur) cubic-bezier(0.22, 1, 0.36, 1), opacity var(--cover-anim-dur) ease;
     }
 
-    .cover-art-box.has-art {
-      color: transparent;
-      background-color: #0f172a;
-    }
-
+    .cover-art-box.has-art { color: transparent; background-color: #0f172a; }
     .cover-art-box.anim-slide { transform: translateX(26px); opacity: 0.35; }
     .cover-art-box.anim-fade { opacity: 0.15; }
     .cover-art-box.anim-flip { transform: rotateY(75deg) scale(0.92); opacity: 0.3; }
@@ -608,9 +612,7 @@
       cursor: pointer;
     }
 
-    .compact-video.cover-mode {
-      object-fit: cover;
-    }
+    .compact-video.cover-mode { object-fit: cover; }
 
     .np-meta {
       flex: 1;
@@ -622,24 +624,22 @@
       justify-content: center;
     }
 
-    .np-content.layout-center .np-meta .mq-box {
-      justify-content: center;
-    }
+    .np-content.layout-center .np-meta .mq-box { justify-content: center; }
 
     .np-title {
-      font-size: calc(16px * var(--ui-scale));
+      font-size: calc(15.5px * var(--ui-scale));
       font-weight: 800;
       line-height: 1.2;
     }
 
     .np-artist {
-      font-size: calc(13px * var(--ui-scale));
+      font-size: calc(12.5px * var(--ui-scale));
       font-weight: 600;
       color: var(--screen-muted);
     }
 
     .np-sub {
-      font-size: calc(11px * var(--ui-scale));
+      font-size: calc(10.5px * var(--ui-scale));
       color: var(--screen-muted);
     }
 
@@ -668,16 +668,16 @@
     }
 
     .guide-box {
-      font-size: calc(11.5px * var(--ui-scale));
-      line-height: 1.45;
+      font-size: calc(11px * var(--ui-scale));
+      line-height: 1.4;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
 
     .guide-card {
-      padding: 8px 10px;
-      border-radius: 10px;
+      padding: 7px 9px;
+      border-radius: 9px;
       background: var(--glass-bg);
       border: 1px solid var(--glass-border);
     }
@@ -701,9 +701,7 @@
       z-index: 10;
     }
 
-    .volume-hud.visible {
-      opacity: 1;
-    }
+    .volume-hud.visible { opacity: 1; }
 
     /* =====================================================================
        COVER FLOW OVERLAY
@@ -722,9 +720,7 @@
       perspective: 750px;
     }
 
-    .ipod-shell.landscape-mode .coverflow-pane {
-      display: flex;
-    }
+    .ipod-shell.landscape-mode .coverflow-pane { display: flex; }
 
     .cf-cards {
       display: flex;
@@ -803,9 +799,7 @@
       touch-action: none;
     }
 
-    .ipod-shell.landscape-mode .click-wheel {
-      width: min(176px, 84%);
-    }
+    .ipod-shell.landscape-mode .click-wheel { width: min(176px, 84%); }
 
     .wheel-btn {
       position: absolute;
@@ -914,7 +908,7 @@
     }
 
     /* =====================================================================
-       MODALS: TAG EDITOR, TRACK INFO & FIRST-OPEN WALKTHROUGH
+       MODALS
        ===================================================================== */
     .modal-backdrop {
       position: fixed;
@@ -929,9 +923,7 @@
       z-index: 50;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal-card {
       width: 100%;
@@ -956,11 +948,7 @@
       gap: 10px;
     }
 
-    .modal-title {
-      margin: 0;
-      font-size: 17px;
-      font-weight: 800;
-    }
+    .modal-title { margin: 0; font-size: 17px; font-weight: 800; }
 
     .modal-close {
       width: 32px;
@@ -975,17 +963,8 @@
       place-items: center;
     }
 
-    .field-group {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .field-label {
-      font-size: 11px;
-      color: #94a3b8;
-      font-weight: 600;
-    }
+    .field-group { display: flex; flex-direction: column; gap: 4px; }
+    .field-label { font-size: 11px; color: #94a3b8; font-weight: 600; }
 
     .field-input {
       width: 100%;
@@ -998,11 +977,7 @@
       font-family: inherit;
     }
 
-    .cover-pick-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .cover-pick-row { display: flex; align-items: center; gap: 12px; }
 
     .editor-cover-preview {
       width: 64px;
@@ -1015,12 +990,7 @@
       flex-shrink: 0;
     }
 
-    .modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      margin-top: 4px;
-    }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
 
     .m-btn {
       border: none;
@@ -1031,21 +1001,10 @@
       cursor: pointer;
     }
 
-    .m-btn.ghost {
-      background: rgba(255, 255, 255, 0.1);
-      color: #e2e8f0;
-    }
+    .m-btn.ghost { background: rgba(255, 255, 255, 0.1); color: #e2e8f0; }
+    .m-btn.primary { background: #0a84ff; color: #ffffff; }
 
-    .m-btn.primary {
-      background: #0a84ff;
-      color: #ffffff;
-    }
-
-    .info-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .info-list { display: flex; flex-direction: column; gap: 8px; }
 
     .info-item {
       display: flex;
@@ -1055,49 +1014,14 @@
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    .info-k {
-      font-size: 11px;
-      color: #94a3b8;
-    }
+    .info-k { font-size: 11px; color: #94a3b8; }
+    .info-v { font-size: 13px; font-weight: 600; word-break: break-word; }
 
-    .info-v {
-      font-size: 13px;
-      font-weight: 600;
-      word-break: break-word;
-    }
-
-    /* Onboarding walkthrough */
-    .tour-step-badge {
-      font-size: 11px;
-      font-weight: 700;
-      color: #38bdf8;
-    }
-
-    .tour-heading {
-      margin: 0;
-      font-size: 19px;
-      font-weight: 800;
-    }
-
-    .tour-desc {
-      margin: 0;
-      font-size: 13.5px;
-      line-height: 1.5;
-      color: #cbd5e1;
-    }
-
-    .tour-nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-top: 6px;
-    }
-
-    .tour-arrows {
-      display: inline-flex;
-      gap: 6px;
-    }
+    .tour-step-badge { font-size: 11px; font-weight: 700; color: #38bdf8; }
+    .tour-heading { margin: 0; font-size: 19px; font-weight: 800; }
+    .tour-desc { margin: 0; font-size: 13.5px; line-height: 1.5; color: #cbd5e1; }
+    .tour-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; }
+    .tour-arrows { display: inline-flex; gap: 6px; }
   </style>
 </head>
 <body>
@@ -1108,7 +1032,7 @@
           <div class="status-bar">
             <div class="status-left">
               <span id="statusTitle">iPod</span>
-              <span id="clockLabel">19:25</span>
+              <span id="clockLabel">19:56</span>
             </div>
             <div class="status-right">
               <span id="playStateBadge">||</span>
@@ -1192,7 +1116,8 @@
                 <div class="guide-card"><strong>Папки и файлы:</strong> загружайте целые папки с MP3/MP4 или отдельные файлы, управляйте ими в разделе «Загруженные папки».</div>
                 <div class="guide-card"><strong>Колесо (Click Wheel):</strong> ведите по кругу для прокрутки списков и громкости на экране воспроизведения. Короткий тап по кнопкам назад/вперёд меняет трек, удержание — перематывает.</div>
                 <div class="guide-card"><strong>Видео MP4:</strong> воспроизводится в компактном окне без полноэкранного режима; тап по видео переключает contain/cover.</div>
-                <div class="guide-card"><strong>Офлайн и избранное:</strong> отмеченное облако означает офлайн-доступ, перечёркнутое — отсутствие локального файла/кэша. Розовое сердечко добавляет в «Избранное».</div>
+                <div class="guide-card"><strong>Офлайн и избранное:</strong> зелёное облако означает офлайн-доступ в памяти браузера, перечёркнутое — отсутствие локального файла/кэша. Розовое сердечко добавляет в «Избранное».</div>
+                <div class="guide-card"><strong>Обновление ПО:</strong> обновления оболочки устанавливаются автоматически при открытии приложения при наличии сети.</div>
               </div>
             </div>
 
@@ -1311,7 +1236,7 @@
   <div class="modal-backdrop" id="tourModal">
     <div class="modal-card">
       <div class="modal-head">
-        <span class="tour-step-badge" id="tourStepBadge">Шаг 1 из 4</span>
+        <span class="tour-step-badge" id="tourStepBadge">Шаг 1 из 5</span>
         <button type="button" class="m-btn ghost" id="tourSkipBtn">Пропустить</button>
       </div>
       <h3 class="tour-heading" id="tourHeading">Добро пожаловать в iPod</h3>
@@ -1331,16 +1256,18 @@
   <audio id="audioEl" playsinline preload="metadata"></audio>
 
   <script>
+    const CHEVRON_SVG = `<svg class="chevron-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>`;
+
     const I18N = {
       ru: {
         ipod: 'iPod',
         menuMain: [
-          { id: 'nowplaying', label: 'Сейчас играет', sub: '>' },
-          { id: 'tracks', label: 'Все треки', sub: '>' },
-          { id: 'favorites', label: 'Избранное', sub: '>' },
-          { id: 'folders', label: 'Загруженные папки', sub: '>' },
-          { id: 'settings', label: 'Настройки', sub: '>' },
-          { id: 'rotate', label: 'Перевернуть (Cover Flow)', sub: '' }
+          { id: 'nowplaying', label: 'Сейчас играет', hasArrow: true },
+          { id: 'tracks', label: 'Все треки', hasArrow: true },
+          { id: 'favorites', label: 'Избранное', hasArrow: true },
+          { id: 'folders', label: 'Загруженные папки', hasArrow: true },
+          { id: 'settings', label: 'Настройки', hasArrow: true },
+          { id: 'rotate', label: 'Перевернуть (Cover Flow)', hasArrow: false }
         ],
         settingsItems: [
           { id: 'theme', label: 'Тема оформления', value: () => THEMES.find(t => t.id === state.theme)?.name || state.theme },
@@ -1349,7 +1276,8 @@
           { id: 'anim', label: 'Анимация обложек', value: () => COVER_ANIMS.find(a => a.id === state.coverAnim)?.label || state.coverAnim },
           { id: 'lang', label: 'Язык / Language', value: () => LANG_NAMES[state.lang] || state.lang },
           { id: 'welcomeTour', label: 'Приветствие и первое знакомство', value: () => state.welcomeEnabled ? 'Вкл' : 'Выкл' },
-          { id: 'guide', label: 'Инструкция пользования', value: () => '>' },
+          { id: 'softwareUpdate', label: 'Обновление ПО', note: 'Устанавливается автоматически при открытии приложения', value: () => state.swChecking ? 'Проверка...' : 'Авто' },
+          { id: 'guide', label: 'Инструкция пользования', hasArrow: true },
           { id: 'clickSound', label: 'Звук колеса', value: () => state.clickSound ? 'Вкл' : 'Выкл' },
           { id: 'offline', label: 'Офлайн и память', value: () => `${state.tracks.length} шт.` }
         ],
@@ -1373,12 +1301,12 @@
       en: {
         ipod: 'iPod',
         menuMain: [
-          { id: 'nowplaying', label: 'Now Playing', sub: '>' },
-          { id: 'tracks', label: 'All Tracks', sub: '>' },
-          { id: 'favorites', label: 'Favorites', sub: '>' },
-          { id: 'folders', label: 'Loaded Folders', sub: '>' },
-          { id: 'settings', label: 'Settings', sub: '>' },
-          { id: 'rotate', label: 'Rotate (Cover Flow)', sub: '' }
+          { id: 'nowplaying', label: 'Now Playing', hasArrow: true },
+          { id: 'tracks', label: 'All Tracks', hasArrow: true },
+          { id: 'favorites', label: 'Favorites', hasArrow: true },
+          { id: 'folders', label: 'Loaded Folders', hasArrow: true },
+          { id: 'settings', label: 'Settings', hasArrow: true },
+          { id: 'rotate', label: 'Rotate (Cover Flow)', hasArrow: false }
         ],
         settingsItems: [
           { id: 'theme', label: 'Theme', value: () => THEMES.find(t => t.id === state.theme)?.name || state.theme },
@@ -1387,7 +1315,8 @@
           { id: 'anim', label: 'Cover Animation', value: () => COVER_ANIMS.find(a => a.id === state.coverAnim)?.label || state.coverAnim },
           { id: 'lang', label: 'Language', value: () => LANG_NAMES[state.lang] || state.lang },
           { id: 'welcomeTour', label: 'Welcome & First-Open Tour', value: () => state.welcomeEnabled ? 'On' : 'Off' },
-          { id: 'guide', label: 'User Guide', value: () => '>' },
+          { id: 'softwareUpdate', label: 'Software Update', note: 'Installed automatically when opening the app', value: () => state.swChecking ? 'Checking...' : 'Auto' },
+          { id: 'guide', label: 'User Guide', hasArrow: true },
           { id: 'clickSound', label: 'Click Wheel Sound', value: () => state.clickSound ? 'On' : 'Off' },
           { id: 'offline', label: 'Offline & Storage', value: () => `${state.tracks.length} items` }
         ],
@@ -1425,7 +1354,11 @@
       },
       {
         title: 'Статус облака, темы и видео',
-        desc: 'Облако рядом с треком показывает офлайн-готовность (перечёркнутое — нет кэша/файла). MP4 играет в компактном окне, а темы и размер шрифта меняются в настройках.'
+        desc: 'Зелёное облако означает офлайн-доступ в памяти браузера, перечёркнутое — отсутствие локального файла/кэша. MP4 играет в компактном окне, а темы и размер шрифта меняются в настройках.'
+      },
+      {
+        title: 'Автоматическое обновление ПО',
+        desc: 'Обновления приложения устанавливаются автоматически при открытии плеера при наличии сети — проверить их можно и в разделе «Настройки → Обновление ПО».'
       }
     ];
 
@@ -1454,7 +1387,7 @@
       { id: 'zoom', label: 'Масштаб (Zoom)' }
     ];
 
-    const STORAGE_KEY = 'ipod_lg_prefs_v4';
+    const STORAGE_KEY = 'ipod_lg_prefs_v5';
     const DB_NAME = 'iPodLiquidGlassOfflineDB';
     const DB_STORE = 'tracks';
 
@@ -1473,6 +1406,7 @@
       clickSound: true,
       welcomeEnabled: true,
       welcomeSeen: false,
+      swChecking: false,
       tourIndex: 0,
       volume: 0.8,
       landscape: false,
@@ -2017,8 +1951,8 @@
         const row = document.createElement('div');
         row.className = 'menu-row' + (idx === state.menuIndex ? ' selected' : '');
         const extraSub = item.id === 'favorites'
-          ? `${state.tracks.filter(x => x.favorite).length} >`
-          : item.sub;
+          ? `${state.tracks.filter(x => x.favorite).length} ${CHEVRON_SVG}`
+          : (item.hasArrow ? CHEVRON_SVG : '');
         row.innerHTML = `<div class="menu-row-main">${makeMarqueeSpan(item.label)}</div><div class="menu-row-sub">${extraSub}</div>`;
         row.onclick = () => {
           state.menuIndex = idx;
@@ -2123,7 +2057,6 @@
       });
     }
 
-    // Editor & Info modal state
     let editingTrackId = null;
     let pendingCoverDataUrl = '';
 
@@ -2188,7 +2121,7 @@
         ['Размер файла', formatBytes(tr.size)],
         ['Тип файла', tr.mimeType || tr.kind.toUpperCase()],
         ['Жанр / Год', `${tr.genre || '—'} / ${tr.year || '—'}`],
-        ['Офлайн-статус', isTrackOfflineReady(tr) ? 'Доступно офлайн (облако активно)' : 'Не закэшировано (облако перечёркнуто)'],
+        ['Офлайн-статус', isTrackOfflineReady(tr) ? 'Доступно офлайн (зелёное облако)' : 'Не закэшировано (перечёркнутое облако)'],
         ['Комментарий', tr.comment || '—']
       ];
       document.getElementById('infoModalBody').innerHTML = rows.map(([k, v]) => `
@@ -2202,7 +2135,6 @@
 
     document.getElementById('closeInfoBtn').onclick = () => document.getElementById('infoModal').classList.remove('open');
 
-    // First-open walkthrough modal
     function renderTourStep() {
       const idx = Math.max(0, Math.min(TOUR_STEPS.length - 1, state.tourIndex));
       state.tourIndex = idx;
@@ -2286,13 +2218,36 @@
       t().settingsItems.forEach((item, idx) => {
         const row = document.createElement('div');
         row.className = 'menu-row' + (idx === state.settingsIndex ? ' selected' : '');
-        row.innerHTML = `<div class="menu-row-main">${makeMarqueeSpan(item.label)}</div><div class="menu-row-sub">${makeMarqueeSpan(item.value())}</div>`;
+        const noteHtml = item.note ? `<div class="menu-row-note">${makeMarqueeSpan(item.note)}</div>` : '';
+        const rightHtml = item.hasArrow ? CHEVRON_SVG : makeMarqueeSpan(item.value());
+        row.innerHTML = `
+          <div class="menu-row-main">
+            ${makeMarqueeSpan(item.label)}
+            ${noteHtml}
+          </div>
+          <div class="menu-row-sub">${rightHtml}</div>
+        `;
         row.onclick = () => {
           state.settingsIndex = idx;
           activateSetting(item.id);
         };
         list.appendChild(row);
       });
+    }
+
+    async function triggerSoftwareUpdate() {
+      state.swChecking = true;
+      renderSettingsView();
+      try {
+        if ('serviceWorker' in navigator) {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          for (const r of regs) await r.update().catch(() => {});
+        }
+      } catch (_) {}
+      setTimeout(() => {
+        state.swChecking = false;
+        renderSettingsView();
+      }, 650);
     }
 
     function activateSetting(id) {
@@ -2320,6 +2275,8 @@
         if (state.welcomeEnabled) state.welcomeSeen = false;
         persistPrefs();
         renderAll();
+      } else if (id === 'softwareUpdate') {
+        triggerSoftwareUpdate();
       } else if (id === 'guide') {
         setView('guide');
       } else if (id === 'clickSound') {
@@ -2475,7 +2432,14 @@
         state.animIndex = (state.animIndex + dir + len) % len;
         renderAnimationsView();
       } else if (state.view === 'tracks') {
-        stepTrack(dir);
+        const scroller = document.getElementById('trackScroll');
+        if (scroller) scroller.scrollTop += dir * 44;
+      } else if (state.view === 'folders') {
+        const scroller = document.getElementById('foldersList');
+        if (scroller) scroller.scrollTop += dir * 44;
+      } else if (state.view === 'guide') {
+        const pane = document.getElementById('view-guide');
+        if (pane) pane.scrollTop += dir * 44;
       }
       refreshVisibleMarquees();
     }
@@ -2504,7 +2468,7 @@
       if (diff < -Math.PI) diff += Math.PI * 2;
       lastAngle = ang;
       angleAccum += diff;
-      const stepRad = 0.36;
+      const stepRad = 0.34;
       while (Math.abs(angleAccum) >= stepRad) {
         const dir = angleAccum > 0 ? 1 : -1;
         angleAccum -= dir * stepRad;
@@ -2520,11 +2484,8 @@
     // Menu & Select
     document.getElementById('btnMenu').onclick = () => {
       playWheelClick();
-      if (state.view === 'language' || state.view === 'animations' || state.view === 'offline' || state.view === 'guide') {
-        setView('settings');
-      } else if (state.view !== 'main') {
-        setView('main');
-      }
+      if (state.view === 'language' || state.view === 'animations' || state.view === 'offline' || state.view === 'guide') setView('settings');
+      else if (state.view !== 'main') setView('main');
     };
 
     document.getElementById('btnSelect').onclick = () => {
@@ -2606,7 +2567,6 @@
     bindSeekOrSkip('btnPrev', -1);
     bindSeekOrSkip('btnNext', 1);
 
-    // Now Playing quick actions
     document.getElementById('npFavBtn').onclick = () => {
       const tr = currentTrack();
       if (tr) toggleFavorite(tr.id);
@@ -2620,7 +2580,6 @@
       if (tr) openTrackInfo(tr.id);
     };
 
-    // Compact video contain/cover toggle
     videoEl.addEventListener('click', () => {
       state.videoCoverMode = !state.videoCoverMode;
       videoEl.classList.toggle('cover-mode', state.videoCoverMode);
@@ -2629,7 +2588,6 @@
       refreshVisibleMarquees();
     });
 
-    // Seek bar & time sync
     const seekSlider = document.getElementById('seekSlider');
     const curTimeEl = document.getElementById('curTime');
     const durTimeEl = document.getElementById('durTime');
@@ -2661,7 +2619,6 @@
     audioEl.addEventListener('ended', () => stepTrack(1));
     videoEl.addEventListener('ended', () => stepTrack(1));
 
-    // Filter pills
     document.querySelectorAll('.filter-pill').forEach(btn => {
       btn.onclick = () => {
         state.trackFilter = btn.dataset.filter;
@@ -2670,7 +2627,6 @@
       };
     });
 
-    // Inputs & rotate
     const folderInput = document.getElementById('folderInput');
     const filesInput = document.getElementById('filesInput');
     document.getElementById('pickFolderBtn').onclick = () => folderInput.click();
